@@ -19,6 +19,8 @@ export interface EnumerationResult {
   paths: PathStep[][]
   /** True when enumeration stopped early at a cap. */
   truncated: boolean
+  /** Hops in the shortest route, or null when none exists within the depth budget. */
+  hops: number | null
 }
 
 function toStep(from: string, edge: EdgeTuple): PathStep {
@@ -114,13 +116,13 @@ export function enumeratePaths(
   // hop to make and the claim's own sign is the entire chain. Not a degenerate
   // case: imatinib acting on ABL1 in CML is exactly this.
   if (from === to) {
-    return { paths: [[]], truncated: false }
+    return { paths: [[]], truncated: false, hops: 0 }
   }
 
   const dist = distancesToTarget(net, to, maxDepth)
   const fromDist = dist.get(from)
   if (fromDist == null || fromDist > maxDepth) {
-    return { paths: [], truncated: false }
+    return { paths: [], truncated: false, hops: null }
   }
 
   const paths: PathStep[][] = []
@@ -158,5 +160,67 @@ export function enumeratePaths(
   }
 
   walk(from)
-  return { paths, truncated }
+  return { paths, truncated, hops: fromDist }
+}
+
+/**
+ * Only the shortest routes from `from` to `to`.
+ *
+ * This is what the verdict is computed over, and the reason is empirical: over
+ * 61,000 signed edges, enumerating every route up to three hops finds paths of
+ * both signs for almost any pair, so nearly everything came out CONTESTED at
+ * around 55% and the verdict carried no information. The shortest route is also
+ * the more defensible claim — a three-hop detour through a transcriptional hub
+ * is not the mechanism anyone is actually asserting.
+ *
+ * Exact rather than filtered. Every step must land on a node strictly one hop
+ * closer to the target, which enumerates shortest paths directly. Two
+ * consequences fall out: no `visited` set is needed, because a strictly
+ * decreasing distance cannot revisit a node; and the path cap can no longer bias
+ * the result, which it would if we enumerated depth-first and kept the short
+ * ones, since depth-first finds long paths first.
+ */
+export function enumerateShortestPaths(
+  net: SignedNetwork,
+  from: string,
+  to: string,
+  maxDepth: number = MAX_PATH_DEPTH,
+  maxPaths: number = MAX_PATHS_ENUMERATED,
+): EnumerationResult {
+  if (from === to) {
+    return { paths: [[]], truncated: false, hops: 0 }
+  }
+
+  const dist = distancesToTarget(net, to, maxDepth)
+  const hops = dist.get(from)
+  if (hops == null || hops > maxDepth) {
+    return { paths: [], truncated: false, hops: null }
+  }
+
+  const paths: PathStep[][] = []
+  const stack: PathStep[] = []
+  let truncated = false
+
+  const walk = (node: string, remaining: number): void => {
+    for (const edge of net[node] ?? []) {
+      if (truncated) return
+
+      const next = edge[0]
+      if (dist.get(next) !== remaining - 1) continue
+
+      stack.push(toStep(node, edge))
+
+      if (next === to) {
+        paths.push([...stack])
+        if (paths.length >= maxPaths) truncated = true
+      } else {
+        walk(next, remaining - 1)
+      }
+
+      stack.pop()
+    }
+  }
+
+  walk(from, hops)
+  return { paths, truncated, hops }
 }

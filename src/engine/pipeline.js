@@ -7,6 +7,7 @@
 
 import { compileClaim } from '../api/compile'
 import { scoreConfidence } from '../api/score'
+import { fetchTrials } from '../api/trials'
 import { selectCandidates } from './select'
 import { solve } from './solve'
 import { estimateTier4 } from './tier4'
@@ -31,10 +32,20 @@ export async function runPopperPass({
   onHypothesis,
   onRejected,
   onScore,
+  onTier3,
 }) {
   const { candidates, rejected, deferredCount } = selectCandidates(drugNodes, diseaseNodes, net)
 
   for (const item of rejected) onRejected?.(item)
+
+  // Tier 3 asks about the drug and the disease, not about a particular gene, so
+  // one query answers it for every hypothesis in the pass.
+  const trialsPromise = fetchTrials(drug, disease)
+    .then((tier3) => {
+      onTier3?.(tier3)
+      return tier3
+    })
+    .catch(() => ({ status: 'UNAVAILABLE', trials: [] }))
 
   const hypotheses = await Promise.all(
     candidates.map(async (candidate) => {
@@ -73,6 +84,7 @@ export async function runPopperPass({
 
   return {
     hypotheses: hypotheses.filter((h) => h != null),
+    tier3: await trialsPromise,
     rejectedCount: rejected.length,
     deferredCount,
   }

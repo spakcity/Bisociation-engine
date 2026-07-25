@@ -32,3 +32,4 @@ dist-ssr
 
 # Raw OmniPath download; the transformed asset in public/ is committed instead
 .cache
+.vercel

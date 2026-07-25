@@ -79,9 +79,10 @@ describe('selectCandidates', () => {
   })
 
   it('is deterministic for equal ranks', () => {
-    const args = [[node('d2', 'STAT3'), node('d1', 'STAT3')], [node('e1', 'IL6')], net] as const
-    const first = selectCandidates(...args).candidates.map((c) => c.linkId)
-    expect(selectCandidates(...args).candidates.map((c) => c.linkId)).toEqual(first)
+    const drugs = [node('d2', 'STAT3'), node('d1', 'STAT3')]
+    const diseases = [node('e1', 'IL6')]
+    const first = selectCandidates(drugs, diseases, net).candidates.map((c) => c.linkId)
+    expect(selectCandidates(drugs, diseases, net).candidates.map((c) => c.linkId)).toEqual(first)
     expect(first).toEqual(['d1-e1', 'd2-e1'])
   })
 })

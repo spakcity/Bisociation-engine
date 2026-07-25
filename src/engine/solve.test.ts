@@ -52,6 +52,23 @@ describe('solve', () => {
     expect(result.requiredSign).toBe(1)
   })
 
+  it('judges only the shortest routes, ignoring longer detours', () => {
+    // A reaches C directly and also via B. The two disagree, but the one-hop
+    // route is the claim being made, so it decides and the detour is ignored.
+    const result = solve(claim(), net(['A>C:+', 'A>B:+', 'B>C:-']))
+    expect(result.hops).toBe(1)
+    expect(result.totalPathsFound).toBe(1)
+    expect(result.verdict).toBe('CONSISTENT')
+  })
+
+  it('reports hops as null when nothing is reachable', () => {
+    expect(solve(claim(), net(['A>B:+'])).hops).toBeNull()
+  })
+
+  it('reports zero hops for a direct hit', () => {
+    expect(solve(claim({ target: 'X', diseaseGene: 'X' }), {}).hops).toBe(0)
+  })
+
   it('lets a double negative along the chain change the answer', () => {
     // Inhibiting A, then one inhibiting hop: (-1)(-1) = +1, but the gene is UP
     // in disease so -1 is required. Raising it further is refuted.
@@ -69,7 +86,7 @@ describe('solve', () => {
     expect(result.paths[0].netSign).toBe(0)
   })
 
-  it('is CONTESTED when paths disagree, and never averages them', () => {
+  it('is CONTESTED when equal-length paths disagree, and never averages them', () => {
     const result = solve(claim(), net(['A>B:+', 'B>C:+', 'A>D:+', 'D>C:-']))
     expect(result.verdict).toBe('CONTESTED')
     expect(result.consistentCount).toBe(1)

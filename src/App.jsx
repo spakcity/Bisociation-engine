@@ -22,6 +22,9 @@ function App() {
   const [drugNodes, setDrugNodes] = useState([])
   const [diseaseNodes, setDiseaseNodes] = useState([])
   const [resolvedDrugName, setResolvedDrugName] = useState('')
+  // The compiler re-reads the pharmacology text to extract the drug-to-target
+  // sign, so the PubChem record has to outlive the decomposition step.
+  const [drugData, setDrugData] = useState(null)
   const [analysisKey, setAnalysisKey] = useState(0)
 
   useEffect(() => {
@@ -58,6 +61,7 @@ function App() {
 
     try {
       const pubchemData = await fetchDrugData(drug)
+      setDrugData(pubchemData)
       setResolvedDrugName(pubchemData.name)
 
       let disgenetSummary = null
@@ -103,6 +107,7 @@ function App() {
           diseaseNodes={diseaseNodes}
           drugName={resolvedDrugName}
           diseaseName={disease.trim()}
+          drugData={drugData}
         />
       </div>
     )

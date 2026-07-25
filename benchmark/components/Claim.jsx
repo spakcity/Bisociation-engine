@@ -26,3 +26,16 @@ export function ClaimPrediction() {
     </p>
   )
 }
+
+/** The scope line. It belongs next to the claim, not buried in the footnotes. */
+export function ClaimScope() {
+  return (
+    <p className="mt-6 max-w-2xl text-base leading-relaxed text-slate">
+      That is the whole claim. A second benchmark on this page tests the larger one
+      &mdash; whether either system can tell a drug that worked in humans from one that
+      failed &mdash; and the solver is at chance there while the model is not. Detecting
+      a reversed mechanism and forecasting a trial are different problems, and only the
+      first is being won.
+    </p>
+  )
+}

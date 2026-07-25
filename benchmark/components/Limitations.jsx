@@ -5,6 +5,7 @@
  * it, and these are the objections a reviewer would raise first.
  */
 
+import outcomes from '../data/outcomes.json'
 import summary from '../data/summary.json'
 
 const LIMITS = [
@@ -31,6 +32,14 @@ const LIMITS = [
   {
     head: 'The sign-flip is a constructed control.',
     body: 'These are not naturally occurring bad hypotheses. They are deliberately inverted ones, built to isolate a single variable. That makes the comparison clean and also makes it narrow: it says nothing about how either system handles a claim that is vague rather than backwards.',
+  },
+  {
+    head: 'It does not predict whether a drug will work.',
+    body: `Measured against thirty real clinical outcomes, the solver scores ${outcomes.verifierAuroc.toFixed(2)} AUROC \u2014 chance \u2014 and returns the same verdict on both arms of every matched pair. The language model scores ${outcomes.llmAuroc.toFixed(2)} on the same set. Trials fail for patient selection, tissue context and pathway redundancy, none of which is a sign error. Mechanistic coherence is a filter to apply before an experiment, not a forecast of its outcome.`,
+  },
+  {
+    head: 'The outcome set is small and partly memorised.',
+    body: 'Thirty pairs is few, the failures are famous enough that the model was trained on the papers reporting them, and approved mechanisms are better curated than abandoned ones. Matching on drug controls the curation gap but not the memorisation. Treat that 0.92 as an upper bound on what the model would do with a claim nobody has published yet.',
   },
   {
     head: 'Mechanism notes are not evidence.',

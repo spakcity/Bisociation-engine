@@ -1,4 +1,4 @@
-import Claim, { ClaimPrediction } from './components/Claim.jsx'
+import Claim, { ClaimPrediction, ClaimScope } from './components/Claim.jsx'
 import DeterminismStrip from './components/DeterminismStrip.jsx'
 import Distributions from './components/Distributions.jsx'
 import Headline from './components/Headline.jsx'
@@ -51,6 +51,7 @@ export default function App() {
       <Section eyebrow="The claim">
         <Claim />
         <ClaimPrediction />
+        <ClaimScope />
       </Section>
 
       <Rule />

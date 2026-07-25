@@ -8,7 +8,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 
-import { MAX_EXPLANATION_CHARS } from '../src/types.ts';
+import { MAX_EXPLANATION_CHARS, MAX_PATH_DEPTH, MIN_EDGE_REFS } from '../src/types.ts';
 import { solve } from './solve.js';
 
 /** @param {Array<[string, string, number, number]>} edges */
@@ -121,25 +121,41 @@ test('a node is never visited twice within one path', () => {
   }
 });
 
-test('paths longer than the depth cap are not found', () => {
-  const chain = net([
-    ['A', 'N1', 1, 5],
-    ['N1', 'N2', 1, 5],
-    ['N2', 'N3', 1, 5],
-    ['N3', 'N4', 1, 5],
-    ['N4', 'C', 1, 5],
-  ]);
-  assert.equal(solve(claim(), chain).totalPathsFound, 0, 'five hops exceeds depth 4');
+/** A -> N1 -> ... -> C using exactly `hops` edges. */
+function chainOf(hops) {
+  const nodes = ['A', ...Array.from({ length: hops - 1 }, (_, i) => `N${i}`), 'C'];
+  return net(nodes.slice(0, -1).map((from, i) => [from, nodes[i + 1], 1, 5]));
+}
 
-  delete chain.N4;
-  chain.N3 = [['C', 1, 5, '111']];
-  assert.equal(solve(claim(), chain).totalPathsFound, 1, 'four hops is allowed');
+test('paths at exactly the depth cap are found', () => {
+  assert.equal(solve(claim(), chainOf(MAX_PATH_DEPTH)).totalPathsFound, 1);
+});
+
+test('paths one hop beyond the cap are not', () => {
+  assert.equal(solve(claim(), chainOf(MAX_PATH_DEPTH + 1)).totalPathsFound, 0);
+});
+
+test('edges below the evidence floor are not traversable', () => {
+  const thin = net([['A', 'B', 1, MIN_EDGE_REFS - 1], ['B', 'C', 1, 20]]);
+  assert.equal(solve(claim(), thin).totalPathsFound, 0, 'the thin first hop is excluded');
+
+  const thick = net([['A', 'B', 1, MIN_EDGE_REFS], ['B', 'C', 1, 20]]);
+  assert.equal(solve(claim(), thick).totalPathsFound, 1, 'exactly at the floor is allowed');
+});
+
+test('a thin shortcut does not hide a well-evidenced longer route', () => {
+  // A -> C directly but barely cited, and a two-hop route that is solid.
+  const n = net([['A', 'C', -1, MIN_EDGE_REFS - 1], ['A', 'B', 1, 30], ['B', 'C', 1, 30]]);
+  const r = solve(claim(), n);
+  assert.equal(r.totalPathsFound, 1);
+  assert.equal(r.paths[0].steps.length, 2);
+  assert.equal(r.verdict, 'CONSISTENT');
 });
 
 test('paths are ranked by weakest link', () => {
   const r = solve(
     claim(),
-    net([['A', 'B', 1, 2], ['B', 'C', 1, 2], ['A', 'D', 1, 40], ['D', 'C', 1, 40]]),
+    net([['A', 'B', 1, 3], ['B', 'C', 1, 3], ['A', 'D', 1, 40], ['D', 'C', 1, 40]]),
   );
   assert.equal(r.paths[0].minRefs, 40);
 });

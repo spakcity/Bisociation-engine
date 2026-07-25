@@ -24,7 +24,7 @@ import {
   type Tier1Result,
 } from '../types'
 import { explainVerdict } from './explain'
-import { enumeratePaths } from './paths'
+import { enumerateShortestPaths } from './paths'
 
 /**
  * The drug's own effect on its target is the first factor in every product.
@@ -43,7 +43,15 @@ function scorePath(steps: PathStep[], drugEffectOnTarget: Sign, required: Sign):
 
 export function solve(claim: CompiledClaim, net: SignedNetwork): Tier1Result {
   const required = requiredSign(claim.diseaseDirection)
-  const { paths: rawPaths, truncated } = enumeratePaths(net, claim.target, claim.diseaseGene)
+
+  // Shortest routes only. See enumerateShortestPaths for why: counting every
+  // route up to the depth limit made almost every claim CONTESTED regardless of
+  // its merit, which is a verdict that decides nothing.
+  const {
+    paths: rawPaths,
+    truncated,
+    hops,
+  } = enumerateShortestPaths(net, claim.target, claim.diseaseGene)
 
   const scored = rawPaths.map((steps) => scorePath(steps, claim.drugEffectOnTarget, required))
 
@@ -68,6 +76,7 @@ export function solve(claim: CompiledClaim, net: SignedNetwork): Tier1Result {
   return {
     verdict,
     requiredSign: required,
+    hops,
     consistencyFraction: consistencyFraction(consistentCount, refutedCount),
     consistentCount,
     refutedCount,
@@ -84,6 +93,7 @@ export function solve(claim: CompiledClaim, net: SignedNetwork): Tier1Result {
       undeterminedCount,
       requiredSign: required,
       truncated,
+      hops,
     }),
   }
 }

@@ -25,6 +25,7 @@ export interface ExplainInput {
   undeterminedCount: number
   requiredSign: Sign
   truncated: boolean
+  hops: number | null
 }
 
 /**
@@ -42,12 +43,16 @@ export function explainVerdict(input: ExplainInput): string {
     undeterminedCount,
     requiredSign,
     truncated,
+    hops,
   } = input
 
   const decisive = consistentCount + refutedCount
   const need = directionWord(requiredSign)
   const wrong = directionWord((requiredSign * -1) as Sign)
   const cap = truncated ? ' (capped)' : ''
+  // Naming the hop count keeps the sentence honest about what was counted: the
+  // shortest routes, not every route in the network.
+  const at = hops == null ? '' : ` at ${hops} hop${hops === 1 ? '' : 's'}`
 
   if (verdict === 'UNDETERMINED') {
     if (undeterminedCount === 0) {
@@ -57,12 +62,12 @@ export function explainVerdict(input: ExplainInput): string {
   }
 
   if (verdict === 'REFUTED') {
-    return clamp(`${refutedCount} of ${decisive} paths predict ${diseaseGene} ${wrong}; disease requires ${need}.${cap}`)
+    return clamp(`All ${refutedCount} paths${at} predict ${diseaseGene} ${wrong}; disease requires ${need}.${cap}`)
   }
 
   if (verdict === 'CONSISTENT') {
-    return clamp(`${consistentCount} of ${decisive} paths predict ${diseaseGene} ${need}, as required.${cap}`)
+    return clamp(`All ${consistentCount} paths${at} predict ${diseaseGene} ${need}, as required.${cap}`)
   }
 
-  return clamp(`${consistentCount} of ${decisive} paths predict ${diseaseGene} ${need}, ${refutedCount} predict ${wrong}.`)
+  return clamp(`${consistentCount} of ${decisive} paths${at} predict ${diseaseGene} ${need}, ${refutedCount} ${wrong}.`)
 }

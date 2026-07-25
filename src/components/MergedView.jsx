@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import BioGraph from './BioGraph'
 import { MergedContextHeader } from './GraphContextLabels'
+import LadderRail from './LadderRail'
 import ReceiptPanel from './ReceiptPanel'
 import { buildMergedGraphData } from '../utils/buildGraphData'
 import { loadNetwork } from '../engine/network'
@@ -26,6 +27,10 @@ export default function MergedView({ drugNodes, diseaseNodes, drugName, diseaseN
   const [revealed, setRevealed] = useState(() => new Set())
   const [summary, setSummary] = useState(null)
   const [selectedLinkId, setSelectedLinkId] = useState(null)
+  const [tier3, setTier3] = useState(null)
+  // The rail needs something to show before anyone clicks an edge, so it follows
+  // the recolour and then holds on the last verdict computed.
+  const [lastRevealedId, setLastRevealedId] = useState(null)
 
   const pending = useRef([])
   const timer = useRef(null)
@@ -56,6 +61,7 @@ export default function MergedView({ drugNodes, diseaseNodes, drugName, diseaseN
         return
       }
       setRevealed((prev) => new Set(prev).add(next))
+      setLastRevealedId(next)
     }, REVEAL_STAGGER_MS)
   }, [])
 
@@ -78,6 +84,7 @@ export default function MergedView({ drugNodes, diseaseNodes, drugName, diseaseN
       onRejected: (r) => {
         setRejected((prev) => ({ ...prev, [r.linkId]: r }))
       },
+      onTier3: setTier3,
       onScore: (linkId, score) => {
         setHypotheses((prev) => {
           const existing = prev[linkId]
@@ -194,6 +201,11 @@ export default function MergedView({ drugNodes, diseaseNodes, drugName, diseaseN
           </span>
         )}
       </div>
+
+      {/* Hidden while the receipt is open, which covers the same edge in full. */}
+      {selectedLinkId == null && (
+        <LadderRail hypothesis={hypotheses[lastRevealedId] ?? null} tier3={tier3} />
+      )}
 
       <ReceiptPanel
         hypothesis={selectedLinkId == null ? null : (hypotheses[selectedLinkId] ?? null)}

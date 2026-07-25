@@ -44,17 +44,44 @@ CRITICAL RULES:
 - Node IDs: use "d1", "d2", ... for drug nodes and "e1", "e2", ... for disease nodes.
 - Categories must be one of: "mechanism", "target", "pathway", "action", "gene", "symptom"
 
+SYMBOLS — this field decides whether a node can be verified:
+- For every node that corresponds to a specific human protein or gene, set "symbol"
+  to its official HGNC symbol, uppercase, no spaces: JAK2, STAT3, MTOR, NR3C1, RELA.
+- Use the gene symbol even when the node is about the protein.
+- Set "symbol" to null when the node is a pathway, a phenotype, a drug class, a
+  process, or a protein complex. Do not invent a symbol to fill the field, and do
+  not use a complex name such as "AMPK" or "NF-kB" — name a single subunit
+  instead (PRKAA1, RELA).
+- Prefer nodes that DO have a symbol. Aim for at least four of them per side.
+
 Return ONLY valid JSON matching this exact schema (no markdown, no explanation):
 {
   "drugNodes": [
-    { "id": "d1", "label": "...", "category": "mechanism|target|pathway|action", "description": "One sentence description" }
+    { "id": "d1", "label": "...", "category": "mechanism|target|pathway|action", "symbol": "JAK2", "description": "One sentence description" }
   ],
   "diseaseNodes": [
-    { "id": "e1", "label": "...", "category": "gene|mechanism|pathway|symptom", "description": "One sentence description" }
+    { "id": "e1", "label": "...", "category": "gene|mechanism|pathway|symptom", "symbol": "IL6", "description": "One sentence description" }
   ]
 }`
 
 const SYSTEM_PROMPT_DISGENET_ADDENDUM = `When DISGENET gene-disease association data appears in the user message under "--- DISGENET GENE-DISEASE ASSOCIATIONS ---", disease nodes MUST prioritize genes supported by that list and stay consistent with the association evidence. You may still add mechanisms, pathways, and phenotypes that cohere with those genes.`
+
+/**
+ * Coerce the model's `symbol` into GraphNode's `string | null`.
+ *
+ * A guess, not a fact — the model is asked for an HGNC symbol and frequently
+ * offers something that merely looks like one. Nothing may use this value until
+ * resolveSymbol() has checked it against the network, so the only job here is to
+ * make the shape predictable and turn the many ways of saying "none" into null.
+ */
+function normalizeNode(node) {
+  const raw = node?.symbol
+  const symbol =
+    typeof raw === 'string' && raw.trim().length > 0 && raw.trim().toLowerCase() !== 'null'
+      ? raw.trim().toUpperCase()
+      : null
+  return { ...node, symbol }
+}
 
 /**
  * Call OpenAI to decompose drug data + disease into structured graph nodes.
@@ -113,6 +140,9 @@ ${disgenetBlock}
     if (!Array.isArray(parsed.drugNodes) || !Array.isArray(parsed.diseaseNodes)) {
       throw new Error('Missing drugNodes or diseaseNodes arrays.')
     }
+
+    parsed.drugNodes = parsed.drugNodes.map(normalizeNode)
+    parsed.diseaseNodes = parsed.diseaseNodes.map(normalizeNode)
 
     console.log(
       '[llm] decompose parsed node counts:',

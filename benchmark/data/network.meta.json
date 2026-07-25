@@ -1,0 +1,14 @@
+{
+  "builtAt": "2026-07-25T05:18:01.807Z",
+  "datasets": [
+    "omnipath",
+    "dorothea",
+    "collectri"
+  ],
+  "nodeCount": 13229,
+  "edgeCount": 99082,
+  "skippedComplexEdges": 75709,
+  "skippedUndirected": 0,
+  "signConflicts": 131,
+  "signedEdgeCount": 61428
+}

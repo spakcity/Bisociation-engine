@@ -26,4 +26,20 @@ export default defineConfig([
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
     },
   },
+  {
+    // Serverless functions, the build script and the Vite config all run in
+    // Node, where process and Buffer exist and the browser globals do not.
+    files: ['api/**/*.js', 'scripts/**/*.mjs', 'vite.config.js'],
+    languageOptions: {
+      globals: globals.node,
+    },
+  },
+  {
+    // The benchmark harness spans both: scoring scripts run under Node, the page
+    // runs in the browser, and several modules are shared by each.
+    files: ['benchmark/**/*.{js,mjs,jsx}'],
+    languageOptions: {
+      globals: { ...globals.node, ...globals.browser },
+    },
+  },
 ])

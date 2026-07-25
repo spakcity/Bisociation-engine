@@ -1,40 +1,68 @@
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap');
 @import "tailwindcss";
+
+/*
+ * Light cream palette — aligned with benchmark/styles.css so the product and
+ * the evaluation page read as one system. Token names are unchanged: ink is
+ * the surface, bone is primary text.
+ *
+ * Three type roles, and the split carries the argument: prose is human, mono is
+ * machine. The serif appears on headlines; every sign chain and PMID is mono.
+ */
+@theme {
+  --color-ink: #faf9f5;
+  --color-ink-raised: #ffffff;
+  --color-bone: #141413;
+  --color-slate: #6b6560;
+  --color-oxide: #b53d28;
+  --color-ochre: #92680f;
+  --color-cyan: #0d7a72;
+
+  --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+}
 
 body {
   margin: 0;
-  background: #06060f;
-  color: #fafafa;
-  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--color-ink);
+  color: var(--color-bone);
+  font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 3px;
+}
+
+.hairline {
+  border-color: color-mix(in srgb, var(--color-slate) 28%, transparent);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * The sequential recolour becomes instant rather than being removed: the
+ * information is in the colours, not in the motion.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 #root {
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-}
-
-.bisociate-btn {
-  box-shadow:
-    0 0 20px rgba(139, 92, 246, 0.25),
-    0 0 60px rgba(139, 92, 246, 0.08);
-  animation: bisociate-pulse 2.4s ease-in-out infinite;
-}
-
-@keyframes bisociate-pulse {
-  0%, 100% {
-    box-shadow:
-      0 0 24px rgba(6, 182, 212, 0.2),
-      0 0 48px rgba(217, 70, 239, 0.12),
-      0 0 80px rgba(217, 70, 239, 0.06);
-  }
-  50% {
-    box-shadow:
-      0 0 32px rgba(6, 182, 212, 0.35),
-      0 0 64px rgba(217, 70, 239, 0.2),
-      0 0 100px rgba(217, 70, 239, 0.1);
-  }
 }
 
 @keyframes wireframe-spin {
@@ -110,79 +138,41 @@ body {
   animation: tagline-in 1s ease-out 0.35s both;
 }
 
-.glass-panel {
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow:
-    0 0 0 1px rgba(6, 182, 212, 0.04) inset,
-    0 24px 80px rgba(0, 0, 0, 0.45);
+.panel-card {
+  border: 1px solid color-mix(in srgb, var(--color-slate) 22%, transparent);
+  background: var(--color-ink-raised);
+  box-shadow: 0 1px 2px rgba(20, 20, 19, 0.04);
 }
 
-/* Gradient frame around session / panel context chips */
-.graph-context-shell {
-  background: linear-gradient(
-    125deg,
-    rgba(6, 182, 212, 0.5),
-    rgba(34, 211, 238, 0.12) 40%,
-    rgba(217, 70, 239, 0.15) 60%,
-    rgba(217, 70, 239, 0.45)
-  );
-  box-shadow:
-    0 0 40px rgba(6, 182, 212, 0.12),
-    0 0 72px rgba(217, 70, 239, 0.08);
+.input-field {
+  border: 1px solid color-mix(in srgb, var(--color-slate) 28%, transparent);
+  background: var(--color-ink-raised);
+  color: var(--color-bone);
+  transition: border-color 150ms ease;
 }
 
-.graph-context-shell--cyan {
-  background: linear-gradient(155deg, rgba(6, 182, 212, 0.55), rgba(6, 182, 212, 0.06));
-  box-shadow: 0 0 36px rgba(6, 182, 212, 0.14);
+.input-field::placeholder {
+  color: color-mix(in srgb, var(--color-slate) 72%, transparent);
 }
 
-.graph-context-shell--fuchsia {
-  background: linear-gradient(205deg, rgba(217, 70, 239, 0.55), rgba(217, 70, 239, 0.06));
-  box-shadow: 0 0 36px rgba(217, 70, 239, 0.14);
+.input-field:focus {
+  border-color: color-mix(in srgb, var(--color-cyan) 55%, transparent);
+  outline: none;
 }
 
-.input-glow-cyan:focus {
-  box-shadow:
-    0 0 0 1px rgba(6, 182, 212, 0.45),
-    0 0 24px rgba(6, 182, 212, 0.12),
-    inset 0 0 20px rgba(6, 182, 212, 0.06);
+.btn-primary {
+  background: var(--color-bone);
+  color: var(--color-ink);
+  transition: opacity 150ms ease;
 }
 
-.input-glow-fuchsia:focus {
-  box-shadow:
-    0 0 0 1px rgba(217, 70, 239, 0.45),
-    0 0 24px rgba(217, 70, 239, 0.12),
-    inset 0 0 20px rgba(217, 70, 239, 0.06);
+.btn-primary:not(:disabled):hover {
+  opacity: 0.88;
 }
 
-@keyframes gradient-shift {
-  0%,
-  100% {
-    background-position: 0% 50%;
-  }
-  50% {
-    background-position: 100% 50%;
-  }
-}
-
-.btn-gradient-border {
-  background: linear-gradient(120deg, #06b6d4, #22d3ee, #d946ef, #e879f0, #06b6d4);
-  background-size: 220% 220%;
-  animation: gradient-shift 10s ease infinite;
-  box-shadow:
-    0 0 24px rgba(6, 182, 212, 0.25),
-    0 0 48px rgba(217, 70, 239, 0.15);
-  transition: box-shadow 300ms ease, filter 300ms ease;
-}
-
-.btn-gradient-border:not(:disabled):hover {
-  box-shadow:
-    0 0 32px rgba(6, 182, 212, 0.4),
-    0 0 64px rgba(217, 70, 239, 0.22);
-  filter: brightness(1.05);
+.btn-primary:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 .animate-wireframe-spin {

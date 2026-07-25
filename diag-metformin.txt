@@ -1,0 +1,32 @@
+metformin / type 2 diabetes
+
+DRUG NODES
+  null           FAIL MISSING               mechanism/Inhibition of mitochondrial complex I
+  PRKAA1         OK PRKAA1 out=72           mechanism/AMP-activated protein kinase activation
+  SLC22A1        FAIL NOT_IN_NETWORK        target/Organic cation transporter-1 (OCT1)
+  null           FAIL MISSING               mechanism/Inhibition of gluconeogenesis
+  null           FAIL MISSING               action/Increased peripheral glucose uptake
+  null           FAIL MISSING               action/Biguanides
+  null           FAIL MISSING               mechanism/Inhibition of fructose-1,6-bisphosphatase
+  null           FAIL MISSING               mechanism/Inhibition of adenylate cyclase
+  null           FAIL MISSING               mechanism/Reduction of intestinal glucose absorption
+
+DISEASE NODES
+  null           FAIL MISSING               mechanism/Insulin resistance
+  SLC2A4         FAIL NOT_IN_NETWORK        gene/GLUT4
+  null           FAIL MISSING               symptom/Hyperglycemia
+  null           FAIL MISSING               mechanism/Increased hepatic glucose production
+  null           FAIL MISSING               symptom/Increased levels of pro-inflammatory cytokines
+  null           FAIL MISSING               symptom/Obesity
+  null           FAIL MISSING               pathway/AMPK pathway
+  null           FAIL MISSING               symptom/Dyslipidemia
+  PPARG          OK PPARG out=386           gene/PPARgamma
+
+candidates=1 rejected=80 deferred=0
+  CAND PRKAA1 -> PPARG
+
+REJECTION REASONS {
+ "UNRESOLVED_TARGET": 72,
+ "UNRESOLVED_DISEASE_GENE": 8
+}
+sample rejected: {"linkId":"d1-e1","status":"UNRESOLVED_TARGET","message":"No drug target gene proposed for \"Inhibition of mitochondrial complex I\"."}

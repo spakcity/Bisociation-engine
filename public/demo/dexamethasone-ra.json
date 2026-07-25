@@ -1,0 +1,173 @@
+{
+  "drug": "dexamethasone",
+  "disease": "rheumatoid arthritis",
+  "drugName": "Dexamethasone",
+  "drugData": {
+    "cid": 5743,
+    "name": "Dexamethasone",
+    "sections": [
+      {
+        "heading": "Drug Indication",
+        "text": "Dexamethasone and [ciprofloxacin] otic suspension is indicated for bacterial infections with inflammation in acute otitis media and acute otitis externa. Intramuscular and intravenous injections are indicated for a number of endocrine, rheumatic, collagen, dermatologic, allergic, ophthalmic, gastrointestinal, respiratory, hematologic, neoplastic, edematous, and other conditions. Oral tablets are indicated for the treatment of multiple myeloma. An intravitreal implant is indicated for some forms of macular edema and non-infectious posterior uveitis affecting the posterior of the eye. Various ophthalmic formulations are indicated for inflammatory conditions of the eye.\nFDA Label\nDexamethasone has a wide variety of uses in the medical field. As a treatment, dexamethasone has been useful in treating acute exacerbations of multiple sclerosis, allergies, cerebral edema, inflammation, and shock. Patients with conditions such as asthma, atopic and contact dermatitis, and drug hypersensitivity reactions have benefited from dexamethasone. In endocrinology, dexamethasone has been found useful as a test for Cushing syndrome."
+      },
+      {
+        "heading": "Drug Classes",
+        "text": "Breast Feeding; Lactation; Milk, Human; Corticosteroids, Topical; Corticosteroids, Ophthalmic; Glucocorticoids; Anti-Inflammatory Agents; Dermatologic Agents\nBreast Feeding; Lactation; Milk, Human; Corticosteroids, Systemic; Glucocorticoids; Anti-Inflammatory Agents"
+      },
+      {
+        "heading": "MeSH Pharmacological Classification",
+        "text": "Substances that reduce or suppress INFLAMMATION.\nDrugs used to prevent NAUSEA or VOMITING.\nA group of CORTICOSTEROIDS that affect carbohydrate metabolism (GLUCONEOGENESIS, liver glycogen deposition, elevation of BLOOD SUGAR), inhibit ADRENOCORTICOTROPIC HORMONE secretion, and possess pronounced anti-inflammatory activity. They also play a role in fat and protein metabolism, maintenance of arterial blood pressure, alteration of the connective tissue response to injury, reduction in the number of circulating lymphocytes, and functioning of the central nervous system.\nAntineoplastic agents that are used to treat hormone-sensitive tumors. Hormone-sensitive tumors may be hormone-dependent, hormone-responsive, or both. A hormone-dependent tumor regresses on removal of the hormonal stimulus, by surgery or pharmacological block. Hormone-responsive tumors may regress when pharmacologic amounts of hormones are administered regardless of whether previous signs of hormone sensitivity were observed. The major hormone-responsive cancers include carcinomas of the breast, prostate, and endometrium; lymphomas; and certain leukemias. (From AMA Drug Evaluations Annual 1994, p2079)"
+      },
+      {
+        "heading": "FDA Pharmacological Classification",
+        "text": "7S5I7G3JQL\nDEXAMETHASONE\nEstablished Pharmacologic Class [EPC] - Corticosteroid\nMechanisms of Action [MoA] - Corticosteroid Hormone Receptor Agonists\nDexamethasone is a Corticosteroid. The mechanism of action of dexamethasone is as a Corticosteroid Hormone Receptor Agonist.\nDEXAMETHASONE\nCorticosteroid Hormone Receptor Agonists [MoA]; Corticosteroid [EPC]\nDEXAMETHASONE 1.5 MG\nCorticosteroid [EPC]; Corticosteroid Hormone Receptor Agonists [MoA]\nDEXAMETHASONE INTENSOL\nCorticosteroid Hormone Receptor Agonists [MoA]; Corticosteroid [EPC]\nDEXAMETHASONE OINTMENT\nCorticosteroid [EPC]; Corticosteroid Hormone Receptor Agonists [MoA]"
+      },
+      {
+        "heading": "ATC Code",
+        "text": "H02AB02\nH02AB02\nR - Respiratory system\nR01 - Nasal preparations\nR01A - Decongestants and other nasal preparations for topical use\nR01AD - Corticosteroids\nR01AD03 - Dexamethasone\nA - Alimentary tract and metabolism\nA01 - Stomatological preparations\nA01A - Stomatological preparations\nA01AC - Corticosteroids for local oral treatment\nA01AC02 - Dexamethasone\nS - Sensory organs\nS01 - Ophthalmologicals\nS01B - Antiinflammatory agents\nS01BA - Corticosteroids, plain\nS01BA01 - Dexamethasone\nS - Sensory organs\nS03 - Ophthalmological and otological preparations\nS03B - Corticosteroids\nS03BA - Corticosteroids\nS03BA01 - Dexamethasone\nD - Dermatologicals\nD07 - Corticosteroids, dermatological preparations\nD07A - Corticosteroids, plain\nD07AB - Corticosteroids, moderately potent (group ii)\nD07AB19 - Dexamethasone\nD - Dermatologicals\nD10 - Anti-acne preparations\nD10A - Anti-acne preparations for topical use\nD10AA - Corticosteroids, combinations for treatment of acne\nD10AA03 - Dexamethasone\nC - Cardiovascular system\nC05 - Vasoprotectives\nC05A - Agents for treatment of hemorrhoids and anal fissures for topical use\nC05AA - Corticosteroids\nC05AA09 - Dexamethasone\nS - Sensory organs\nS02 - Otologicals\nS02B - Corticosteroids\nS02BA - Corticosteroids\nS02BA06 - Dexamethasone\nS - Sensory organs\nS01 - Ophthalmologicals\nS01C - Antiinflammatory agents and antiinfectives in combination\nS01CB - Corticosteroids/antiinfectives/mydriatics in combination\nS01CB01 - Dexamethasone\nH - Systemic hormonal preparations, excl. sex hormones and insulins\nH02 - Corticosteroids for systemic use\nH02A - Corticosteroids for systemic use, plain\nH02AB - Glucocorticoids\nH02AB02 - Dexamethasone\nD - Dermatologicals\nD07 - Corticosteroids, dermatological preparations\nD07X - Corticosteroids, other combinations\nD07XB - Corticosteroids, moderately potent, other combinations\nD07XB05 - Dexamethasone\nQS - Sensory organs\nQS03 - Ophthalmological and otological preparations\nQS03B - Corticosteroids\nQS03BA - Corticosteroids\nQS03BA01 - Dexamethasone\nQS - Sensory organs\nQS01 - Ophthalmologicals\nQS01B - Antiinflammatory agents\nQS01BA - Corticosteroids, plain\nQS01BA01 - Dexamethasone\nQD - Dermatologicals\nQD07 - Corticosteroids, dermatological preparations\nQD07X - Corticosteroids, other combinations\nQD07XB - Corticosteroids, moderately potent, other combinations\nQD07XB05 - Dexamethasone\nQS - Sensory organs\nQS01 - Ophthalmologicals\nQS01C - Antiinflammatory agents and antiinfectives in combination\nQS01CB - Corticosteroids/antiinfectives/mydriatics in combination\nQS01CB01 - Dexamethasone\nQC - Cardiovascular system\nQC05 - Vasoprotectives\nQC05A - Agents for treatment of hemorrhoids and anal fissures for topical use\nQC05AA - Corticosteroids\nQC05AA09 - Dexametasone\nQH - Systemic hormonal preparations, excl. sex hormones and insulin\nQH02 - Corticosteroids for systemic use\nQH02A - Corticosteroids for systemic use, plain\nQH02AB - Glucocorticoids\nQH02AB02 - Dexamethasone\nQD - Dermatologicals\nQD10 - Anti-acne preparations\nQD10A - Anti-acne preparations for topical use\nQD10AA - Corticosteroides, combinations for treatment of acne\nQD10AA03 - Dexamethasone\nQR - Respiratory system\nQR01 - Nasal preparations\nQR01A - Decongestants and other nasal preparations for topical use\nQR01AD - Corticosteroids\nQR01AD03 - Dexamethasone\nQD - Dermatologicals\nQD07 - Corticosteroids, dermatological preparations\nQD07A - Corticosteroids, plain\nQD07AB - Corticosteroids, moderately potent (group ii)\nQD07AB19 - Dexamethasone\nQS - Sensory organs\nQS02 - Otologicals\nQS02B - Corticosteroids\nQS02BA - Corticosteroids\nQS02BA06 - Dexamethasone\nQA - Alimentary tract and metabolism\nQA01 - Stomatological preparations\nQA01A - Stomatological preparations\nQA01AC - Corticosteroids for local oral treatment\nQA01AC02 - Dexamethasone\nC05AA09; H02AB02; L01AA01"
+      },
+      {
+        "heading": "Absorption, Distribution and Excretion",
+        "text": "Absorption via the intramuscular route is slower than via the intravenous route. A 3mg intramuscular dose reaches a Cmax of 34.6±6.0ng/mL with a Tmax of 2.0±1.2h and an AUC of 113±38ng\\*h/mL. A 1.5mg oral dose reaches a Cmax of 13.9±6.8ng/mL with a Tmax of 2.0±0.5h and an AUC of 331±50ng\\*h/mL. Oral dexamethasone is approximately 70-78% bioavailable in healthy subjects.\nCorticosteroids are generally eliminated predominantly in the urine. However, dexamethasone is <10% elminated in urine.\nA 1.5mg oral dose of dexamethasone has a volume of distribution of 51.0L, while a 3mg intramuscular dose has a volume of distribution of 96.0L.\nA 20mg oral tablet has a clearance of 15.7L/h. A 1.5mg oral dose of dexamethasone has a clearance of 15.6±4.9L/h while a 3.0mg intramuscular dose has a clearance of 9.9±1.4L/h.\nAbsorbed into aqueous humor, cornea, iris, choroid ciliary body, and retina. Systemic absorption occurs, but may be significant only at higher dosages or in extended pediatric therapy. /Corticosteroids (Ophthalmic)/\nDogs (mixed-breed) were administered dexamethasone alcohol or dexamethasone 21-isonicotinate as a solution iv or im (1 mg/kg bw), or dexamethasone 21-isonicotinate as a suspension im (0.1 or 1 mg/kg bw). Plasma concentrations were determined with HPLC up to 120 hours after treatment. The elimination half-life after iv administration was 120-140 minutes for both formulations. Following im administration, absorption was rapid with peak plasma concentrations at 30-40 minutes for both solutions. Bioavailability after im administration was 100% for dexamethasone alcohol but 40% for dexamethasone 21-isonicotinate. After im administration of dexamethasone 21-isonicotinate as a suspension, dexamethasone was not detected in plasma, suggesting a long absorption phase\nCrl:SD(CD)BR rats were administered a single im dose of 9 ug, (1,2,4-3H)-dexamethasone/kg bw. Radioactivity was measured up to 96 hours after administration in plasma (pre- and post-freeze dried), urine, feces and expired air. Tritium exchange was measured in stored urine. Highest plasma levels were observed 6 hours after dosing (3.7 ug equivalents/g), declining rapidly thereafter to 0.15 ug equivalents/g. Within 24 hours 41% of the radioactivity was excreted in the urine. After 96 hours a mean of 44% of the radio-activity was excreted. Tritium exchange was observed both in plasma and urine. Following freeze-drying, the mean loss of radioactivity 96 hours after dosing was 87% and 37% in plasma and urine, respectively\nMale Wistar albino rats were administered 0.23 umol (1,2-3H) dexamethasone/kg bw, ip. Urine and feces were collected up to 4 days after treatment. Within 96 hours 74% of the dose was excreted, 30% in the urine and 44% in the feces\nFor more Absorption, Distribution and Excretion (Complete) data for DEXAMETHASONE (11 total), please visit the HSDB record page."
+      },
+      {
+        "heading": "Metabolism/Metabolites",
+        "text": "Dexamethasone is 6-hydroxylated by CYP3A4 to 6α- and 6β-hydroxydexamethasone. Dexamethasone is reversibly metabolized to 11-dehydrodexamethasone by corticosteroid 11-beta-dehydrogenase isozyme 2 and can also be converted back to dexamethasone by Corticosteroid 11-beta-dehydrogenase isozyme 1.\nMale Wistar albino rats were administered (3)H-dexamethasone orally at a dose of 1.14 nmol/kg bw. Thirty-one percent of the administered radioactivity was excreted in the urine within 4 days (most of it within the first 24 hours) as unconjugated metabolites. Unchanged dexamethasone accounted for 14%, 6-hydroxydexamethasone for 7.4%, and 20-dihydrodexamethasone for 1.1% of the urine radioactivity.\nIn the urine of rats administered 0.23 umol/kg bw (1,2-3H)- dexamethasone ip, 10% of the administered radioactivity was associated with one polar metabolite of dexamethasone, likely to be 6-hydroxy-dexamethasone\nNo parent compound could be detected in urine of patients after oral administration of a small dose of dexamethasone (<4 mg/day) for a few weeks. However, 60% was recovered as 6-beta-hydroxy-dexamethasone and 5-10% as 6-beta-hydroxy-20-dihydrodexamethasone. After the administration of about 15 mg dexamethasone/day metabolism occurred by an additional route involving epoxidation and subsequent hydrolysis, resulting in glycol formation in ring A\nDexamethasone has known human metabolites that include 6-beta-OH DEXAMETHASONE and 6-alpha-OH DEXAMETHASONE.\nHepatic."
+      },
+      {
+        "heading": "Mechanism of Action",
+        "text": "The short term effects of corticosteroids are decreased vasodilation and permeability of capillaries, as well as decreased leukocyte migration to sites of inflammation. Corticosteroids binding to the glucocorticoid receptor mediates changes in gene expression that lead to multiple downstream effects over hours to days.  Glucocorticoids inhibit neutrophil apoptosis and demargination; they inhibit phospholipase A2, which decreases the formation of arachidonic acid derivatives; they inhibit NF-Kappa B and other inflammatory transcription factors; they promote anti-inflammatory genes like interleukin-10.  Lower doses of corticosteroids provide an anti-inflammatory effect, while higher doses are immunosuppressive. High doses of glucocorticoids for an extended period bind to the mineralocorticoid receptor, raising sodium levels and decreasing potassium levels.\nCorticosteroids diffuse across cell membranes and complex with specific cytoplasmic receptors. These complexes then enter the cell nucleus, bind to DNA, and stimulate transcription of mRNA and subsequent protein synthesis of enzymes ultimately responsible for anti-inflammatory effects of topical application of corticosteroids to the eye. In high concentrations which may be achieved after topical application, corticosteroids may exert direct membrane effects. Corticosteroids decrease cellular and fibrinous exudation and tissue infiltration, inhibit fibroblastic and collagen-forming activity, retard epithelial regeneration, diminish postinflammatory neovascularization and reduce toward normal levels the excessive permeability of inflamed capillaries. /Corticosteroids (Otic)/\nGlucocorticoids are capable of suppressing the inflammatory process through numerous pathways. They interact with specific intracellular receptor proteins in target tissues to alter the expression of corticosteroid-responsive genes. Glucocorticoid-specific receptors in the cell cytoplasm bind with steroid ligands to form hormone-receptor complexes that eventually translocate to the cell nucleus. There these complexes bind to specific DNA sequences and alter their expression. The complexes may induce the transcription of mRNA leading to synthesis of new proteins. Such proteins include lipocortin, a protein known to inhibit PLA2a and thereby block the synthesis of prostaglandins, leukotrienes, and PAF. Glucocorticoids also inhibit the production of other mediators including AA metabolites such as COX, cytokines, the interleukins, adhesion molecules, and enzymes such as collagenase. /Glucocorticoids/\nCorticosteroids diffuse across cell membranes and complex with specific cytoplasmic receptors. These complexes then enter the cell nucleus, bind to DNA (chromatin), and stimulate transcription of messenger RNA (mRNA) and subsequent protein synthesis of various inhibitory enzymes responsible for the anti-inflammatory effects of topical corticosteroids. These anti-inflammatory effects include inhibition of early processes such as edema, fibrin deposition, capillary dilatation, movement of phagocttes into the area, and phagocytic activities. Later processes, such as capillary production, collagen deposition, and keloid formation also are inhibited by corticosteroids. The overall actions of topical corticosteroids are catabolic. /Corticosteroids (topical)/"
+      }
+    ]
+  },
+  "drugNodes": [
+    {
+      "id": "d1",
+      "label": "Corticosteroid Hormone Receptor Agonist",
+      "category": "mechanism",
+      "symbol": null,
+      "description": "Dexamethasone acts as an agonist for corticosteroid hormone receptors, mediating anti-inflammatory effects."
+    },
+    {
+      "id": "d2",
+      "label": "Glucocorticoid Receptor",
+      "category": "target",
+      "symbol": "NR3C1",
+      "description": "Dexamethasone binds to the glucocorticoid receptor (NR3C1) to exert its anti-inflammatory effects."
+    },
+    {
+      "id": "d3",
+      "label": "Inhibition of NF-kB",
+      "category": "mechanism",
+      "symbol": null,
+      "description": "Dexamethasone inhibits NF-kB, a key transcription factor in inflammatory responses."
+    },
+    {
+      "id": "d4",
+      "label": "Inhibition of Phospholipase A2",
+      "category": "mechanism",
+      "symbol": null,
+      "description": "Dexamethasone inhibits phospholipase A2, reducing the production of pro-inflammatory mediators."
+    },
+    {
+      "id": "d5",
+      "label": "Anti-Inflammatory Agent",
+      "category": "action",
+      "symbol": null,
+      "description": "Dexamethasone is classified as an anti-inflammatory agent used to treat various inflammatory conditions."
+    },
+    {
+      "id": "d6",
+      "label": "Inhibition of Cytokine Production",
+      "category": "mechanism",
+      "symbol": null,
+      "description": "Dexamethasone reduces the production of pro-inflammatory cytokines, such as IL-6."
+    },
+    {
+      "id": "d7",
+      "label": "Glucocorticoids",
+      "category": "action",
+      "symbol": null,
+      "description": "Dexamethasone belongs to the glucocorticoids class, which are steroid hormones with anti-inflammatory properties."
+    },
+    {
+      "id": "d8",
+      "label": "Inhibition of Neutrophil Apoptosis",
+      "category": "mechanism",
+      "symbol": null,
+      "description": "Dexamethasone inhibits neutrophil apoptosis, prolonging their lifespan in inflammatory sites."
+    },
+    {
+      "id": "d9",
+      "label": "Reduction of Capillary Permeability",
+      "category": "mechanism",
+      "symbol": null,
+      "description": "Dexamethasone decreases capillary permeability, reducing edema and inflammation."
+    }
+  ],
+  "diseaseNodes": [
+    {
+      "id": "e1",
+      "label": "IL6",
+      "category": "gene",
+      "symbol": "IL6",
+      "description": "IL6 is a pro-inflammatory cytokine involved in the pathogenesis of rheumatoid arthritis."
+    },
+    {
+      "id": "e2",
+      "label": "TNF-alpha",
+      "category": "gene",
+      "symbol": "TNF",
+      "description": "TNF-alpha is a key cytokine that promotes inflammation and is implicated in rheumatoid arthritis."
+    },
+    {
+      "id": "e3",
+      "label": "Rheumatoid Factor Production",
+      "category": "mechanism",
+      "symbol": null,
+      "description": "In rheumatoid arthritis, autoantibodies known as rheumatoid factors are produced, contributing to joint inflammation."
+    },
+    {
+      "id": "e4",
+      "label": "Joint Inflammation",
+      "category": "symptom",
+      "symbol": null,
+      "description": "Rheumatoid arthritis is characterized by inflammation of the joints, leading to pain and swelling."
+    },
+    {
+      "id": "e5",
+      "label": "MAPK Pathway",
+      "category": "pathway",
+      "symbol": null,
+      "description": "The MAPK signaling pathway is activated in rheumatoid arthritis, contributing to inflammation and joint destruction."
+    },
+    {
+      "id": "e6",
+      "label": "Autoimmune Response",
+      "category": "mechanism",
+      "symbol": null,
+      "description": "Rheumatoid arthritis involves an autoimmune response where the immune system attacks synovial joints."
+    },
+    {
+      "id": "e7",
+      "label": "IL1B",
+      "category": "gene",
+      "symbol": "IL1B",
+      "description": "IL1B is another pro-inflammatory cytokine that plays a role in the pathology of rheumatoid arthritis."
+    },
+    {
+      "id": "e8",
+      "label": "Synovial Hyperplasia",
+      "category": "symptom",
+      "symbol": null,
+      "description": "Rheumatoid arthritis is associated with synovial hyperplasia, leading to joint swelling."
+    },
+    {
+      "id": "e9",
+      "label": "Apoptosis Resistance",
+      "category": "mechanism",
+      "symbol": null,
+      "description": "Cells in rheumatoid arthritis may exhibit resistance to apoptosis, contributing to chronic inflammation."
+    }
+  ]
+}

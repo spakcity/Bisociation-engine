@@ -1,0 +1,70 @@
+TIER3 PRIOR_FAILURE: NCT05165771 Sponsor decision to withdraw study.
+
+tofacitinib / rheumatoid arthritis
+compiled 12, not groundable 69, deferred 0
+
+VERDICTS
+  STAT1    -> STAT3    REFUTED       hops=1 paths=  1 C=0 R=1 llm=8
+      STAT1 -> STAT3   −*−
+      All 1 paths at 1 hop predict STAT3 up; disease requires down.
+      sign=-1 quote="Tofacitinib is a partial and reversible janus kinase (JAK) inhibitor that will prevent the body from responding to cytokine signals. By inhibiting JAKs, tofacitinib prevents the phosphorylation and activation of STATs."
+      notes=The text does not specify the direction of STAT3 in rheumatoid arthritis.
+  JAK2     -> STAT3    CONSISTENT    hops=1 paths=  1 C=1 R=0 llm=9
+      JAK2 -> STAT3   −*+
+      All 1 paths at 1 hop predict STAT3 down, as required.
+      sign=-1 quote="Tofacitinib is a partial and reversible janus kinase (JAK) inihibitor that will prevent the body from responding to cytokine signals. By inhibiting JAKs, tofacitinib prevents the phosphorylation and activation of STATs."
+      notes=The text specifies inhibition of JAKs but does not directly mention STAT3.
+  JAK1     -> STAT3    CONSISTENT    hops=1 paths=  1 C=1 R=0 llm=9
+      JAK1 -> STAT3   −*+
+      All 1 paths at 1 hop predict STAT3 down, as required.
+      sign=-1 quote="Tofacitinib is a partial and reversible janus kinase (JAK) inhibitor that will prevent the body from responding to cytokine signals. By inhibiting JAKs, tofacitinib prevents the phosphorylation and activation of STATs."
+      notes=STAT3 is involved in the JAK-STAT pathway, which is relevant to rheumatoid arthritis.
+  STAT1    -> TNF      CONSISTENT    hops=1 paths=  1 C=1 R=0 llm=8
+      STAT1 -> TNF   −*+
+      All 1 paths at 1 hop predict TNF down, as required.
+      sign=-1 quote="Tofacitinib is a partial and reversible janus kinase (JAK) inhibitor that will prevent the body from responding to cytokine signals."
+      notes=The text does not specify the expression level of TNF in rheumatoid arthritis.
+  STAT1    -> IL6      CONSISTENT    hops=1 paths=  1 C=1 R=0 llm=9
+      STAT1 -> IL6   −*+
+      All 1 paths at 1 hop predict IL6 down, as required.
+      sign=-1 quote="Tofacitinib is a partial and reversible janus kinase (JAK) inhibitor that will prevent the body from responding to cytokine signals."
+      notes=The text does not specify the direction of IL6 in rheumatoid arthritis.
+  STAT1    -> IL17A    CONSISTENT    hops=1 paths=  1 C=1 R=0 llm=8
+      STAT1 -> IL17A   −*+
+      All 1 paths at 1 hop predict IL17A down, as required.
+      sign=-1 quote="Tofacitinib is a partial and reversible janus kinase (JAK) inhibitor that will prevent the body from responding to cytokine signals."
+      notes=The text does not specify the effect of IL17A in rheumatoid arthritis.
+  JAK2     -> TNF      CONTESTED     hops=2 paths=  6 C=4 R=2 llm=9
+      JAK2 -> STAT3 -> TNF   −*+*+
+      4 of 6 paths at 2 hops predict TNF down, 2 up.
+      sign=-1 quote="Tofacitinib is a targeted synthetic small molecule that is an oral inhibitor of Janus kinases (JAKs)."
+      notes=The text does not specify the expression level of TNF in rheumatoid arthritis.
+  JAK1     -> TNF      CONTESTED     hops=2 paths=  4 C=3 R=1 llm=9
+      JAK1 -> STAT3 -> TNF   −*+*+
+      3 of 4 paths at 2 hops predict TNF down, 1 up.
+      sign=-1 quote="Tofacitinib is a targeted synthetic small molecule that is an oral inhibitor of Janus kinases (JAKs)."
+      notes=The text does not specify the expression level of TNF in rheumatoid arthritis.
+  JAK2     -> IL6      CONTESTED     hops=2 paths=  4 C=3 R=1 llm=9
+      JAK2 -> STAT3 -> IL6   −*+*+
+      3 of 4 paths at 2 hops predict IL6 down, 1 up.
+      sign=-1 quote="Tofacitinib is a partial and reversible janus kinase (JAK) inihibitor that will prevent the body from responding to cytokine signals."
+      notes=The text indicates inhibition of JAKs but does not specify the effect on IL6 directly.
+  JAK2     -> IL17A    CONTESTED     hops=2 paths=  6 C=4 R=2 llm=9
+      JAK2 -> STAT3 -> IL17A   −*+*+
+      4 of 6 paths at 2 hops predict IL17A down, 2 up.
+      sign=-1 quote="Tofacitinib is a targeted synthetic small molecule that is an oral inhibitor of Janus kinases (JAKs)."
+      notes=The text does not specify the expression level of IL17A in rheumatoid arthritis.
+  JAK1     -> IL6      CONSISTENT    hops=2 paths=  3 C=3 R=0 llm=9
+      JAK1 -> STAT3 -> IL6   −*+*+
+      All 3 paths at 2 hops predict IL6 down, as required.
+      sign=-1 quote="Tofacitinib is a partial and reversible janus kinase (JAK) inhibitor that will prevent the body from responding to cytokine signals."
+      notes=The text does not specify the expression level of IL6 in rheumatoid arthritis.
+  JAK1     -> IL17A    CONTESTED     hops=2 paths=  4 C=2 R=2 llm=9
+      JAK1 -> STAT3 -> IL17A   −*+*+
+      2 of 4 paths at 2 hops predict IL17A down, 2 up.
+      sign=-1 quote="Tofacitinib is a targeted synthetic small molecule that is an oral inhibitor of Janus kinases (JAKs)."
+      notes=The text does not specify the expression level of IL17A in rheumatoid arthritis.
+
+SPREAD {"REFUTED":1,"CONSISTENT":6,"CONTESTED":5}
+
+TIER4 sample: {"assayName":"Transcriptional reporter assay","estimatedCostUSD":1600,"estimatedWeeks":3,"isMock":true}

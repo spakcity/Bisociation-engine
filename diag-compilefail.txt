@@ -1,0 +1,9 @@
+attempt 0: status=COMPILED
+  message=
+  claim={"drug":"metformin","disease":"type 2 diabetes","target":"PRKAA1","drugEffectOnTarget":0,"diseaseGene":"PPARG","diseaseDirection":"UP","extractionNotes":"Sign withdrawn to unknown: the model asserted a direction without quoting the text. Model note: The text does not specify the effect of metformin on PRKAA1.","sourceQuote":""}
+attempt 1: status=COMPILED
+  message=
+  claim={"drug":"metformin","disease":"type 2 diabetes","target":"PRKAA1","drugEffectOnTarget":0,"diseaseGene":"PPARG","diseaseDirection":"UP","extractionNotes":"Sign withdrawn to unknown: the model asserted a direction without quoting the text. Model note: The text does not specify the effect of metformin on PRKAA1.","sourceQuote":""}
+attempt 2: status=COMPILED
+  message=
+  claim={"drug":"metformin","disease":"type 2 diabetes","target":"PRKAA1","drugEffectOnTarget":0,"diseaseGene":"PPARG","diseaseDirection":"UP","extractionNotes":"Sign withdrawn to unknown: the model asserted a direction without quoting the text. Model note: The text does not specify the effect of metformin on PRKAA1.","sourceQuote":""}

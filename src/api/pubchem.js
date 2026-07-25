@@ -1,6 +1,5 @@
 import { parseCompoundRecord } from './parsePubChem'
-
-const BASE = '/pubchem-api'
+import { proxyUrl } from './endpoints'
 
 /**
  * Resolve a drug name to a PubChem Compound ID (CID).
@@ -9,7 +8,7 @@ const BASE = '/pubchem-api'
  */
 export async function fetchDrugCid(drugName) {
   const encoded = encodeURIComponent(drugName.trim())
-  const url = `${BASE}/rest/pug/compound/name/${encoded}/cids/JSON`
+  const url = proxyUrl('pubchem', `/rest/pug/compound/name/${encoded}/cids/JSON`)
 
   const res = await fetch(url)
 
@@ -36,7 +35,7 @@ export async function fetchDrugCid(drugName) {
  * Returns the raw JSON (Record object) from PubChem.
  */
 export async function fetchCompoundView(cid) {
-  const url = `${BASE}/rest/pug_view/data/compound/${cid}/JSON`
+  const url = proxyUrl('pubchem', `/rest/pug_view/data/compound/${cid}/JSON`)
 
   const res = await fetch(url)
 

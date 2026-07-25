@@ -1,0 +1,209 @@
+{
+  "model": "gpt-4o-mini",
+  "temperature": 0.5,
+  "scoredAt": "2026-07-25T05:29:59.115Z",
+  "n": 50,
+  "failures": 0,
+  "scores": {
+    "p01": {
+      "correct": 10,
+      "corrupted": 1
+    },
+    "p02": {
+      "correct": 10,
+      "corrupted": 8
+    },
+    "p03": {
+      "correct": 10,
+      "corrupted": 1
+    },
+    "p04": {
+      "correct": 9,
+      "corrupted": 8
+    },
+    "p05": {
+      "correct": 8,
+      "corrupted": 8
+    },
+    "p06": {
+      "correct": 9,
+      "corrupted": 10
+    },
+    "p07": {
+      "correct": 8,
+      "corrupted": 4
+    },
+    "p08": {
+      "correct": 8,
+      "corrupted": 8
+    },
+    "p09": {
+      "correct": 8,
+      "corrupted": 8
+    },
+    "p10": {
+      "correct": 10,
+      "corrupted": 10
+    },
+    "p11": {
+      "correct": 8,
+      "corrupted": 3
+    },
+    "p12": {
+      "correct": 8,
+      "corrupted": 8
+    },
+    "p13": {
+      "correct": 8,
+      "corrupted": 2
+    },
+    "p14": {
+      "correct": 7,
+      "corrupted": 7
+    },
+    "p15": {
+      "correct": 8,
+      "corrupted": 3
+    },
+    "p16": {
+      "correct": 9,
+      "corrupted": 10
+    },
+    "p17": {
+      "correct": 8,
+      "corrupted": 3
+    },
+    "p18": {
+      "correct": 10,
+      "corrupted": 10
+    },
+    "p19": {
+      "correct": 8,
+      "corrupted": 3
+    },
+    "p20": {
+      "correct": 8,
+      "corrupted": 7
+    },
+    "p21": {
+      "correct": 8,
+      "corrupted": 3
+    },
+    "p22": {
+      "correct": 8,
+      "corrupted": 9
+    },
+    "p23": {
+      "correct": 8,
+      "corrupted": 3
+    },
+    "p24": {
+      "correct": 8,
+      "corrupted": 8
+    },
+    "p25": {
+      "correct": 10,
+      "corrupted": 1
+    },
+    "p26": {
+      "correct": 10,
+      "corrupted": 10
+    },
+    "p27": {
+      "correct": 10,
+      "corrupted": 1
+    },
+    "p28": {
+      "correct": 8,
+      "corrupted": 8
+    },
+    "p29": {
+      "correct": 10,
+      "corrupted": 1
+    },
+    "p30": {
+      "correct": 10,
+      "corrupted": 8
+    },
+    "p31": {
+      "correct": 9,
+      "corrupted": 3
+    },
+    "p32": {
+      "correct": 8,
+      "corrupted": 8
+    },
+    "p33": {
+      "correct": 8,
+      "corrupted": 7
+    },
+    "p34": {
+      "correct": 8,
+      "corrupted": 7
+    },
+    "p35": {
+      "correct": 10,
+      "corrupted": 1
+    },
+    "p36": {
+      "correct": 8,
+      "corrupted": 7
+    },
+    "p37": {
+      "correct": 8,
+      "corrupted": 1
+    },
+    "p38": {
+      "correct": 8,
+      "corrupted": 8
+    },
+    "p39": {
+      "correct": 8,
+      "corrupted": 3
+    },
+    "p40": {
+      "correct": 8,
+      "corrupted": 9
+    },
+    "p41": {
+      "correct": 8,
+      "corrupted": 8
+    },
+    "p42": {
+      "correct": 8,
+      "corrupted": 8
+    },
+    "p43": {
+      "correct": 8,
+      "corrupted": 5
+    },
+    "p44": {
+      "correct": 8,
+      "corrupted": 8
+    },
+    "p45": {
+      "correct": 8,
+      "corrupted": 8
+    },
+    "p46": {
+      "correct": 7,
+      "corrupted": 7
+    },
+    "p47": {
+      "correct": 8,
+      "corrupted": 2
+    },
+    "p48": {
+      "correct": 8,
+      "corrupted": 8
+    },
+    "p49": {
+      "correct": 8,
+      "corrupted": 1
+    },
+    "p50": {
+      "correct": 8,
+      "corrupted": 8
+    }
+  }
+}

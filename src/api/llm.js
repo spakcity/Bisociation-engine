@@ -1,5 +1,28 @@
-const OPENAI_URL = '/openai-api/v1/chat/completions'
+import { LLM_URL } from './endpoints'
+
 const BATCH_SIZE = 8
+
+/**
+ * Post a chat-completions body to this app's relay, which attaches the key.
+ * Returns the assistant's message content.
+ */
+async function callLlm(body) {
+  const res = await fetch(LLM_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  })
+
+  if (!res.ok) {
+    const detail = await res.text().catch(() => '')
+    throw new Error(`LLM request failed (HTTP ${res.status}): ${detail}`)
+  }
+
+  const data = await res.json()
+  const content = data.choices?.[0]?.message?.content
+  if (!content) throw new Error('Empty response from the model.')
+  return content
+}
 
 const SYSTEM_PROMPT = `You are a biomedical knowledge decomposition engine. Given raw PubChem drug data and a disease name, you must decompose BOTH into structured graph nodes.
 
@@ -21,17 +44,44 @@ CRITICAL RULES:
 - Node IDs: use "d1", "d2", ... for drug nodes and "e1", "e2", ... for disease nodes.
 - Categories must be one of: "mechanism", "target", "pathway", "action", "gene", "symptom"
 
+SYMBOLS — this field decides whether a node can be verified:
+- For every node that corresponds to a specific human protein or gene, set "symbol"
+  to its official HGNC symbol, uppercase, no spaces: JAK2, STAT3, MTOR, NR3C1, RELA.
+- Use the gene symbol even when the node is about the protein.
+- Set "symbol" to null when the node is a pathway, a phenotype, a drug class, a
+  process, or a protein complex. Do not invent a symbol to fill the field, and do
+  not use a complex name such as "AMPK" or "NF-kB" — name a single subunit
+  instead (PRKAA1, RELA).
+- Prefer nodes that DO have a symbol. Aim for at least four of them per side.
+
 Return ONLY valid JSON matching this exact schema (no markdown, no explanation):
 {
   "drugNodes": [
-    { "id": "d1", "label": "...", "category": "mechanism|target|pathway|action", "description": "One sentence description" }
+    { "id": "d1", "label": "...", "category": "mechanism|target|pathway|action", "symbol": "JAK2", "description": "One sentence description" }
   ],
   "diseaseNodes": [
-    { "id": "e1", "label": "...", "category": "gene|mechanism|pathway|symptom", "description": "One sentence description" }
+    { "id": "e1", "label": "...", "category": "gene|mechanism|pathway|symptom", "symbol": "IL6", "description": "One sentence description" }
   ]
 }`
 
 const SYSTEM_PROMPT_DISGENET_ADDENDUM = `When DISGENET gene-disease association data appears in the user message under "--- DISGENET GENE-DISEASE ASSOCIATIONS ---", disease nodes MUST prioritize genes supported by that list and stay consistent with the association evidence. You may still add mechanisms, pathways, and phenotypes that cohere with those genes.`
+
+/**
+ * Coerce the model's `symbol` into GraphNode's `string | null`.
+ *
+ * A guess, not a fact — the model is asked for an HGNC symbol and frequently
+ * offers something that merely looks like one. Nothing may use this value until
+ * resolveSymbol() has checked it against the network, so the only job here is to
+ * make the shape predictable and turn the many ways of saying "none" into null.
+ */
+function normalizeNode(node) {
+  const raw = node?.symbol
+  const symbol =
+    typeof raw === 'string' && raw.trim().length > 0 && raw.trim().toLowerCase() !== 'null'
+      ? raw.trim().toUpperCase()
+      : null
+  return { ...node, symbol }
+}
 
 /**
  * Call OpenAI to decompose drug data + disease into structured graph nodes.
@@ -42,14 +92,6 @@ const SYSTEM_PROMPT_DISGENET_ADDENDUM = `When DISGENET gene-disease association 
  * @returns {Promise<{ drugNodes: Array, diseaseNodes: Array }>}
  */
 export async function decompose(drugData, diseaseName, disgenetContext) {
-  const apiKey = import.meta.env.VITE_OPENAI_API_KEY
-
-  if (!apiKey) {
-    throw new Error(
-      'Missing VITE_OPENAI_API_KEY. Add it to your .env file.'
-    )
-  }
-
   const sectionsText = drugData.sections
     .map((s) => `### ${s.heading}\n${s.text}`)
     .join('\n\n')
@@ -81,33 +123,14 @@ ${disgenetBlock}
     ? `${SYSTEM_PROMPT}\n\n${SYSTEM_PROMPT_DISGENET_ADDENDUM}`
     : SYSTEM_PROMPT
 
-  const res = await fetch(OPENAI_URL, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: `Bearer ${apiKey}`,
-    },
-    body: JSON.stringify({
-      model: 'gpt-4o-mini',
-      temperature: 0.4,
-      messages: [
-        { role: 'system', content: systemContent },
-        { role: 'user', content: userMessage },
-      ],
-    }),
+  const content = await callLlm({
+    model: 'gpt-4o-mini',
+    temperature: 0.4,
+    messages: [
+      { role: 'system', content: systemContent },
+      { role: 'user', content: userMessage },
+    ],
   })
-
-  if (!res.ok) {
-    const body = await res.text().catch(() => '')
-    throw new Error(`OpenAI API error (HTTP ${res.status}): ${body}`)
-  }
-
-  const data = await res.json()
-  const content = data.choices?.[0]?.message?.content
-
-  if (!content) {
-    throw new Error('Empty response from OpenAI.')
-  }
 
   console.log('[llm] decompose raw response:', content)
 
@@ -117,6 +140,9 @@ ${disgenetBlock}
     if (!Array.isArray(parsed.drugNodes) || !Array.isArray(parsed.diseaseNodes)) {
       throw new Error('Missing drugNodes or diseaseNodes arrays.')
     }
+
+    parsed.drugNodes = parsed.drugNodes.map(normalizeNode)
+    parsed.diseaseNodes = parsed.diseaseNodes.map(normalizeNode)
 
     console.log(
       '[llm] decompose parsed node counts:',
@@ -210,9 +236,6 @@ function mapHypothesisBatch(batch, hypothesisItems) {
  * @param {(results: Array) => void} onBatchResult
  */
 export async function generateHypothesesBatched(pairs, onBatchResult) {
-  const apiKey = import.meta.env.VITE_OPENAI_API_KEY
-  if (!apiKey) throw new Error('Missing VITE_OPENAI_API_KEY.')
-
   const batches = []
   for (let i = 0; i < pairs.length; i += BATCH_SIZE) {
     batches.push(pairs.slice(i, i + BATCH_SIZE))
@@ -233,30 +256,14 @@ export async function generateHypothesesBatched(pairs, onBatchResult) {
 
     const userMessage = `Generate a drug repurposing hypothesis for each of these ${batch.length} pairs.\n\n${pairsText}\n\nReturn ONLY a JSON array of exactly ${batch.length} objects, in the SAME ORDER as the pairs above (first object = Pair 1, second = Pair 2, etc.).\nEach object must include:\n- pairIndex: integer 0 for Pair 1, 1 for Pair 2, through ${batch.length - 1} for the last pair (each value unique).\n- hypothesis: one paragraph explaining the repurposing connection.\n- confidence: integer 1-10 (10 = highly plausible based on known biology).\n\nExample shape:\n[{ "pairIndex": 0, "hypothesis": "...", "confidence": 5 }, ...]`
 
-    const res = await fetch(OPENAI_URL, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Authorization: `Bearer ${apiKey}`,
-      },
-      body: JSON.stringify({
-        model: 'gpt-4o-mini',
-        temperature: 0.5,
-        messages: [
-          { role: 'system', content: HYPOTHESIS_SYSTEM_PROMPT },
-          { role: 'user', content: userMessage },
-        ],
-      }),
+    const raw = await callLlm({
+      model: 'gpt-4o-mini',
+      temperature: 0.5,
+      messages: [
+        { role: 'system', content: HYPOTHESIS_SYSTEM_PROMPT },
+        { role: 'user', content: userMessage },
+      ],
     })
-
-    if (!res.ok) {
-      const body = await res.text().catch(() => '')
-      throw new Error(`OpenAI error (${res.status}): ${body}`)
-    }
-
-    const data = await res.json()
-    const raw = data.choices?.[0]?.message?.content
-    if (!raw) throw new Error('Empty hypothesis response.')
 
     console.log(`[llm] hypothesis batch ${batchIndex} raw response:`, raw)
 

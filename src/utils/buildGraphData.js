@@ -36,17 +36,17 @@ export function buildGraphData(nodes) {
 }
 
 const DRUG_PALETTE = {
-  mechanism: '#22d3ee',
-  target: '#06b6d4',
-  pathway: '#3b82f6',
-  action: '#818cf8',
+  mechanism: '#0d7a72',
+  target: '#1a6b65',
+  pathway: '#2563eb',
+  action: '#6b6560',
 }
 
 const DISEASE_PALETTE = {
-  gene: '#e879f0',
-  mechanism: '#d946ef',
-  pathway: '#c026d3',
-  symptom: '#f472b6',
+  gene: '#92680f',
+  mechanism: '#b53d28',
+  pathway: '#6b6560',
+  symptom: '#c45a3a',
 }
 
 /**
@@ -60,13 +60,13 @@ export function buildMergedGraphData(drugNodes, diseaseNodes) {
   const dNodes = drugNodes.map((n) => ({
     ...n,
     domain: 'drug',
-    color: DRUG_PALETTE[n.category] || '#22d3ee',
+    color: DRUG_PALETTE[n.category] || '#0d7a72',
   }))
 
   const eNodes = diseaseNodes.map((n) => ({
     ...n,
     domain: 'disease',
-    color: DISEASE_PALETTE[n.category] || '#e879f0',
+    color: DISEASE_PALETTE[n.category] || '#92680f',
   }))
 
   const nodes = [...dNodes, ...eNodes]

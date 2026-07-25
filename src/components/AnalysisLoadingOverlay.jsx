@@ -1,15 +1,15 @@
 import { useEffect, useState } from 'react'
 
 const STATUS_LINES = [
-  'Fetching molecular data from PubChem...',
-  'Analyzing disease pathways...',
-  'Decomposing into graph nodes...',
-  'Preparing visualization...',
+  'Fetching molecular data from PubChem…',
+  'Analyzing disease pathways…',
+  'Decomposing into graph nodes…',
+  'Preparing visualization…',
 ]
 
 /**
- * Full-screen analysis state: helix + concentric rings + sequential status copy.
- * Remount with a new `key` from the parent each run so initial state resets without effect setState.
+ * Full-screen analysis state while decomposition runs.
+ * Remount with a new `key` from the parent each run so initial state resets.
  */
 export default function AnalysisLoadingOverlay() {
   const [visibleCount, setVisibleCount] = useState(1)
@@ -28,28 +28,21 @@ export default function AnalysisLoadingOverlay() {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#06060f]/95 backdrop-blur-md transition-opacity duration-300 ease-in-out"
+      className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-ink/95 backdrop-blur-sm"
       role="status"
       aria-live="polite"
       aria-label="Analyzing molecular data"
     >
       <div className="relative mb-14 flex h-52 w-52 items-center justify-center sm:h-60 sm:w-60">
-        <div
-          className="pointer-events-none absolute inset-0 flex items-center justify-center"
-          aria-hidden
-        >
+        <div className="pointer-events-none absolute inset-0 flex items-center justify-center" aria-hidden>
           {[0, 1, 2].map((i) => (
             <span
               key={i}
-              className="loader-ring absolute rounded-full border border-cyan-400/25"
+              className="loader-ring absolute rounded-full border border-cyan/25"
               style={{
                 width: `${38 + i * 22}%`,
                 height: `${38 + i * 22}%`,
                 animationDelay: `${i * 0.75}s`,
-                borderColor:
-                  i % 2 === 0
-                    ? 'rgba(6, 182, 212, 0.22)'
-                    : 'rgba(217, 70, 239, 0.18)',
               }}
             />
           ))}
@@ -63,12 +56,12 @@ export default function AnalysisLoadingOverlay() {
         >
           <defs>
             <linearGradient id="helixA" x1="0%" y1="0%" x2="100%" y2="100%">
-              <stop offset="0%" stopColor="#06b6d4" stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#22d3ee" stopOpacity="0.35" />
+              <stop offset="0%" stopColor="#0d7a72" stopOpacity="0.9" />
+              <stop offset="100%" stopColor="#0d7a72" stopOpacity="0.25" />
             </linearGradient>
             <linearGradient id="helixB" x1="100%" y1="0%" x2="0%" y2="100%">
-              <stop offset="0%" stopColor="#d946ef" stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#e879f0" stopOpacity="0.35" />
+              <stop offset="0%" stopColor="#92680f" stopOpacity="0.85" />
+              <stop offset="100%" stopColor="#92680f" stopOpacity="0.2" />
             </linearGradient>
           </defs>
           <g className="animate-helix-drift">
@@ -106,7 +99,7 @@ export default function AnalysisLoadingOverlay() {
         {STATUS_LINES.map((line, i) => (
           <p
             key={line}
-            className={`text-center text-base font-light tracking-wide text-zinc-200 transition-all duration-300 ease-in-out ${
+            className={`text-center font-mono text-sm tracking-wide text-slate transition-all duration-300 ease-in-out ${
               i < visibleCount
                 ? 'translate-y-0 opacity-100'
                 : 'pointer-events-none translate-y-1 opacity-0'

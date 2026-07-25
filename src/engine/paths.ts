@@ -9,6 +9,7 @@
 import {
   MAX_PATH_DEPTH,
   MAX_PATHS_ENUMERATED,
+  MIN_EDGE_REFS,
   type EdgeTuple,
   type PathStep,
   type SignedNetwork,
@@ -21,6 +22,21 @@ export interface EnumerationResult {
   truncated: boolean
   /** Hops in the shortest route, or null when none exists within the depth budget. */
   hops: number | null
+}
+
+/**
+ * Outgoing edges that clear the contract's evidence floor.
+ *
+ * Applied here rather than at the call sites so the floor governs reachability
+ * as well as traversal: a route is only "shortest" among routes the solver would
+ * actually walk. A single-publication interaction is not enough to carry a
+ * verdict, and thousands of them are what let the network reach anything from
+ * anything.
+ */
+function usableEdges(net: SignedNetwork, node: string): EdgeTuple[] {
+  const edges = net[node]
+  if (edges == null) return []
+  return edges.filter((e) => e[2] >= MIN_EDGE_REFS)
 }
 
 function toStep(from: string, edge: EdgeTuple): PathStep {
@@ -49,7 +65,7 @@ function reverseIndex(net: SignedNetwork): Map<string, string[]> {
 
   const reverse = new Map<string, string[]>()
   for (const from of Object.keys(net)) {
-    for (const edge of net[from]) {
+    for (const edge of usableEdges(net, from)) {
       const list = reverse.get(edge[0])
       if (list == null) reverse.set(edge[0], [from])
       else list.push(from)
@@ -131,7 +147,7 @@ export function enumeratePaths(
   let truncated = false
 
   const walk = (node: string): void => {
-    for (const edge of net[node] ?? []) {
+    for (const edge of usableEdges(net, node)) {
       if (truncated) return
 
       const next = edge[0]
@@ -202,7 +218,7 @@ export function enumerateShortestPaths(
   let truncated = false
 
   const walk = (node: string, remaining: number): void => {
-    for (const edge of net[node] ?? []) {
+    for (const edge of usableEdges(net, node)) {
       if (truncated) return
 
       const next = edge[0]

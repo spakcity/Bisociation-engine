@@ -12,12 +12,14 @@ import determinism from '../data/determinism.json'
 
 const STAGGER_MS = 90
 
+const QUERY = '(prefers-reduced-motion: reduce)'
+
 function usePrefersReducedMotion() {
   const [reduced, setReduced] = useState(
-    () => window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ?? false,
+    () => globalThis.matchMedia?.(QUERY).matches ?? false,
   )
   useEffect(() => {
-    const mq = window.matchMedia?.('(prefers-reduced-motion: reduce)')
+    const mq = globalThis.matchMedia?.(QUERY)
     if (!mq) return
     const onChange = () => setReduced(mq.matches)
     mq.addEventListener('change', onChange)
@@ -27,14 +29,10 @@ function usePrefersReducedMotion() {
 }
 
 function useRevealed(total, enabled) {
-  const [count, setCount] = useState(enabled ? 0 : total)
+  const [count, setCount] = useState(() => (enabled ? 0 : total))
 
   useEffect(() => {
-    if (!enabled) {
-      setCount(total)
-      return
-    }
-    setCount(0)
+    if (!enabled) return undefined
     const id = setInterval(() => {
       setCount((c) => {
         if (c >= total) {
@@ -47,7 +45,7 @@ function useRevealed(total, enabled) {
     return () => clearInterval(id)
   }, [total, enabled])
 
-  return count
+  return enabled ? count : total
 }
 
 export default function DeterminismStrip() {

@@ -3,33 +3,7 @@
  * arithmetic on this page is set in mono, because mono means machine-checked.
  */
 
-const VERDICT_COLOR = {
-  CONSISTENT: 'text-cyan',
-  REFUTED: 'text-oxide',
-  CONTESTED: 'text-ochre',
-  UNDETERMINED: 'text-slate',
-}
-
-const VERDICT_MARK = {
-  CONSISTENT: '\u2713',
-  REFUTED: '\u2715',
-  CONTESTED: '\u25d1',
-  UNDETERMINED: '\u25cb',
-}
-
-export function verdictColor(verdict) {
-  return VERDICT_COLOR[verdict] ?? 'text-slate'
-}
-
-export function verdictMark(verdict) {
-  return VERDICT_MARK[verdict] ?? '\u25cb'
-}
-
-function signGlyph(sign) {
-  if (sign === 1) return '+'
-  if (sign === -1) return '\u2212'
-  return '?'
-}
+import { signGlyph, verdictColor, verdictMark } from '../verdict.js'
 
 function signTone(sign, flipped) {
   if (flipped) return 'text-ochre'

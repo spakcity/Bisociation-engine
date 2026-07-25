@@ -6,7 +6,7 @@
 import { Fragment, useState } from 'react'
 
 import summary from '../data/summary.json'
-import { verdictColor, verdictMark } from './SignChain.jsx'
+import { verdictColor, verdictMark } from '../verdict.js'
 
 function Verdict({ value }) {
   return (

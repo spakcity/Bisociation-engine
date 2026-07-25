@@ -8,7 +8,7 @@
  */
 
 import summary from '../data/summary.json'
-import { verdictColor } from './SignChain.jsx'
+import { verdictFill } from '../verdict.js'
 
 const SCORES = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 const VERDICTS = ['CONSISTENT', 'CONTESTED', 'REFUTED', 'UNDETERMINED']
@@ -65,7 +65,7 @@ function VerdictBars({ title, distribution }) {
             </span>
             <div className="h-3 flex-1 bg-slate/10">
               <div
-                className={`h-full ${verdictColor(verdict).replace('text-', 'bg-')}`}
+                className={`h-full ${verdictFill(verdict)}`}
                 style={{ width: `${(distribution[verdict] / total) * 100}%` }}
               />
             </div>

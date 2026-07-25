@@ -4,7 +4,8 @@
  */
 
 import summary from '../data/summary.json'
-import { Arithmetic, SignChain, verdictColor } from './SignChain.jsx'
+import { verdictColor } from '../verdict.js'
+import { Arithmetic, SignChain } from './SignChain.jsx'
 
 /** The example is chosen by rule: the reversal the model was most sure about. */
 const EXAMPLE = summary.rows

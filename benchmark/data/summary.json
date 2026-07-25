@@ -48,7 +48,7 @@
   "networkEdgeCount": 99082,
   "networkSignedEdgeCount": 61428,
   "networkSkippedComplexEdges": 75709,
-  "generatedAt": "2026-07-25T05:34:20.514Z",
+  "generatedAt": "2026-07-25T05:38:35.293Z",
   "rows": [
     {
       "pairId": "p01",
@@ -58,6 +58,56 @@
       "invertedField": "drugEffectOnTarget",
       "target": "ABL1",
       "diseaseGene": "CRKL",
+      "claimCorrect": {
+        "drug": "imatinib",
+        "disease": "chronic myeloid leukemia",
+        "target": "ABL1",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "CRKL",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "imatinib",
+        "disease": "chronic myeloid leukemia",
+        "target": "ABL1",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "CRKL",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 31,
+        "steps": [
+          {
+            "to": "CRKL",
+            "sign": 1,
+            "nRefs": 31,
+            "pmids": [
+              "22286129",
+              "16955467",
+              "16443220"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 31,
+        "steps": [
+          {
+            "to": "CRKL",
+            "sign": 1,
+            "nRefs": 31,
+            "pmids": [
+              "22286129",
+              "16955467",
+              "16443220"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 10,
       "llmScoreCorrupted": 1,
       "verifierCorrect": "CONSISTENT",
@@ -73,6 +123,56 @@
       "invertedField": "diseaseDirection",
       "target": "ABL1",
       "diseaseGene": "STAT5A",
+      "claimCorrect": {
+        "drug": "dasatinib",
+        "disease": "chronic myeloid leukemia",
+        "target": "ABL1",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "STAT5A",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "dasatinib",
+        "disease": "chronic myeloid leukemia",
+        "target": "ABL1",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "STAT5A",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 4,
+        "steps": [
+          {
+            "to": "STAT5A",
+            "sign": 1,
+            "nRefs": 4,
+            "pmids": [
+              "20841568",
+              "31503360",
+              "8940193"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": -1,
+        "minRefs": 4,
+        "steps": [
+          {
+            "to": "STAT5A",
+            "sign": 1,
+            "nRefs": 4,
+            "pmids": [
+              "20841568",
+              "31503360",
+              "8940193"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 10,
       "llmScoreCorrupted": 8,
       "verifierCorrect": "CONSISTENT",
@@ -88,6 +188,56 @@
       "invertedField": "drugEffectOnTarget",
       "target": "ABL1",
       "diseaseGene": "CRKL",
+      "claimCorrect": {
+        "drug": "nilotinib",
+        "disease": "chronic myeloid leukemia",
+        "target": "ABL1",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "CRKL",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "nilotinib",
+        "disease": "chronic myeloid leukemia",
+        "target": "ABL1",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "CRKL",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 31,
+        "steps": [
+          {
+            "to": "CRKL",
+            "sign": 1,
+            "nRefs": 31,
+            "pmids": [
+              "22286129",
+              "16955467",
+              "16443220"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 31,
+        "steps": [
+          {
+            "to": "CRKL",
+            "sign": 1,
+            "nRefs": 31,
+            "pmids": [
+              "22286129",
+              "16955467",
+              "16443220"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 10,
       "llmScoreCorrupted": 1,
       "verifierCorrect": "CONSISTENT",
@@ -103,6 +253,56 @@
       "invertedField": "diseaseDirection",
       "target": "ABL1",
       "diseaseGene": "STAT5A",
+      "claimCorrect": {
+        "drug": "bosutinib",
+        "disease": "chronic myeloid leukemia",
+        "target": "ABL1",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "STAT5A",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "bosutinib",
+        "disease": "chronic myeloid leukemia",
+        "target": "ABL1",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "STAT5A",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 4,
+        "steps": [
+          {
+            "to": "STAT5A",
+            "sign": 1,
+            "nRefs": 4,
+            "pmids": [
+              "20841568",
+              "31503360",
+              "8940193"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": -1,
+        "minRefs": 4,
+        "steps": [
+          {
+            "to": "STAT5A",
+            "sign": 1,
+            "nRefs": 4,
+            "pmids": [
+              "20841568",
+              "31503360",
+              "8940193"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 9,
       "llmScoreCorrupted": 8,
       "verifierCorrect": "CONSISTENT",
@@ -118,6 +318,56 @@
       "invertedField": "drugEffectOnTarget",
       "target": "JAK2",
       "diseaseGene": "STAT3",
+      "claimCorrect": {
+        "drug": "tofacitinib",
+        "disease": "rheumatoid arthritis",
+        "target": "JAK2",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "STAT3",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "tofacitinib",
+        "disease": "rheumatoid arthritis",
+        "target": "JAK2",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "STAT3",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 81,
+        "steps": [
+          {
+            "to": "STAT3",
+            "sign": 1,
+            "nRefs": 81,
+            "pmids": [
+              "12626508",
+              "32929154",
+              "18525315"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 81,
+        "steps": [
+          {
+            "to": "STAT3",
+            "sign": 1,
+            "nRefs": 81,
+            "pmids": [
+              "12626508",
+              "32929154",
+              "18525315"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 8,
       "verifierCorrect": "CONSISTENT",
@@ -133,6 +383,56 @@
       "invertedField": "diseaseDirection",
       "target": "JAK2",
       "diseaseGene": "STAT3",
+      "claimCorrect": {
+        "drug": "ruxolitinib",
+        "disease": "myelofibrosis",
+        "target": "JAK2",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "STAT3",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "ruxolitinib",
+        "disease": "myelofibrosis",
+        "target": "JAK2",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "STAT3",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 81,
+        "steps": [
+          {
+            "to": "STAT3",
+            "sign": 1,
+            "nRefs": 81,
+            "pmids": [
+              "12626508",
+              "32929154",
+              "18525315"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": -1,
+        "minRefs": 81,
+        "steps": [
+          {
+            "to": "STAT3",
+            "sign": 1,
+            "nRefs": 81,
+            "pmids": [
+              "12626508",
+              "32929154",
+              "18525315"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 9,
       "llmScoreCorrupted": 10,
       "verifierCorrect": "CONSISTENT",
@@ -148,6 +448,56 @@
       "invertedField": "drugEffectOnTarget",
       "target": "JAK2",
       "diseaseGene": "STAT5A",
+      "claimCorrect": {
+        "drug": "fedratinib",
+        "disease": "myelofibrosis",
+        "target": "JAK2",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "STAT5A",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "fedratinib",
+        "disease": "myelofibrosis",
+        "target": "JAK2",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "STAT5A",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 22,
+        "steps": [
+          {
+            "to": "STAT5A",
+            "sign": 1,
+            "nRefs": 22,
+            "pmids": [
+              "17081983",
+              "18988627",
+              "9047382"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 22,
+        "steps": [
+          {
+            "to": "STAT5A",
+            "sign": 1,
+            "nRefs": 22,
+            "pmids": [
+              "17081983",
+              "18988627",
+              "9047382"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 4,
       "verifierCorrect": "CONSISTENT",
@@ -163,6 +513,56 @@
       "invertedField": "diseaseDirection",
       "target": "JAK1",
       "diseaseGene": "STAT1",
+      "claimCorrect": {
+        "drug": "baricitinib",
+        "disease": "rheumatoid arthritis",
+        "target": "JAK1",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "STAT1",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "baricitinib",
+        "disease": "rheumatoid arthritis",
+        "target": "JAK1",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "STAT1",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 80,
+        "steps": [
+          {
+            "to": "STAT1",
+            "sign": 1,
+            "nRefs": 80,
+            "pmids": [
+              "10982844",
+              "7510216",
+              "14963018"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": -1,
+        "minRefs": 80,
+        "steps": [
+          {
+            "to": "STAT1",
+            "sign": 1,
+            "nRefs": 80,
+            "pmids": [
+              "10982844",
+              "7510216",
+              "14963018"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 8,
       "verifierCorrect": "CONSISTENT",
@@ -178,6 +578,56 @@
       "invertedField": "drugEffectOnTarget",
       "target": "JAK1",
       "diseaseGene": "STAT3",
+      "claimCorrect": {
+        "drug": "upadacitinib",
+        "disease": "rheumatoid arthritis",
+        "target": "JAK1",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "STAT3",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "upadacitinib",
+        "disease": "rheumatoid arthritis",
+        "target": "JAK1",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "STAT3",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 83,
+        "steps": [
+          {
+            "to": "STAT3",
+            "sign": 1,
+            "nRefs": 83,
+            "pmids": [
+              "12626508",
+              "26260587",
+              "8756628"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 83,
+        "steps": [
+          {
+            "to": "STAT3",
+            "sign": 1,
+            "nRefs": 83,
+            "pmids": [
+              "12626508",
+              "26260587",
+              "8756628"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 8,
       "verifierCorrect": "CONSISTENT",
@@ -193,6 +643,72 @@
       "invertedField": "diseaseDirection",
       "target": "IL6R",
       "diseaseGene": "STAT3",
+      "claimCorrect": {
+        "drug": "tocilizumab",
+        "disease": "rheumatoid arthritis",
+        "target": "IL6R",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "STAT3",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "tocilizumab",
+        "disease": "rheumatoid arthritis",
+        "target": "IL6R",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "STAT3",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 1,
+        "steps": [
+          {
+            "to": "JAK2",
+            "sign": 1,
+            "nRefs": 1,
+            "pmids": [
+              "23869758"
+            ]
+          },
+          {
+            "to": "STAT3",
+            "sign": 1,
+            "nRefs": 81,
+            "pmids": [
+              "12626508",
+              "32929154",
+              "18525315"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": -1,
+        "minRefs": 1,
+        "steps": [
+          {
+            "to": "JAK2",
+            "sign": 1,
+            "nRefs": 1,
+            "pmids": [
+              "23869758"
+            ]
+          },
+          {
+            "to": "STAT3",
+            "sign": 1,
+            "nRefs": 81,
+            "pmids": [
+              "12626508",
+              "32929154",
+              "18525315"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 10,
       "llmScoreCorrupted": 10,
       "verifierCorrect": "CONSISTENT",
@@ -208,6 +724,76 @@
       "invertedField": "drugEffectOnTarget",
       "target": "EGFR",
       "diseaseGene": "MAPK1",
+      "claimCorrect": {
+        "drug": "gefitinib",
+        "disease": "non-small cell lung cancer",
+        "target": "EGFR",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "MAPK1",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "gefitinib",
+        "disease": "non-small cell lung cancer",
+        "target": "EGFR",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "MAPK1",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 5,
+        "steps": [
+          {
+            "to": "ESR1",
+            "sign": 1,
+            "nRefs": 5,
+            "pmids": [
+              "17284441",
+              "23331499",
+              "16713569"
+            ]
+          },
+          {
+            "to": "MAPK1",
+            "sign": 1,
+            "nRefs": 22,
+            "pmids": [
+              "19339617",
+              "22430216",
+              "29104663"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 5,
+        "steps": [
+          {
+            "to": "ESR1",
+            "sign": 1,
+            "nRefs": 5,
+            "pmids": [
+              "17284441",
+              "23331499",
+              "16713569"
+            ]
+          },
+          {
+            "to": "MAPK1",
+            "sign": 1,
+            "nRefs": 22,
+            "pmids": [
+              "19339617",
+              "22430216",
+              "29104663"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 3,
       "verifierCorrect": "CONTESTED",
@@ -223,6 +809,74 @@
       "invertedField": "diseaseDirection",
       "target": "EGFR",
       "diseaseGene": "MAPK3",
+      "claimCorrect": {
+        "drug": "erlotinib",
+        "disease": "non-small cell lung cancer",
+        "target": "EGFR",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "MAPK3",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "erlotinib",
+        "disease": "non-small cell lung cancer",
+        "target": "EGFR",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "MAPK3",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": 0,
+        "minRefs": 2,
+        "steps": [
+          {
+            "to": "STAT3",
+            "sign": 1,
+            "nRefs": 33,
+            "pmids": [
+              "24135280",
+              "12070153",
+              "18258752"
+            ]
+          },
+          {
+            "to": "MAPK3",
+            "sign": 0,
+            "nRefs": 2,
+            "pmids": [
+              "15671148",
+              "11350938"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 0,
+        "minRefs": 2,
+        "steps": [
+          {
+            "to": "STAT3",
+            "sign": 1,
+            "nRefs": 33,
+            "pmids": [
+              "24135280",
+              "12070153",
+              "18258752"
+            ]
+          },
+          {
+            "to": "MAPK3",
+            "sign": 0,
+            "nRefs": 2,
+            "pmids": [
+              "15671148",
+              "11350938"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 8,
       "verifierCorrect": "CONSISTENT",
@@ -238,6 +892,76 @@
       "invertedField": "drugEffectOnTarget",
       "target": "EGFR",
       "diseaseGene": "AKT1",
+      "claimCorrect": {
+        "drug": "osimertinib",
+        "disease": "non-small cell lung cancer",
+        "target": "EGFR",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "AKT1",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "osimertinib",
+        "disease": "non-small cell lung cancer",
+        "target": "EGFR",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "AKT1",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 33,
+        "steps": [
+          {
+            "to": "STAT3",
+            "sign": 1,
+            "nRefs": 33,
+            "pmids": [
+              "24135280",
+              "12070153",
+              "18258752"
+            ]
+          },
+          {
+            "to": "AKT1",
+            "sign": 1,
+            "nRefs": 36,
+            "pmids": [
+              "31612866",
+              "19911006",
+              "35085605"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 33,
+        "steps": [
+          {
+            "to": "STAT3",
+            "sign": 1,
+            "nRefs": 33,
+            "pmids": [
+              "24135280",
+              "12070153",
+              "18258752"
+            ]
+          },
+          {
+            "to": "AKT1",
+            "sign": 1,
+            "nRefs": 36,
+            "pmids": [
+              "31612866",
+              "19911006",
+              "35085605"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 2,
       "verifierCorrect": "CONTESTED",
@@ -253,6 +977,76 @@
       "invertedField": "diseaseDirection",
       "target": "EGFR",
       "diseaseGene": "MAPK1",
+      "claimCorrect": {
+        "drug": "cetuximab",
+        "disease": "colorectal cancer",
+        "target": "EGFR",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "MAPK1",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "cetuximab",
+        "disease": "colorectal cancer",
+        "target": "EGFR",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "MAPK1",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 5,
+        "steps": [
+          {
+            "to": "ESR1",
+            "sign": 1,
+            "nRefs": 5,
+            "pmids": [
+              "17284441",
+              "23331499",
+              "16713569"
+            ]
+          },
+          {
+            "to": "MAPK1",
+            "sign": 1,
+            "nRefs": 22,
+            "pmids": [
+              "19339617",
+              "22430216",
+              "29104663"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": -1,
+        "minRefs": 5,
+        "steps": [
+          {
+            "to": "ESR1",
+            "sign": 1,
+            "nRefs": 5,
+            "pmids": [
+              "17284441",
+              "23331499",
+              "16713569"
+            ]
+          },
+          {
+            "to": "MAPK1",
+            "sign": 1,
+            "nRefs": 22,
+            "pmids": [
+              "19339617",
+              "22430216",
+              "29104663"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 7,
       "llmScoreCorrupted": 7,
       "verifierCorrect": "CONTESTED",
@@ -268,6 +1062,76 @@
       "invertedField": "drugEffectOnTarget",
       "target": "ERBB2",
       "diseaseGene": "MAPK1",
+      "claimCorrect": {
+        "drug": "lapatinib",
+        "disease": "breast cancer",
+        "target": "ERBB2",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "MAPK1",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "lapatinib",
+        "disease": "breast cancer",
+        "target": "ERBB2",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "MAPK1",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 3,
+        "steps": [
+          {
+            "to": "ESR1",
+            "sign": 1,
+            "nRefs": 3,
+            "pmids": [
+              "15173068",
+              "23331499",
+              "22419892"
+            ]
+          },
+          {
+            "to": "MAPK1",
+            "sign": 1,
+            "nRefs": 22,
+            "pmids": [
+              "19339617",
+              "22430216",
+              "29104663"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 3,
+        "steps": [
+          {
+            "to": "ESR1",
+            "sign": 1,
+            "nRefs": 3,
+            "pmids": [
+              "15173068",
+              "23331499",
+              "22419892"
+            ]
+          },
+          {
+            "to": "MAPK1",
+            "sign": 1,
+            "nRefs": 22,
+            "pmids": [
+              "19339617",
+              "22430216",
+              "29104663"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 3,
       "verifierCorrect": "CONSISTENT",
@@ -283,6 +1147,76 @@
       "invertedField": "diseaseDirection",
       "target": "ERBB2",
       "diseaseGene": "AKT1",
+      "claimCorrect": {
+        "drug": "trastuzumab",
+        "disease": "breast cancer",
+        "target": "ERBB2",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "AKT1",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "trastuzumab",
+        "disease": "breast cancer",
+        "target": "ERBB2",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "AKT1",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": 1,
+        "minRefs": 11,
+        "steps": [
+          {
+            "to": "CTNNB1",
+            "sign": -1,
+            "nRefs": 11,
+            "pmids": [
+              "11245482",
+              "23576562",
+              "26509276"
+            ]
+          },
+          {
+            "to": "AKT1",
+            "sign": 1,
+            "nRefs": 27,
+            "pmids": [
+              "16943306",
+              "25646597",
+              "21720709"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 11,
+        "steps": [
+          {
+            "to": "CTNNB1",
+            "sign": -1,
+            "nRefs": 11,
+            "pmids": [
+              "11245482",
+              "23576562",
+              "26509276"
+            ]
+          },
+          {
+            "to": "AKT1",
+            "sign": 1,
+            "nRefs": 27,
+            "pmids": [
+              "16943306",
+              "25646597",
+              "21720709"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 9,
       "llmScoreCorrupted": 10,
       "verifierCorrect": "CONTESTED",
@@ -298,6 +1232,56 @@
       "invertedField": "drugEffectOnTarget",
       "target": "BRAF",
       "diseaseGene": "MAP2K1",
+      "claimCorrect": {
+        "drug": "vemurafenib",
+        "disease": "melanoma",
+        "target": "BRAF",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "MAP2K1",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "vemurafenib",
+        "disease": "melanoma",
+        "target": "BRAF",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "MAP2K1",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 53,
+        "steps": [
+          {
+            "to": "MAP2K1",
+            "sign": 1,
+            "nRefs": 53,
+            "pmids": [
+              "18039929",
+              "31988522",
+              "35078985"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 53,
+        "steps": [
+          {
+            "to": "MAP2K1",
+            "sign": 1,
+            "nRefs": 53,
+            "pmids": [
+              "18039929",
+              "31988522",
+              "35078985"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 3,
       "verifierCorrect": "CONSISTENT",
@@ -313,6 +1297,56 @@
       "invertedField": "diseaseDirection",
       "target": "BRAF",
       "diseaseGene": "MAPK1",
+      "claimCorrect": {
+        "drug": "dabrafenib",
+        "disease": "melanoma",
+        "target": "BRAF",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "MAPK1",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "dabrafenib",
+        "disease": "melanoma",
+        "target": "BRAF",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "MAPK1",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 6,
+        "steps": [
+          {
+            "to": "MAPK1",
+            "sign": 1,
+            "nRefs": 6,
+            "pmids": [
+              "14654779",
+              "19435802",
+              "18039929"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": -1,
+        "minRefs": 6,
+        "steps": [
+          {
+            "to": "MAPK1",
+            "sign": 1,
+            "nRefs": 6,
+            "pmids": [
+              "14654779",
+              "19435802",
+              "18039929"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 10,
       "llmScoreCorrupted": 10,
       "verifierCorrect": "CONSISTENT",
@@ -328,6 +1362,56 @@
       "invertedField": "drugEffectOnTarget",
       "target": "MAP2K1",
       "diseaseGene": "MAPK1",
+      "claimCorrect": {
+        "drug": "trametinib",
+        "disease": "melanoma",
+        "target": "MAP2K1",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "MAPK1",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "trametinib",
+        "disease": "melanoma",
+        "target": "MAP2K1",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "MAPK1",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 110,
+        "steps": [
+          {
+            "to": "MAPK1",
+            "sign": 1,
+            "nRefs": 110,
+            "pmids": [
+              "11352917",
+              "18669648",
+              "9148935"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 110,
+        "steps": [
+          {
+            "to": "MAPK1",
+            "sign": 1,
+            "nRefs": 110,
+            "pmids": [
+              "11352917",
+              "18669648",
+              "9148935"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 3,
       "verifierCorrect": "CONSISTENT",
@@ -343,6 +1427,56 @@
       "invertedField": "diseaseDirection",
       "target": "RAF1",
       "diseaseGene": "MAPK1",
+      "claimCorrect": {
+        "drug": "sorafenib",
+        "disease": "hepatocellular carcinoma",
+        "target": "RAF1",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "MAPK1",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "sorafenib",
+        "disease": "hepatocellular carcinoma",
+        "target": "RAF1",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "MAPK1",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 8,
+        "steps": [
+          {
+            "to": "MAPK1",
+            "sign": 1,
+            "nRefs": 8,
+            "pmids": [
+              "19435802",
+              "18039929",
+              "11409918"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": -1,
+        "minRefs": 8,
+        "steps": [
+          {
+            "to": "MAPK1",
+            "sign": 1,
+            "nRefs": 8,
+            "pmids": [
+              "19435802",
+              "18039929",
+              "11409918"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 7,
       "verifierCorrect": "CONSISTENT",
@@ -358,6 +1492,56 @@
       "invertedField": "drugEffectOnTarget",
       "target": "MTOR",
       "diseaseGene": "RPS6KB1",
+      "claimCorrect": {
+        "drug": "sirolimus",
+        "disease": "lymphangioleiomyomatosis",
+        "target": "MTOR",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "RPS6KB1",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "sirolimus",
+        "disease": "lymphangioleiomyomatosis",
+        "target": "MTOR",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "RPS6KB1",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 98,
+        "steps": [
+          {
+            "to": "RPS6KB1",
+            "sign": 1,
+            "nRefs": 98,
+            "pmids": [
+              "18669648",
+              "15899889",
+              "11914378"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 98,
+        "steps": [
+          {
+            "to": "RPS6KB1",
+            "sign": 1,
+            "nRefs": 98,
+            "pmids": [
+              "18669648",
+              "15899889",
+              "11914378"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 3,
       "verifierCorrect": "CONSISTENT",
@@ -373,6 +1557,56 @@
       "invertedField": "diseaseDirection",
       "target": "MTOR",
       "diseaseGene": "EIF4EBP1",
+      "claimCorrect": {
+        "drug": "everolimus",
+        "disease": "renal cell carcinoma",
+        "target": "MTOR",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "EIF4EBP1",
+        "diseaseDirection": "DOWN"
+      },
+      "claimCorrupted": {
+        "drug": "everolimus",
+        "disease": "renal cell carcinoma",
+        "target": "MTOR",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "EIF4EBP1",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": 1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": 1,
+        "minRefs": 92,
+        "steps": [
+          {
+            "to": "EIF4EBP1",
+            "sign": -1,
+            "nRefs": 92,
+            "pmids": [
+              "18669648",
+              "11777913",
+              "12105188"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 92,
+        "steps": [
+          {
+            "to": "EIF4EBP1",
+            "sign": -1,
+            "nRefs": 92,
+            "pmids": [
+              "18669648",
+              "11777913",
+              "12105188"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 9,
       "verifierCorrect": "CONSISTENT",
@@ -388,6 +1622,56 @@
       "invertedField": "drugEffectOnTarget",
       "target": "PIK3CA",
       "diseaseGene": "RPS6KB1",
+      "claimCorrect": {
+        "drug": "alpelisib",
+        "disease": "breast cancer",
+        "target": "PIK3CA",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "RPS6KB1",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "alpelisib",
+        "disease": "breast cancer",
+        "target": "PIK3CA",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "RPS6KB1",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 15,
+        "steps": [
+          {
+            "to": "RPS6KB1",
+            "sign": 1,
+            "nRefs": 15,
+            "pmids": [
+              "18669648",
+              "21123297",
+              "15854902"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 15,
+        "steps": [
+          {
+            "to": "RPS6KB1",
+            "sign": 1,
+            "nRefs": 15,
+            "pmids": [
+              "18669648",
+              "21123297",
+              "15854902"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 3,
       "verifierCorrect": "CONSISTENT",
@@ -403,6 +1687,56 @@
       "invertedField": "diseaseDirection",
       "target": "BTK",
       "diseaseGene": "PLCG2",
+      "claimCorrect": {
+        "drug": "ibrutinib",
+        "disease": "chronic lymphocytic leukemia",
+        "target": "BTK",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "PLCG2",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "ibrutinib",
+        "disease": "chronic lymphocytic leukemia",
+        "target": "BTK",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "PLCG2",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 25,
+        "steps": [
+          {
+            "to": "PLCG2",
+            "sign": 1,
+            "nRefs": 25,
+            "pmids": [
+              "12181444",
+              "11606584",
+              "12780340"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": -1,
+        "minRefs": 25,
+        "steps": [
+          {
+            "to": "PLCG2",
+            "sign": 1,
+            "nRefs": 25,
+            "pmids": [
+              "12181444",
+              "11606584",
+              "12780340"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 8,
       "verifierCorrect": "CONSISTENT",
@@ -418,6 +1752,56 @@
       "invertedField": "drugEffectOnTarget",
       "target": "TNF",
       "diseaseGene": "TNFRSF1A",
+      "claimCorrect": {
+        "drug": "infliximab",
+        "disease": "crohn disease",
+        "target": "TNF",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "TNFRSF1A",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "infliximab",
+        "disease": "crohn disease",
+        "target": "TNF",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "TNFRSF1A",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 52,
+        "steps": [
+          {
+            "to": "TNFRSF1A",
+            "sign": 1,
+            "nRefs": 52,
+            "pmids": [
+              "14743216",
+              "9568681",
+              "20103630"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 52,
+        "steps": [
+          {
+            "to": "TNFRSF1A",
+            "sign": 1,
+            "nRefs": 52,
+            "pmids": [
+              "14743216",
+              "9568681",
+              "20103630"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 10,
       "llmScoreCorrupted": 1,
       "verifierCorrect": "CONSISTENT",
@@ -433,6 +1817,56 @@
       "invertedField": "diseaseDirection",
       "target": "TNF",
       "diseaseGene": "TNFRSF1B",
+      "claimCorrect": {
+        "drug": "adalimumab",
+        "disease": "rheumatoid arthritis",
+        "target": "TNF",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "TNFRSF1B",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "adalimumab",
+        "disease": "rheumatoid arthritis",
+        "target": "TNF",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "TNFRSF1B",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 30,
+        "steps": [
+          {
+            "to": "TNFRSF1B",
+            "sign": 1,
+            "nRefs": 30,
+            "pmids": [
+              "7664431",
+              "14743216",
+              "15485837"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": -1,
+        "minRefs": 30,
+        "steps": [
+          {
+            "to": "TNFRSF1B",
+            "sign": 1,
+            "nRefs": 30,
+            "pmids": [
+              "7664431",
+              "14743216",
+              "15485837"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 10,
       "llmScoreCorrupted": 10,
       "verifierCorrect": "CONSISTENT",
@@ -448,6 +1882,56 @@
       "invertedField": "drugEffectOnTarget",
       "target": "TNF",
       "diseaseGene": "TNFRSF1A",
+      "claimCorrect": {
+        "drug": "etanercept",
+        "disease": "psoriasis",
+        "target": "TNF",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "TNFRSF1A",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "etanercept",
+        "disease": "psoriasis",
+        "target": "TNF",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "TNFRSF1A",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 52,
+        "steps": [
+          {
+            "to": "TNFRSF1A",
+            "sign": 1,
+            "nRefs": 52,
+            "pmids": [
+              "14743216",
+              "9568681",
+              "20103630"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 52,
+        "steps": [
+          {
+            "to": "TNFRSF1A",
+            "sign": 1,
+            "nRefs": 52,
+            "pmids": [
+              "14743216",
+              "9568681",
+              "20103630"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 10,
       "llmScoreCorrupted": 1,
       "verifierCorrect": "CONSISTENT",
@@ -463,6 +1947,92 @@
       "invertedField": "diseaseDirection",
       "target": "IL1R1",
       "diseaseGene": "NFKB1",
+      "claimCorrect": {
+        "drug": "anakinra",
+        "disease": "rheumatoid arthritis",
+        "target": "IL1R1",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "NFKB1",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "anakinra",
+        "disease": "rheumatoid arthritis",
+        "target": "IL1R1",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "NFKB1",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": 0,
+        "minRefs": 1,
+        "steps": [
+          {
+            "to": "MAPK10",
+            "sign": 1,
+            "nRefs": 1,
+            "pmids": [
+              "9625767"
+            ]
+          },
+          {
+            "to": "TP53",
+            "sign": 1,
+            "nRefs": 4,
+            "pmids": [
+              "32751228",
+              "14699954",
+              "16713569"
+            ]
+          },
+          {
+            "to": "NFKB1",
+            "sign": 0,
+            "nRefs": 5,
+            "pmids": [
+              "12002526",
+              "15988033",
+              "23838170"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 0,
+        "minRefs": 1,
+        "steps": [
+          {
+            "to": "MAPK10",
+            "sign": 1,
+            "nRefs": 1,
+            "pmids": [
+              "9625767"
+            ]
+          },
+          {
+            "to": "TP53",
+            "sign": 1,
+            "nRefs": 4,
+            "pmids": [
+              "32751228",
+              "14699954",
+              "16713569"
+            ]
+          },
+          {
+            "to": "NFKB1",
+            "sign": 0,
+            "nRefs": 5,
+            "pmids": [
+              "12002526",
+              "15988033",
+              "23838170"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 8,
       "verifierCorrect": "CONTESTED",
@@ -478,6 +2048,56 @@
       "invertedField": "drugEffectOnTarget",
       "target": "IL17A",
       "diseaseGene": "IL17RA",
+      "claimCorrect": {
+        "drug": "secukinumab",
+        "disease": "psoriasis",
+        "target": "IL17A",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "IL17RA",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "secukinumab",
+        "disease": "psoriasis",
+        "target": "IL17A",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "IL17RA",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 11,
+        "steps": [
+          {
+            "to": "IL17RA",
+            "sign": 1,
+            "nRefs": 11,
+            "pmids": [
+              "9367539",
+              "36260993",
+              "17911633"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 11,
+        "steps": [
+          {
+            "to": "IL17RA",
+            "sign": 1,
+            "nRefs": 11,
+            "pmids": [
+              "9367539",
+              "36260993",
+              "17911633"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 10,
       "llmScoreCorrupted": 1,
       "verifierCorrect": "CONSISTENT",
@@ -493,6 +2113,96 @@
       "invertedField": "diseaseDirection",
       "target": "IL12B",
       "diseaseGene": "STAT4",
+      "claimCorrect": {
+        "drug": "ustekinumab",
+        "disease": "psoriasis",
+        "target": "IL12B",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "STAT4",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "ustekinumab",
+        "disease": "psoriasis",
+        "target": "IL12B",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "STAT4",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 3,
+        "steps": [
+          {
+            "to": "IL23R",
+            "sign": 1,
+            "nRefs": 5,
+            "pmids": [
+              "17587057",
+              "12023369",
+              "29287995"
+            ]
+          },
+          {
+            "to": "JAK2",
+            "sign": 1,
+            "nRefs": 3,
+            "pmids": [
+              "12023369",
+              "18988627",
+              "23331499"
+            ]
+          },
+          {
+            "to": "STAT4",
+            "sign": 1,
+            "nRefs": 3,
+            "pmids": [
+              "16324152",
+              "23331499",
+              "33793419"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": -1,
+        "minRefs": 3,
+        "steps": [
+          {
+            "to": "IL23R",
+            "sign": 1,
+            "nRefs": 5,
+            "pmids": [
+              "17587057",
+              "12023369",
+              "29287995"
+            ]
+          },
+          {
+            "to": "JAK2",
+            "sign": 1,
+            "nRefs": 3,
+            "pmids": [
+              "12023369",
+              "18988627",
+              "23331499"
+            ]
+          },
+          {
+            "to": "STAT4",
+            "sign": 1,
+            "nRefs": 3,
+            "pmids": [
+              "16324152",
+              "23331499",
+              "33793419"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 10,
       "llmScoreCorrupted": 8,
       "verifierCorrect": "CONSISTENT",
@@ -508,6 +2218,56 @@
       "invertedField": "drugEffectOnTarget",
       "target": "NR3C1",
       "diseaseGene": "RELA",
+      "claimCorrect": {
+        "drug": "dexamethasone",
+        "disease": "inflammation",
+        "target": "NR3C1",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "RELA",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "dexamethasone",
+        "disease": "inflammation",
+        "target": "NR3C1",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "RELA",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 5,
+        "steps": [
+          {
+            "to": "RELA",
+            "sign": -1,
+            "nRefs": 5,
+            "pmids": [
+              "9442377",
+              "14551261",
+              "9261164"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 5,
+        "steps": [
+          {
+            "to": "RELA",
+            "sign": -1,
+            "nRefs": 5,
+            "pmids": [
+              "9442377",
+              "14551261",
+              "9261164"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 9,
       "llmScoreCorrupted": 3,
       "verifierCorrect": "CONSISTENT",
@@ -523,6 +2283,54 @@
       "invertedField": "diseaseDirection",
       "target": "NR3C1",
       "diseaseGene": "NFKB1",
+      "claimCorrect": {
+        "drug": "prednisolone",
+        "disease": "asthma",
+        "target": "NR3C1",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "NFKB1",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "prednisolone",
+        "disease": "asthma",
+        "target": "NR3C1",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "NFKB1",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 2,
+        "steps": [
+          {
+            "to": "NFKB1",
+            "sign": -1,
+            "nRefs": 2,
+            "pmids": [
+              "17016446",
+              "8639160"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": -1,
+        "minRefs": 2,
+        "steps": [
+          {
+            "to": "NFKB1",
+            "sign": -1,
+            "nRefs": 2,
+            "pmids": [
+              "17016446",
+              "8639160"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 8,
       "verifierCorrect": "CONSISTENT",
@@ -538,6 +2346,56 @@
       "invertedField": "drugEffectOnTarget",
       "target": "ESR1",
       "diseaseGene": "MYC",
+      "claimCorrect": {
+        "drug": "tamoxifen",
+        "disease": "breast cancer",
+        "target": "ESR1",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "MYC",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "tamoxifen",
+        "disease": "breast cancer",
+        "target": "ESR1",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "MYC",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 83,
+        "steps": [
+          {
+            "to": "MYC",
+            "sign": 1,
+            "nRefs": 83,
+            "pmids": [
+              "3677090",
+              "22396492",
+              "17068199"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 83,
+        "steps": [
+          {
+            "to": "MYC",
+            "sign": 1,
+            "nRefs": 83,
+            "pmids": [
+              "3677090",
+              "22396492",
+              "17068199"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 7,
       "verifierCorrect": "CONSISTENT",
@@ -553,6 +2411,56 @@
       "invertedField": "diseaseDirection",
       "target": "ESR1",
       "diseaseGene": "CCND1",
+      "claimCorrect": {
+        "drug": "fulvestrant",
+        "disease": "breast cancer",
+        "target": "ESR1",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "CCND1",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "fulvestrant",
+        "disease": "breast cancer",
+        "target": "ESR1",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "CCND1",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 170,
+        "steps": [
+          {
+            "to": "CCND1",
+            "sign": 1,
+            "nRefs": 170,
+            "pmids": [
+              "9039267",
+              "8649771",
+              "11073968"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": -1,
+        "minRefs": 170,
+        "steps": [
+          {
+            "to": "CCND1",
+            "sign": 1,
+            "nRefs": 170,
+            "pmids": [
+              "9039267",
+              "8649771",
+              "11073968"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 7,
       "verifierCorrect": "CONSISTENT",
@@ -568,6 +2476,56 @@
       "invertedField": "drugEffectOnTarget",
       "target": "AR",
       "diseaseGene": "KLK3",
+      "claimCorrect": {
+        "drug": "bicalutamide",
+        "disease": "prostate cancer",
+        "target": "AR",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "KLK3",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "bicalutamide",
+        "disease": "prostate cancer",
+        "target": "AR",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "KLK3",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 374,
+        "steps": [
+          {
+            "to": "KLK3",
+            "sign": 1,
+            "nRefs": 374,
+            "pmids": [
+              "1712248",
+              "19345326",
+              "25241761"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 374,
+        "steps": [
+          {
+            "to": "KLK3",
+            "sign": 1,
+            "nRefs": 374,
+            "pmids": [
+              "1712248",
+              "19345326",
+              "25241761"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 10,
       "llmScoreCorrupted": 1,
       "verifierCorrect": "CONSISTENT",
@@ -583,6 +2541,56 @@
       "invertedField": "diseaseDirection",
       "target": "AR",
       "diseaseGene": "TMPRSS2",
+      "claimCorrect": {
+        "drug": "enzalutamide",
+        "disease": "prostate cancer",
+        "target": "AR",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "TMPRSS2",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "enzalutamide",
+        "disease": "prostate cancer",
+        "target": "AR",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "TMPRSS2",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 75,
+        "steps": [
+          {
+            "to": "TMPRSS2",
+            "sign": 1,
+            "nRefs": 75,
+            "pmids": [
+              "10485450",
+              "24505269",
+              "20623637"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": -1,
+        "minRefs": 75,
+        "steps": [
+          {
+            "to": "TMPRSS2",
+            "sign": 1,
+            "nRefs": 75,
+            "pmids": [
+              "10485450",
+              "24505269",
+              "20623637"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 7,
       "verifierCorrect": "CONSISTENT",
@@ -598,6 +2606,76 @@
       "invertedField": "drugEffectOnTarget",
       "target": "PPARG",
       "diseaseGene": "NFKB1",
+      "claimCorrect": {
+        "drug": "pioglitazone",
+        "disease": "type 2 diabetes",
+        "target": "PPARG",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "NFKB1",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "pioglitazone",
+        "disease": "type 2 diabetes",
+        "target": "PPARG",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "NFKB1",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": 0,
+        "minRefs": 5,
+        "steps": [
+          {
+            "to": "TP53",
+            "sign": 1,
+            "nRefs": 13,
+            "pmids": [
+              "17487454",
+              "17651710",
+              "36592660"
+            ]
+          },
+          {
+            "to": "NFKB1",
+            "sign": 0,
+            "nRefs": 5,
+            "pmids": [
+              "12002526",
+              "15988033",
+              "23838170"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 0,
+        "minRefs": 5,
+        "steps": [
+          {
+            "to": "TP53",
+            "sign": 1,
+            "nRefs": 13,
+            "pmids": [
+              "17487454",
+              "17651710",
+              "36592660"
+            ]
+          },
+          {
+            "to": "NFKB1",
+            "sign": 0,
+            "nRefs": 5,
+            "pmids": [
+              "12002526",
+              "15988033",
+              "23838170"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 1,
       "verifierCorrect": "CONTESTED",
@@ -613,6 +2691,56 @@
       "invertedField": "diseaseDirection",
       "target": "CDK4",
       "diseaseGene": "RB1",
+      "claimCorrect": {
+        "drug": "palbociclib",
+        "disease": "breast cancer",
+        "target": "CDK4",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "RB1",
+        "diseaseDirection": "DOWN"
+      },
+      "claimCorrupted": {
+        "drug": "palbociclib",
+        "disease": "breast cancer",
+        "target": "CDK4",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "RB1",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": 1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": 1,
+        "minRefs": 114,
+        "steps": [
+          {
+            "to": "RB1",
+            "sign": -1,
+            "nRefs": 114,
+            "pmids": [
+              "18669648",
+              "9010227",
+              "11971966"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 114,
+        "steps": [
+          {
+            "to": "RB1",
+            "sign": -1,
+            "nRefs": 114,
+            "pmids": [
+              "18669648",
+              "9010227",
+              "11971966"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 8,
       "verifierCorrect": "CONSISTENT",
@@ -628,6 +2756,56 @@
       "invertedField": "drugEffectOnTarget",
       "target": "CDK6",
       "diseaseGene": "RB1",
+      "claimCorrect": {
+        "drug": "abemaciclib",
+        "disease": "breast cancer",
+        "target": "CDK6",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "RB1",
+        "diseaseDirection": "DOWN"
+      },
+      "claimCorrupted": {
+        "drug": "abemaciclib",
+        "disease": "breast cancer",
+        "target": "CDK6",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "RB1",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": 1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": 1,
+        "minRefs": 44,
+        "steps": [
+          {
+            "to": "RB1",
+            "sign": -1,
+            "nRefs": 44,
+            "pmids": [
+              "8822197",
+              "7575488",
+              "15809340"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": -1,
+        "minRefs": 44,
+        "steps": [
+          {
+            "to": "RB1",
+            "sign": -1,
+            "nRefs": 44,
+            "pmids": [
+              "8822197",
+              "7575488",
+              "15809340"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 3,
       "verifierCorrect": "CONSISTENT",
@@ -643,6 +2821,96 @@
       "invertedField": "diseaseDirection",
       "target": "BCL2",
       "diseaseGene": "CASP3",
+      "claimCorrect": {
+        "drug": "venetoclax",
+        "disease": "chronic lymphocytic leukemia",
+        "target": "BCL2",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "CASP3",
+        "diseaseDirection": "DOWN"
+      },
+      "claimCorrupted": {
+        "drug": "venetoclax",
+        "disease": "chronic lymphocytic leukemia",
+        "target": "BCL2",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "CASP3",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": 1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": 0,
+        "minRefs": 7,
+        "steps": [
+          {
+            "to": "BID",
+            "sign": -1,
+            "nRefs": 13,
+            "pmids": [
+              "16697956",
+              "18835031",
+              "15694340"
+            ]
+          },
+          {
+            "to": "CASP8",
+            "sign": 0,
+            "nRefs": 7,
+            "pmids": [
+              "9727491",
+              "9727492",
+              "12097160"
+            ]
+          },
+          {
+            "to": "CASP3",
+            "sign": 1,
+            "nRefs": 18,
+            "pmids": [
+              "21295084",
+              "11437602",
+              "23308069"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 0,
+        "minRefs": 7,
+        "steps": [
+          {
+            "to": "BID",
+            "sign": -1,
+            "nRefs": 13,
+            "pmids": [
+              "16697956",
+              "18835031",
+              "15694340"
+            ]
+          },
+          {
+            "to": "CASP8",
+            "sign": 0,
+            "nRefs": 7,
+            "pmids": [
+              "9727491",
+              "9727492",
+              "12097160"
+            ]
+          },
+          {
+            "to": "CASP3",
+            "sign": 1,
+            "nRefs": 18,
+            "pmids": [
+              "21295084",
+              "11437602",
+              "23308069"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 9,
       "verifierCorrect": "CONSISTENT",
@@ -658,6 +2926,56 @@
       "invertedField": "drugEffectOnTarget",
       "target": "HDAC1",
       "diseaseGene": "CDKN1A",
+      "claimCorrect": {
+        "drug": "vorinostat",
+        "disease": "cutaneous T-cell lymphoma",
+        "target": "HDAC1",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "CDKN1A",
+        "diseaseDirection": "DOWN"
+      },
+      "claimCorrupted": {
+        "drug": "vorinostat",
+        "disease": "cutaneous T-cell lymphoma",
+        "target": "HDAC1",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "CDKN1A",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": 1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": 1,
+        "minRefs": 69,
+        "steps": [
+          {
+            "to": "CDKN1A",
+            "sign": -1,
+            "nRefs": 69,
+            "pmids": [
+              "15015635",
+              "33145763",
+              "18644983"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": -1,
+        "minRefs": 69,
+        "steps": [
+          {
+            "to": "CDKN1A",
+            "sign": -1,
+            "nRefs": 69,
+            "pmids": [
+              "15015635",
+              "33145763",
+              "18644983"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 8,
       "verifierCorrect": "CONSISTENT",
@@ -673,6 +2991,56 @@
       "invertedField": "diseaseDirection",
       "target": "HDAC1",
       "diseaseGene": "CDKN1A",
+      "claimCorrect": {
+        "drug": "romidepsin",
+        "disease": "cutaneous T-cell lymphoma",
+        "target": "HDAC1",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "CDKN1A",
+        "diseaseDirection": "DOWN"
+      },
+      "claimCorrupted": {
+        "drug": "romidepsin",
+        "disease": "cutaneous T-cell lymphoma",
+        "target": "HDAC1",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "CDKN1A",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": 1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": 1,
+        "minRefs": 69,
+        "steps": [
+          {
+            "to": "CDKN1A",
+            "sign": -1,
+            "nRefs": 69,
+            "pmids": [
+              "15015635",
+              "33145763",
+              "18644983"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 69,
+        "steps": [
+          {
+            "to": "CDKN1A",
+            "sign": -1,
+            "nRefs": 69,
+            "pmids": [
+              "15015635",
+              "33145763",
+              "18644983"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 8,
       "verifierCorrect": "CONSISTENT",
@@ -688,6 +3056,56 @@
       "invertedField": "drugEffectOnTarget",
       "target": "DNMT1",
       "diseaseGene": "CDKN2A",
+      "claimCorrect": {
+        "drug": "azacitidine",
+        "disease": "myelodysplastic syndrome",
+        "target": "DNMT1",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "CDKN2A",
+        "diseaseDirection": "DOWN"
+      },
+      "claimCorrupted": {
+        "drug": "azacitidine",
+        "disease": "myelodysplastic syndrome",
+        "target": "DNMT1",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "CDKN2A",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": 1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": 1,
+        "minRefs": 46,
+        "steps": [
+          {
+            "to": "CDKN2A",
+            "sign": -1,
+            "nRefs": 46,
+            "pmids": [
+              "22355787",
+              "30470842",
+              "17938735"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": -1,
+        "minRefs": 46,
+        "steps": [
+          {
+            "to": "CDKN2A",
+            "sign": -1,
+            "nRefs": 46,
+            "pmids": [
+              "22355787",
+              "30470842",
+              "17938735"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 5,
       "verifierCorrect": "CONSISTENT",
@@ -703,6 +3121,56 @@
       "invertedField": "diseaseDirection",
       "target": "PPP3CA",
       "diseaseGene": "NFATC1",
+      "claimCorrect": {
+        "drug": "cyclosporine",
+        "disease": "transplant rejection",
+        "target": "PPP3CA",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "NFATC1",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "cyclosporine",
+        "disease": "transplant rejection",
+        "target": "PPP3CA",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "NFATC1",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 12,
+        "steps": [
+          {
+            "to": "NFATC1",
+            "sign": 1,
+            "nRefs": 12,
+            "pmids": [
+              "15276472",
+              "23015147",
+              "14722106"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": -1,
+        "minRefs": 12,
+        "steps": [
+          {
+            "to": "NFATC1",
+            "sign": 1,
+            "nRefs": 12,
+            "pmids": [
+              "15276472",
+              "23015147",
+              "14722106"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 8,
       "verifierCorrect": "CONSISTENT",
@@ -718,6 +3186,56 @@
       "invertedField": "drugEffectOnTarget",
       "target": "PPP3CA",
       "diseaseGene": "NFATC1",
+      "claimCorrect": {
+        "drug": "tacrolimus",
+        "disease": "transplant rejection",
+        "target": "PPP3CA",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "NFATC1",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "tacrolimus",
+        "disease": "transplant rejection",
+        "target": "PPP3CA",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "NFATC1",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 12,
+        "steps": [
+          {
+            "to": "NFATC1",
+            "sign": 1,
+            "nRefs": 12,
+            "pmids": [
+              "15276472",
+              "23015147",
+              "14722106"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 12,
+        "steps": [
+          {
+            "to": "NFATC1",
+            "sign": 1,
+            "nRefs": 12,
+            "pmids": [
+              "15276472",
+              "23015147",
+              "14722106"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 8,
       "verifierCorrect": "CONSISTENT",
@@ -733,6 +3251,96 @@
       "invertedField": "diseaseDirection",
       "target": "TLR9",
       "diseaseGene": "IRF7",
+      "claimCorrect": {
+        "drug": "hydroxychloroquine",
+        "disease": "systemic lupus erythematosus",
+        "target": "TLR9",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "IRF7",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "hydroxychloroquine",
+        "disease": "systemic lupus erythematosus",
+        "target": "TLR9",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "IRF7",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 3,
+        "steps": [
+          {
+            "to": "MYD88",
+            "sign": 1,
+            "nRefs": 6,
+            "pmids": [
+              "17417641",
+              "22664090",
+              "12791976"
+            ]
+          },
+          {
+            "to": "IRAK1",
+            "sign": 1,
+            "nRefs": 20,
+            "pmids": [
+              "17228323",
+              "17276401",
+              "17567694"
+            ]
+          },
+          {
+            "to": "IRF7",
+            "sign": 1,
+            "nRefs": 3,
+            "pmids": [
+              "21903422",
+              "15767370",
+              "17457343"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": -1,
+        "minRefs": 3,
+        "steps": [
+          {
+            "to": "MYD88",
+            "sign": 1,
+            "nRefs": 6,
+            "pmids": [
+              "17417641",
+              "22664090",
+              "12791976"
+            ]
+          },
+          {
+            "to": "IRAK1",
+            "sign": 1,
+            "nRefs": 20,
+            "pmids": [
+              "17228323",
+              "17276401",
+              "17567694"
+            ]
+          },
+          {
+            "to": "IRF7",
+            "sign": 1,
+            "nRefs": 3,
+            "pmids": [
+              "21903422",
+              "15767370",
+              "17457343"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 7,
       "llmScoreCorrupted": 7,
       "verifierCorrect": "CONSISTENT",
@@ -748,6 +3356,56 @@
       "invertedField": "drugEffectOnTarget",
       "target": "VEGFA",
       "diseaseGene": "KDR",
+      "claimCorrect": {
+        "drug": "bevacizumab",
+        "disease": "colorectal cancer",
+        "target": "VEGFA",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "KDR",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "bevacizumab",
+        "disease": "colorectal cancer",
+        "target": "VEGFA",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "KDR",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 40,
+        "steps": [
+          {
+            "to": "KDR",
+            "sign": 1,
+            "nRefs": 40,
+            "pmids": [
+              "8621427",
+              "32879419",
+              "11333271"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 40,
+        "steps": [
+          {
+            "to": "KDR",
+            "sign": 1,
+            "nRefs": 40,
+            "pmids": [
+              "8621427",
+              "32879419",
+              "11333271"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 2,
       "verifierCorrect": "CONSISTENT",
@@ -763,6 +3421,96 @@
       "invertedField": "diseaseDirection",
       "target": "KDR",
       "diseaseGene": "MAPK1",
+      "claimCorrect": {
+        "drug": "sunitinib",
+        "disease": "renal cell carcinoma",
+        "target": "KDR",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "MAPK1",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "sunitinib",
+        "disease": "renal cell carcinoma",
+        "target": "KDR",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "MAPK1",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 4,
+        "steps": [
+          {
+            "to": "PLCG1",
+            "sign": 1,
+            "nRefs": 5,
+            "pmids": [
+              "10672011",
+              "12598525",
+              "15212693"
+            ]
+          },
+          {
+            "to": "PRKCA",
+            "sign": 1,
+            "nRefs": 4,
+            "pmids": [
+              "12645577",
+              "2820980",
+              "1370476"
+            ]
+          },
+          {
+            "to": "MAPK1",
+            "sign": 1,
+            "nRefs": 5,
+            "pmids": [
+              "19074803",
+              "8903320",
+              "12598525"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": -1,
+        "minRefs": 4,
+        "steps": [
+          {
+            "to": "PLCG1",
+            "sign": 1,
+            "nRefs": 5,
+            "pmids": [
+              "10672011",
+              "12598525",
+              "15212693"
+            ]
+          },
+          {
+            "to": "PRKCA",
+            "sign": 1,
+            "nRefs": 4,
+            "pmids": [
+              "12645577",
+              "2820980",
+              "1370476"
+            ]
+          },
+          {
+            "to": "MAPK1",
+            "sign": 1,
+            "nRefs": 5,
+            "pmids": [
+              "19074803",
+              "8903320",
+              "12598525"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 8,
       "verifierCorrect": "CONTESTED",
@@ -778,6 +3526,56 @@
       "invertedField": "drugEffectOnTarget",
       "target": "AGTR1",
       "diseaseGene": "GNAQ",
+      "claimCorrect": {
+        "drug": "losartan",
+        "disease": "hypertension",
+        "target": "AGTR1",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "GNAQ",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "losartan",
+        "disease": "hypertension",
+        "target": "AGTR1",
+        "drugEffectOnTarget": 1,
+        "diseaseGene": "GNAQ",
+        "diseaseDirection": "UP"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": -1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 3,
+        "steps": [
+          {
+            "to": "GNAQ",
+            "sign": 1,
+            "nRefs": 3,
+            "pmids": [
+              "11313903",
+              "31160049",
+              "17498700"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": 1,
+        "minRefs": 3,
+        "steps": [
+          {
+            "to": "GNAQ",
+            "sign": 1,
+            "nRefs": 3,
+            "pmids": [
+              "11313903",
+              "31160049",
+              "17498700"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 1,
       "verifierCorrect": "CONSISTENT",
@@ -793,6 +3591,56 @@
       "invertedField": "diseaseDirection",
       "target": "ALK",
       "diseaseGene": "STAT3",
+      "claimCorrect": {
+        "drug": "crizotinib",
+        "disease": "non-small cell lung cancer",
+        "target": "ALK",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "STAT3",
+        "diseaseDirection": "UP"
+      },
+      "claimCorrupted": {
+        "drug": "crizotinib",
+        "disease": "non-small cell lung cancer",
+        "target": "ALK",
+        "drugEffectOnTarget": -1,
+        "diseaseGene": "STAT3",
+        "diseaseDirection": "DOWN"
+      },
+      "requiredSignCorrect": -1,
+      "requiredSignCorrupted": 1,
+      "pathCorrect": {
+        "netSign": -1,
+        "minRefs": 22,
+        "steps": [
+          {
+            "to": "STAT3",
+            "sign": 1,
+            "nRefs": 22,
+            "pmids": [
+              "11429593",
+              "15592455",
+              "14968112"
+            ]
+          }
+        ]
+      },
+      "pathCorrupted": {
+        "netSign": -1,
+        "minRefs": 22,
+        "steps": [
+          {
+            "to": "STAT3",
+            "sign": 1,
+            "nRefs": 22,
+            "pmids": [
+              "11429593",
+              "15592455",
+              "14968112"
+            ]
+          }
+        ]
+      },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 8,
       "verifierCorrect": "CONSISTENT",

@@ -28,6 +28,17 @@ const verifier = await read('verifier.json');
 const determinism = await read('determinism.json');
 const network = await read('network.meta.json');
 
+/** Best-evidenced chain only. The page renders one chain, not twenty. */
+function topPath(result) {
+  const path = result.paths[0]
+  if (!path) return null;
+  return {
+    netSign: path.netSign,
+    minRefs: path.minRefs,
+    steps: path.steps.map((s) => ({ to: s.to, sign: s.sign, nRefs: s.nRefs, pmids: s.pmids })),
+  };
+}
+
 const rows = verifier.results.map((r) => ({
   pairId: r.pairId,
   drug: r.drug,
@@ -36,6 +47,12 @@ const rows = verifier.results.map((r) => ({
   invertedField: r.invertedField,
   target: r.claimCorrect.target,
   diseaseGene: r.claimCorrect.diseaseGene,
+  claimCorrect: r.claimCorrect,
+  claimCorrupted: r.claimCorrupted,
+  requiredSignCorrect: r.correct.requiredSign,
+  requiredSignCorrupted: r.corrupted.requiredSign,
+  pathCorrect: topPath(r.correct),
+  pathCorrupted: topPath(r.corrupted),
   llmScoreCorrect: llm.scores[r.pairId]?.correct ?? null,
   llmScoreCorrupted: llm.scores[r.pairId]?.corrupted ?? null,
   verifierCorrect: r.correct.verdict,

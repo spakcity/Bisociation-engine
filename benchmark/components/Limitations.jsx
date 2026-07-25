@@ -17,6 +17,10 @@ const LIMITS = [
     body: `Verdicts inherit every error in ${summary.networkDatasets.join(', ')}. The defence is not that curated edges are always right, it is that a wrong edge is visible, attributable to its publications, and fixable. A wrong weight inside a model is none of those things.`,
   },
   {
+    head: 'It gets one of these fifty wrong.',
+    body: `Pioglitazone against type 2 diabetes is REFUTED on the documented arm and CONSISTENT on the reversed one \u2014 exactly backwards. PPAR-gamma transrepression of NF-kB is well described in the literature but is not present in this network as a short signed route, so the only chains available run the other way. It is left in the set because removing an inconvenient case is how a benchmark stops meaning anything.`,
+  },
+  {
     head: 'Only the shortest chains are counted.',
     body: 'A signalling network is dense enough that by three or four hops almost any gene reaches almost any other, and both an agreeing and a disagreeing route nearly always exist. Enumerating all of them returns CONTESTED for everything and measures connectivity rather than mechanism, so the solver uses minimum-length paths only. This is a real modelling choice and a different one would move these numbers.',
   },

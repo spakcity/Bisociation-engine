@@ -99,9 +99,10 @@ export default function Distributions() {
 
       <div>
         <p className="mb-8 max-w-2xl text-base leading-relaxed text-slate">
-          Verdicts, Popper. No claim crosses from CONSISTENT to CONSISTENT; the
-          CONTESTED band is the same {summary.verdictDistributionCorrect.CONTESTED} pairs
-          in both arms, where the network itself disagrees.
+          Verdicts, Popper. The CONSISTENT band empties almost entirely when the signs
+          are reversed. The CONTESTED and UNDETERMINED bands are the same pairs in both
+          arms &mdash; cases where the network holds equally short routes that disagree,
+          or no signed route at all.
         </p>
         <div className="grid gap-10 sm:grid-cols-2">
           <VerdictBars

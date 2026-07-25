@@ -1,15 +1,21 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { solve } from './solve'
-import { MAX_EXPLANATION_CHARS, type CompiledClaim, type SignedNetwork } from '../types'
+import {
+  MAX_EXPLANATION_CHARS,
+  MIN_EDGE_REFS,
+  type CompiledClaim,
+  type SignedNetwork,
+} from '../types'
 
+/** Edges default to exactly the evidence floor, so nothing is silently excluded. */
 function net(spec: string[]): SignedNetwork {
   const out: SignedNetwork = {}
   for (const entry of spec) {
     const [pair, sign, refs] = entry.split(':')
     const [from, to] = pair.split('>')
     const s = sign === '+' ? 1 : sign === '-' ? -1 : 0
-    ;(out[from] ??= []).push([to, s, refs == null ? 1 : Number(refs), '111'])
+    ;(out[from] ??= []).push([to, s, refs == null ? MIN_EDGE_REFS : Number(refs), '111'])
   }
   return out
 }

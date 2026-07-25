@@ -1,14 +1,18 @@
 import { describe, expect, it } from 'vitest'
-import { enumeratePaths } from './paths'
-import type { SignedNetwork } from '../types'
+import { enumeratePaths, enumerateShortestPaths } from './paths'
+import { MIN_EDGE_REFS, type SignedNetwork } from '../types'
 
-/** Terse network literal: 'A>B:+' is an activating edge with one reference. */
+/**
+ * Terse network literal: 'A>B:+' is an activating edge, 'A>B:+:2' sets nRefs.
+ * Edges default to well-supported so a test has to opt in to the evidence floor.
+ */
 function net(spec: string[]): SignedNetwork {
   const out: SignedNetwork = {}
   for (const entry of spec) {
-    const [pair, sign] = entry.split(':')
+    const [pair, sign, refs] = entry.split(':')
     const [from, to] = pair.split('>')
-    ;(out[from] ??= []).push([to, sign === '+' ? 1 : sign === '-' ? -1 : 0, 1, '111'])
+    const nRefs = refs == null ? MIN_EDGE_REFS : Number(refs)
+    ;(out[from] ??= []).push([to, sign === '+' ? 1 : sign === '-' ? -1 : 0, nRefs, '111'])
   }
   return out
 }
@@ -51,8 +55,28 @@ describe('enumeratePaths', () => {
   })
 
   it('yields an empty pmid list rather than [""] when references are absent', () => {
-    const graph: SignedNetwork = { A: [['B', 1, 0, '']] }
+    const graph: SignedNetwork = { A: [['B', 1, MIN_EDGE_REFS, '']] }
     expect(enumeratePaths(graph, 'A', 'B').paths[0][0].pmids).toEqual([])
+  })
+
+  it('refuses to traverse edges below the evidence floor', () => {
+    // A thinly cited edge is not merely down-ranked, it is not walked at all,
+    // because thousands of single-publication edges are what let the network
+    // reach anything from anything.
+    const thin = net([`A>B:+:${MIN_EDGE_REFS - 1}`])
+    expect(enumeratePaths(thin, 'A', 'B').paths).toEqual([])
+
+    const supported = net([`A>B:+:${MIN_EDGE_REFS}`])
+    expect(enumeratePaths(supported, 'A', 'B').paths).toHaveLength(1)
+  })
+
+  it('routes around a thin edge to find a longer well-supported path', () => {
+    // The floor changes which route is shortest, not just which are counted.
+    const graph = net(['A>C:+:1', 'A>B:+:9', 'B>C:+:9'])
+    const { paths, hops } = enumerateShortestPaths(graph, 'A', 'C')
+    expect(hops).toBe(2)
+    expect(paths).toHaveLength(1)
+    expect(paths[0].map((s) => s.to)).toEqual(['B', 'C'])
   })
 
   it('respects the depth cap', () => {

@@ -14,7 +14,7 @@ const EXAMPLE = summary.rows
 
 function Arm({ title, claim, path, requiredSign, verdict, llmScore, flipFirst }) {
   return (
-    <div className="rounded-lg border border-slate/25 bg-ink-raised p-6">
+    <div className="rounded-lg border border-slate/20 bg-ink-raised p-6 shadow-sm">
       <div className="mb-5 flex items-baseline justify-between gap-4">
         <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-slate">
           {title}

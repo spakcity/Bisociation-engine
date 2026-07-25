@@ -34,7 +34,7 @@ function ScoreHistogram({ title, values, tone }) {
             <span className="w-5 text-right font-mono text-xs text-slate tabular">
               {score}
             </span>
-            <div className="h-3 flex-1 bg-slate/10">
+            <div className="h-3 flex-1 bg-slate/15">
               <div
                 className={`h-full ${tone} transition-[width] duration-700`}
                 style={{ width: `${(counts[score] / peak) * 100}%` }}
@@ -63,7 +63,7 @@ function VerdictBars({ title, distribution }) {
             <span className="w-28 font-mono text-[10px] uppercase tracking-wider text-slate">
               {verdict}
             </span>
-            <div className="h-3 flex-1 bg-slate/10">
+            <div className="h-3 flex-1 bg-slate/15">
               <div
                 className={`h-full ${verdictFill(verdict)}`}
                 style={{ width: `${(distribution[verdict] / total) * 100}%` }}

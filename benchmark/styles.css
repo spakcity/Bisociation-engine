@@ -1,22 +1,39 @@
 @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap');
 @import 'tailwindcss';
 
+@source './**/*.{js,jsx}';
+
 /*
- * Prose is human, mono is machine. Every sign chain, PMID, and piece of
- * arithmetic is set in `font-mono`; nothing else is.
+ * Light, cream palette — closer to Anthropic's benchmark pages than the
+ * original dark ink/bone scheme. Token names are kept so components do not
+ * need renaming: ink = surface, bone = primary text.
+ *
+ * The class on <html> wins over the main app's dark :root tokens when Vite
+ * merges both stylesheets in dev.
  */
 @theme {
-  --color-ink: #0b0e14;
-  --color-ink-raised: #141922;
-  --color-bone: #e8e4dc;
-  --color-slate: #5a6472;
-  --color-oxide: #c4432b;
-  --color-ochre: #c89b3c;
-  --color-cyan: #4fd1c5;
+  --color-ink: #faf9f5;
+  --color-ink-raised: #ffffff;
+  --color-bone: #141413;
+  --color-slate: #6b6560;
+  --color-oxide: #b53d28;
+  --color-ochre: #92680f;
+  --color-cyan: #0d7a72;
 
   --font-display: 'Instrument Serif', ui-serif, Georgia, serif;
   --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', monospace;
+}
+
+html.benchmark-theme,
+html.benchmark-theme body {
+  --color-ink: #faf9f5;
+  --color-ink-raised: #ffffff;
+  --color-bone: #141413;
+  --color-slate: #6b6560;
+  --color-oxide: #b53d28;
+  --color-ochre: #92680f;
+  --color-cyan: #0d7a72;
 }
 
 body {
@@ -34,10 +51,9 @@ body {
 }
 
 .hairline {
-  border-color: color-mix(in srgb, var(--color-slate) 34%, transparent);
+  border-color: color-mix(in srgb, var(--color-slate) 28%, transparent);
 }
 
-/* Numerals must not reflow as they animate through digits. */
 .tabular {
   font-variant-numeric: tabular-nums;
 }

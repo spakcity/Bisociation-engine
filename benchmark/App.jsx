@@ -26,7 +26,7 @@ function Section({ children, eyebrow, className = '' }) {
 }
 
 function Rule() {
-  return <hr className="mx-auto my-24 w-full max-w-4xl border-0 border-t border-slate/20" />
+  return <hr className="mx-auto my-24 w-full max-w-4xl border-0 border-t border-slate/15" />
 }
 
 export default function App() {

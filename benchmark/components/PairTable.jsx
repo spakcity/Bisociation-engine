@@ -32,7 +32,7 @@ export default function PairTable() {
 
       <div className="max-h-[32rem] overflow-auto rounded-lg border border-slate/25">
         <table className="w-full min-w-[44rem] border-collapse text-left">
-          <thead className="sticky top-0 z-10 bg-ink-raised">
+          <thead className="sticky top-0 z-10 border-b border-slate/15 bg-ink-raised shadow-sm">
             <tr className="border-b border-slate/35">
               <Th>Drug / disease</Th>
               <Th>Target {'\u2192'} gene</Th>

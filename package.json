@@ -7,6 +7,10 @@
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build:network": "node scripts/build-network.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
@@ -26,6 +30,8 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.4.0",
-    "vite": "^8.0.1"
+    "typescript": "^7.0.2",
+    "vite": "^8.0.1",
+    "vitest": "^4.1.10"
   }
 }

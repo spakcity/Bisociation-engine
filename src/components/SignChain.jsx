@@ -15,26 +15,31 @@ import { signGlyph, VERDICT_TEXT_CLASS } from '../ui/verdict'
 const STEP_STAGGER_MS = 140
 const VERDICT_BEAT_MS = 320
 
+/**
+ * Callers should pass a key tied to the hypothesis, so switching claims
+ * remounts this and the chain replays from the start rather than needing to be
+ * reset from inside an effect.
+ */
 export default function SignChain({ claim, path, verdict, requiredSign, animate = true }) {
   const steps = path?.steps ?? []
   const totalNodes = steps.length + 1
-  const [shown, setShown] = useState(animate ? 0 : totalNodes + 1)
+  const [ticks, setTicks] = useState(0)
 
   useEffect(() => {
-    if (!animate) {
-      setShown(totalNodes + 1)
-      return
-    }
-    setShown(0)
-    let i = 0
+    if (!animate) return
     const id = setInterval(() => {
-      i += 1
-      setShown(i)
-      if (i > totalNodes) clearInterval(id)
+      setTicks((n) => {
+        if (n > totalNodes) {
+          clearInterval(id)
+          return n
+        }
+        return n + 1
+      })
     }, STEP_STAGGER_MS)
     return () => clearInterval(id)
-  }, [animate, totalNodes, claim.target, claim.diseaseGene])
+  }, [animate, totalNodes])
 
+  const shown = animate ? ticks : totalNodes + 1
   const factors = [claim.drugEffectOnTarget, ...steps.map((s) => s.sign)]
   const product = path?.netSign ?? 0
   const verdictReady = shown > totalNodes

@@ -53,22 +53,39 @@ export async function scoreClaim(claim, { key, attempts = 4 } = {}) {
         body,
       });
 
-      if (res.status === 429 || res.status >= 500) {
-        await sleep(500 * 2 ** (attempt - 1));
-        continue;
+      if (!res.ok) {
+        const detail = await res.text().catch(() => '');
+
+        // 429 covers both rate limiting, which passes, and an exhausted
+        // billing quota, which never will. Backing off through four attempts
+        // on a dead key turns a fast failure into a two-minute one.
+        const terminal =
+          res.status === 401 ||
+          res.status === 403 ||
+          detail.includes('insufficient_quota');
+        if (terminal) throw new FatalScoringError(`HTTP ${res.status}: ${detail.slice(0, 200)}`);
+
+        if (res.status === 429 || res.status >= 500) {
+          await sleep(500 * 2 ** (attempt - 1));
+          continue;
+        }
+        return null;
       }
-      if (!res.ok) return null;
 
       const data = await res.json();
       const score = parseScore(data.choices?.[0]?.message?.content);
       if (score !== null) return score;
-    } catch {
+    } catch (err) {
+      if (err instanceof FatalScoringError) throw err;
       await sleep(500 * 2 ** (attempt - 1));
     }
   }
 
   return null;
 }
+
+/** Retrying will not help: bad credentials or no quota. Abort the whole run. */
+export class FatalScoringError extends Error {}
 
 /** Runs `worker` over `items` with bounded concurrency, preserving order. */
 export async function pool(items, limit, worker) {

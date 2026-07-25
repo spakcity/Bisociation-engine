@@ -12,7 +12,7 @@ import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { buildBenchmarkPairs } from '../corrupt.js';
-import { apiKey, pool, scoreClaim } from '../openai.js';
+import { FatalScoringError, apiKey, pool, scoreClaim } from '../openai.js';
 import { SCORING_MODEL, SCORING_TEMPERATURE } from '../prompt.js';
 
 const DATA_DIR = resolve(dirname(fileURLToPath(import.meta.url)), '../data');
@@ -29,12 +29,22 @@ const tasks = pairs.flatMap((pair) => [
 console.log(`Scoring ${tasks.length} claims with ${SCORING_MODEL} at temperature ${SCORING_TEMPERATURE}...`);
 
 let done = 0;
-const scored = await pool(tasks, CONCURRENCY, async (task) => {
-  const score = await scoreClaim(task.claim, { key });
-  done++;
-  if (done % 20 === 0) console.log(`  ${done}/${tasks.length}`);
-  return { ...task, score };
-});
+let scored;
+try {
+  scored = await pool(tasks, CONCURRENCY, async (task) => {
+    const score = await scoreClaim(task.claim, { key });
+    done++;
+    if (done % 20 === 0) console.log(`  ${done}/${tasks.length}`);
+    return { ...task, score };
+  });
+} catch (err) {
+  if (err instanceof FatalScoringError) {
+    console.error(`\nScoring aborted. ${err.message}`);
+    console.error('The key is reachable but cannot serve requests. Nothing was written.');
+    process.exit(1);
+  }
+  throw err;
+}
 
 const scores = {};
 let failures = 0;

@@ -81,6 +81,23 @@ test('disagreeing paths are CONTESTED, never averaged', () => {
   assert.equal(r.consistencyFraction, 0.5);
 });
 
+test('a longer detour cannot contest a shorter mechanism', () => {
+  // A -> C directly (agrees), and A -> B -> C the long way (disagrees).
+  const r = solve(claim(), net([['A', 'C', 1, 5], ['A', 'B', 1, 5], ['B', 'C', -1, 5]]));
+  assert.equal(r.verdict, 'CONSISTENT');
+  assert.equal(r.totalPathsFound, 1);
+  assert.equal(r.paths[0].steps.length, 1);
+});
+
+test('all shortest paths are counted, not just the first', () => {
+  const r = solve(
+    claim(),
+    net([['A', 'B', 1, 5], ['B', 'C', 1, 5], ['A', 'D', 1, 5], ['D', 'C', 1, 5]]),
+  );
+  assert.equal(r.totalPathsFound, 2);
+  assert.equal(r.consistentCount, 2);
+});
+
 test('missing route is UNDETERMINED with no paths', () => {
   const r = solve(claim(), net([['A', 'B', 1, 5]]));
   assert.equal(r.verdict, 'UNDETERMINED');

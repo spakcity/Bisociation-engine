@@ -32,30 +32,84 @@ function truncate(s) {
 }
 
 /**
- * All simple paths from `start` to `goal` with at most MAX_PATH_DEPTH edges.
- *
- * Depth-first with an explicit stack. Nodes are marked on the way down and
- * unmarked on the way back up, so a node may appear in many paths but never
- * twice in one — without that, sign products could loop a node to launder a
- * refutation into agreement.
+ * Fewest edges from `start` to `goal`, or -1 beyond MAX_PATH_DEPTH.
  */
-function enumeratePaths(net, start, goal) {
-  // The drug already acts directly on the disease gene. One path, no steps.
-  if (start === goal) return { paths: [[]], truncated: false };
+function shortestDepth(net, start, goal) {
+  if (start === goal) return 0;
+
+  let frontier = [start];
+  const seen = new Set([start]);
+
+  for (let depth = 1; depth <= MAX_PATH_DEPTH; depth++) {
+    const next = [];
+    for (const node of frontier) {
+      for (const [target] of net[node] ?? []) {
+        if (target === goal) return depth;
+        if (seen.has(target)) continue;
+        seen.add(target);
+        next.push(target);
+      }
+    }
+    if (next.length === 0) break;
+    frontier = next;
+  }
+
+  return -1;
+}
+
+/**
+ * Every simple path from `start` to `goal` of exactly `depth` edges.
+ *
+ * Only the shortest paths count. Enumerating everything up to depth 4 sounds
+ * more thorough but is worse: a signalling network is scale-free, so by the
+ * third hop almost any gene reaches almost any other through some hub, and
+ * both an agreeing and a disagreeing route essentially always exist. Counting
+ * those measures connectivity, not mechanism, and returns CONTESTED for
+ * everything — including claims whose signs have been deliberately inverted,
+ * which is precisely what this benchmark has to be able to tell apart.
+ *
+ * A four-hop detour is also not evidence about a one-hop mechanism. Restricting
+ * to minimum length keeps the claim being tested the one the chain describes.
+ *
+ * Nodes are marked on the way down and unmarked on the way back up, so a node
+ * may appear in many paths but never twice within one — otherwise a sign
+ * product could loop a node to launder a refutation into agreement.
+ */
+function enumerateShortestPaths(net, start, goal, depth) {
+  if (depth === 0) return { paths: [[]], truncated: false };
 
   const paths = [];
   const onPath = new Set([start]);
   const steps = [];
   let truncated = false;
 
-  const walk = (node) => {
+  const walk = (node, remaining) => {
     if (truncated) return;
 
-    const edges = net[node];
-    if (!edges) return;
-
-    for (const [target, sign, nRefs, pmids] of edges) {
+    for (const [target, sign, nRefs, pmids] of net[node] ?? []) {
       if (onPath.has(target)) continue;
+
+      if (remaining === 1) {
+        if (target !== goal) continue;
+        steps.push({
+          from: node,
+          to: target,
+          sign,
+          nRefs,
+          pmids: pmids ? pmids.split(',').filter(Boolean) : [],
+        });
+        paths.push(steps.slice());
+        steps.pop();
+        if (paths.length >= MAX_PATHS_ENUMERATED) {
+          truncated = true;
+          return;
+        }
+        continue;
+      }
+
+      // Reaching the goal early would be a shorter path, which by definition
+      // cannot exist at this depth.
+      if (target === goal) continue;
 
       steps.push({
         from: node,
@@ -64,22 +118,16 @@ function enumeratePaths(net, start, goal) {
         nRefs,
         pmids: pmids ? pmids.split(',').filter(Boolean) : [],
       });
-
-      if (target === goal) {
-        paths.push(steps.slice());
-        if (paths.length >= MAX_PATHS_ENUMERATED) truncated = true;
-      } else if (steps.length < MAX_PATH_DEPTH) {
-        onPath.add(target);
-        walk(target);
-        onPath.delete(target);
-      }
-
+      onPath.add(target);
+      walk(target, remaining - 1);
+      onPath.delete(target);
       steps.pop();
+
       if (truncated) return;
     }
   };
 
-  walk(start);
+  walk(start, depth);
   return { paths, truncated };
 }
 
@@ -101,24 +149,26 @@ function explain({
   refutedCount,
   undeterminedCount,
   required,
+  depth,
 }) {
   const decisive = consistentCount + refutedCount;
   const need = directionWord(required);
   const wrong = directionWord(-required);
+  const hops = `${depth} hop${depth === 1 ? '' : 's'}`;
 
   if (verdict === 'UNDETERMINED') {
     if (undeterminedCount === 0) {
-      return truncate(`No signed path from ${target} to ${diseaseGene} within ${MAX_PATH_DEPTH} steps.`);
+      return truncate(`No signed path from ${target} to ${diseaseGene} within ${MAX_PATH_DEPTH} hops.`);
     }
-    return truncate(`${undeterminedCount} paths ${target}→${diseaseGene}, every one crosses an unknown edge.`);
+    return truncate(`${undeterminedCount} paths at ${hops}, every one crosses an unknown edge.`);
   }
   if (verdict === 'REFUTED') {
-    return truncate(`${refutedCount} of ${decisive} paths push ${diseaseGene} ${wrong}; disease requires ${need}.`);
+    return truncate(`${refutedCount} of ${decisive} paths at ${hops} push ${diseaseGene} ${wrong}; needs ${need}.`);
   }
   if (verdict === 'CONSISTENT') {
-    return truncate(`${consistentCount} of ${decisive} paths push ${diseaseGene} ${need}, as required.`);
+    return truncate(`${consistentCount} of ${decisive} paths at ${hops} push ${diseaseGene} ${need}, as required.`);
   }
-  return truncate(`${consistentCount} of ${decisive} paths push ${diseaseGene} ${need}, ${refutedCount} push ${wrong}.`);
+  return truncate(`At ${hops}, ${consistentCount} paths push ${diseaseGene} ${need}, ${refutedCount} push ${wrong}.`);
 }
 
 /**
@@ -128,7 +178,11 @@ function explain({
  */
 export function solve(claim, net) {
   const required = requiredSign(claim.diseaseDirection);
-  const { paths: raw, truncated } = enumeratePaths(net, claim.target, claim.diseaseGene);
+  const depth = shortestDepth(net, claim.target, claim.diseaseGene);
+  const { paths: raw, truncated } =
+    depth === -1
+      ? { paths: [], truncated: false }
+      : enumerateShortestPaths(net, claim.target, claim.diseaseGene, depth);
 
   const scored = raw.map((steps) => scorePath(steps, claim.drugEffectOnTarget, required));
 
@@ -167,6 +221,7 @@ export function solve(claim, net) {
       refutedCount,
       undeterminedCount,
       required,
+      depth,
     }),
   };
 }

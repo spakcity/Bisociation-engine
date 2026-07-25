@@ -1,4 +1,5 @@
-const BASE = '/disgenet-api'
+import { proxyUrl } from './endpoints'
+
 
 const SUMMARY_ROW_CAP = 60
 
@@ -114,7 +115,7 @@ function buildSummaryText(diseaseName, associations) {
  */
 export async function fetchGeneDiseaseAssociations(diseaseName, apiKey) {
   const encoded = encodeURIComponent(diseaseName.trim())
-  const url = `${BASE}/api/gda/disease/${encoded}?source=ALL&format=json`
+  const url = proxyUrl('disgenet', `/api/gda/disease/${encoded}?source=ALL&format=json`)
 
   const res = await fetch(url, {
     headers: {

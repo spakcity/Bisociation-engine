@@ -11,7 +11,11 @@ const HOSTS = {
   pubchem: 'https://pubchem.ncbi.nlm.nih.gov',
   clinicaltrials: 'https://clinicaltrials.gov',
   opentargets: 'https://api.platform.opentargets.org',
+  disgenet: 'https://www.disgenet.org',
 }
+
+/** DisGeNET is the one source needing a key, and it is the user's own, entered in the UI. */
+const FORWARDS_AUTH = new Set(['disgenet'])
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') {
@@ -31,10 +35,13 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: 'path must start with "/".' })
   }
 
+  const headers = { Accept: 'application/json' }
+  if (FORWARDS_AUTH.has(host) && typeof req.headers.authorization === 'string') {
+    headers.Authorization = req.headers.authorization
+  }
+
   try {
-    const upstream = await fetch(`${base}${path}`, {
-      headers: { Accept: 'application/json' },
-    })
+    const upstream = await fetch(`${base}${path}`, { headers })
 
     const text = await upstream.text()
     res.status(upstream.status)

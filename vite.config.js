@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url'
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
@@ -77,5 +78,15 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   return {
     plugins: [react(), tailwindcss(), devApiRoutes(env)],
+    build: {
+      // Vite 8 bundles with rolldown. `rollupOptions` is accepted without
+      // complaint and then ignored, so the second page silently never builds.
+      rolldownOptions: {
+        input: {
+          main: fileURLToPath(new URL('./index.html', import.meta.url)),
+          benchmark: fileURLToPath(new URL('./benchmark.html', import.meta.url)),
+        },
+      },
+    },
   }
 })

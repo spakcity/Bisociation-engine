@@ -199,6 +199,75 @@ export function selectUsableRows(rows) {
   return { edges: kept, stats }
 }
 
+/** Up to this many PMIDs are carried per edge, for the receipt panel's links. */
+const PMIDS_PER_EDGE = 3
+
+/**
+ * OmniPath prefixes each reference with the resource that curated it, as in
+ * "CollecTRI:9372929;TRRUST:7876168". The same publication therefore appears
+ * once per resource that cited it, so counting raw entries inflates nRefs.
+ * Strip the prefix, keep distinct PMIDs, preserve first-seen order.
+ */
+export function parsePmids(references) {
+  if (typeof references !== 'string' || references.length === 0) return []
+  const seen = new Set()
+  for (const entry of references.split(';')) {
+    const pmid = entry.slice(entry.lastIndexOf(':') + 1).trim()
+    if (/^\d+$/.test(pmid)) seen.add(pmid)
+  }
+  return [...seen]
+}
+
+/**
+ * Collapse the several rows OmniPath returns for one ordered pair — RELA to TNF
+ * arrives once from CollecTRI and again from CollecTRI2 — into a single edge.
+ *
+ * When two resources disagree on the sign the edge becomes unknown rather than
+ * majority-ruled. Sign consistency is only worth anything if a disagreement in
+ * the source data shows up as a disagreement in the verdict.
+ */
+export function mergeEdges(edges) {
+  const merged = new Map()
+  let signConflicts = 0
+
+  for (const edge of edges) {
+    const key = `${edge.from}\u0000${edge.to}`
+    const pmids = parsePmids(edge.references)
+    const existing = merged.get(key)
+
+    if (existing == null) {
+      merged.set(key, {
+        from: edge.from,
+        to: edge.to,
+        sign: edge.sign,
+        pmids: new Set(pmids),
+      })
+      continue
+    }
+
+    for (const pmid of pmids) existing.pmids.add(pmid)
+
+    if (existing.sign !== 0 && existing.sign !== edge.sign) {
+      existing.sign = 0
+      signConflicts++
+    }
+  }
+
+  const out = []
+  for (const edge of merged.values()) {
+    if (edge.sign === 0) continue
+    out.push({
+      from: edge.from,
+      to: edge.to,
+      sign: edge.sign,
+      nRefs: edge.pmids.size,
+      pmids: [...edge.pmids].slice(0, PMIDS_PER_EDGE),
+    })
+  }
+
+  return { edges: out, signConflicts, droppedToConflict: merged.size - out.length }
+}
+
 async function main() {
   const tsv = await fetchTsv()
   const rows = parseTsv(tsv)
@@ -212,7 +281,13 @@ async function main() {
   console.log(`  self loops         ${String(stats.skippedSelfLoop).padStart(7)}`)
   console.log(`  kept               ${String(stats.kept).padStart(7)}`)
   console.log(`[network] ${edges.length} signed directed gene-to-gene edges`)
-  reportCoverage(edges)
+
+  const { edges: unique, signConflicts, droppedToConflict } = mergeEdges(edges)
+  console.log('\n[network] edge merge:')
+  console.log(`  distinct pairs     ${String(unique.length).padStart(7)}`)
+  console.log(`  sign conflicts     ${String(signConflicts).padStart(7)}`)
+  console.log(`  dropped as unknown ${String(droppedToConflict).padStart(7)}`)
+  reportCoverage(unique)
 }
 
 main().catch((err) => {

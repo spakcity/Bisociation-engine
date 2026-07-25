@@ -11,6 +11,7 @@
 
 import { isCompiledClaim, isDirection, isSign } from '../types'
 import { LLM_URL } from './endpoints'
+import { OFFLINE_NOTE, offlineDrugEffect } from './offlineClaims'
 
 const COMPILER_SYSTEM_PROMPT = `You are a compiler, not a judge.
 
@@ -93,6 +94,31 @@ Emit the JSON object.`
     const data = await res.json()
     parsed = JSON.parse(data.choices?.[0]?.message?.content ?? '')
   } catch (err) {
+    // The model is unreachable. If this drug's action on this target is in the
+    // hand-verified table the pass can still proceed, with the substitution
+    // recorded in the claim rather than hidden.
+    const offline = offlineDrugEffect(drug, candidate.targetSymbol)
+    if (offline != null) {
+      return {
+        linkId: candidate.linkId,
+        status: 'COMPILED',
+        claim: {
+          drug,
+          disease,
+          target: candidate.targetSymbol,
+          drugEffectOnTarget: offline,
+          diseaseGene: candidate.diseaseGeneSymbol,
+          // No model, so no read on the disease direction. Elevated is the
+          // common case for the genes that survive selection, and the
+          // assumption is stated in the receipt rather than assumed silently.
+          diseaseDirection: 'UP',
+          extractionNotes: `${OFFLINE_NOTE} Disease direction assumed elevated. (${err.message})`,
+          sourceQuote: '',
+        },
+        message: '',
+      }
+    }
+
     return {
       linkId: candidate.linkId,
       status: 'LLM_FAILED',

@@ -74,7 +74,7 @@ function parseTsv(tsv) {
   const col = {}
   for (const [i, name] of header.entries()) col[name] = i
 
-  for (const required of ['source_genesymbol', 'target_genesymbol', 'is_stimulation', 'is_inhibition', 'references']) {
+  for (const required of ['source', 'target', 'source_genesymbol', 'target_genesymbol', 'is_stimulation', 'is_inhibition', 'references']) {
     if (col[required] == null) {
       throw new Error(`OmniPath schema changed: no "${required}" column.`)
     }
@@ -86,6 +86,10 @@ function parseTsv(tsv) {
     rows.push({
       from: f[col.source_genesymbol],
       to: f[col.target_genesymbol],
+      // The UniProt columns are where complexes are marked; the genesymbol
+      // columns render them as an underscore-joined list with no marker.
+      fromId: f[col.source],
+      toId: f[col.target],
       isDirected: f[col.is_directed] === 'True',
       isStimulation: f[col.is_stimulation] === 'True',
       isInhibition: f[col.is_inhibition] === 'True',
@@ -97,14 +101,52 @@ function parseTsv(tsv) {
   return rows
 }
 
-function reportCoverage(rows) {
+/**
+ * A row's sign, or 0 when the databases do not agree.
+ *
+ * Both flags true is not rare and not a data error — STAT3 to IL6 is recorded
+ * as stimulating and inhibiting by different resources. The consensus columns
+ * are OmniPath's own aggregation across those resources, so they break the tie.
+ * When consensus is also split, the honest answer is unknown, and an unknown
+ * edge poisons its whole path rather than guessing a direction.
+ */
+export function rowSign(row) {
+  if (row.isStimulation && row.isInhibition) {
+    if (row.consensusStimulation && !row.consensusInhibition) return 1
+    if (row.consensusInhibition && !row.consensusStimulation) return -1
+    return 0
+  }
+  if (row.isStimulation) return 1
+  if (row.isInhibition) return -1
+  return 0
+}
+
+/**
+ * OmniPath models protein complexes as compound nodes. Walking them correctly
+ * means deciding how a signal enters and leaves a complex, which is out of
+ * scope. Dropped and counted, so the audit panel can state the limitation
+ * instead of hiding it.
+ *
+ * The marker lives on the UniProt identifier (COMPLEX:P67870_P68400). The
+ * genesymbol column renders the same node as CSNK2A1_CSNK2B with nothing to
+ * distinguish it from a gene, so testing the symbol alone misses all 69k of
+ * them. AMPK reaches the network only this way, which is why metformin is not
+ * a viable demo pair.
+ */
+export function isComplexNode(uniprotId, symbol) {
+  if (typeof uniprotId === 'string' && uniprotId.startsWith('COMPLEX:')) return true
+  return typeof symbol !== 'string' || symbol.length === 0 || symbol.includes('_')
+}
+
+/** Counts only edges that survived selection — raw row counts overstate what the solver can walk. */
+function reportCoverage(edges) {
   const touches = new Map()
-  for (const r of rows) {
+  for (const r of edges) {
     touches.set(r.from, (touches.get(r.from) ?? 0) + 1)
     if (r.to !== r.from) touches.set(r.to, (touches.get(r.to) ?? 0) + 1)
   }
 
-  console.log('\n[network] coverage for demo genes (rows touching each):')
+  console.log('\n[network] coverage for demo genes (usable signed edges touching each):')
   let sparse = 0
   for (const gene of COVERAGE_GENES) {
     const n = touches.get(gene) ?? 0
@@ -117,11 +159,60 @@ function reportCoverage(rows) {
   }
 }
 
+/**
+ * Reduce raw rows to signed, directed, gene-to-gene edges.
+ * Every exclusion is counted; a network you cannot account for is not evidence.
+ */
+export function selectUsableRows(rows) {
+  const stats = {
+    total: rows.length,
+    skippedComplex: 0,
+    skippedUndirected: 0,
+    skippedUnsigned: 0,
+    skippedSelfLoop: 0,
+    kept: 0,
+  }
+  const kept = []
+
+  for (const row of rows) {
+    if (isComplexNode(row.fromId, row.from) || isComplexNode(row.toId, row.to)) {
+      stats.skippedComplex++
+      continue
+    }
+    if (!row.isDirected) {
+      stats.skippedUndirected++
+      continue
+    }
+    if (row.from === row.to) {
+      stats.skippedSelfLoop++
+      continue
+    }
+    const sign = rowSign(row)
+    if (sign === 0) {
+      stats.skippedUnsigned++
+      continue
+    }
+    kept.push({ from: row.from, to: row.to, sign, references: row.references })
+    stats.kept++
+  }
+
+  return { edges: kept, stats }
+}
+
 async function main() {
   const tsv = await fetchTsv()
   const rows = parseTsv(tsv)
   console.log(`[network] parsed ${rows.length} interaction rows`)
-  reportCoverage(rows)
+
+  const { edges, stats } = selectUsableRows(rows)
+  console.log('\n[network] row selection:')
+  console.log(`  complex endpoints  ${String(stats.skippedComplex).padStart(7)}`)
+  console.log(`  undirected         ${String(stats.skippedUndirected).padStart(7)}`)
+  console.log(`  unsigned           ${String(stats.skippedUnsigned).padStart(7)}`)
+  console.log(`  self loops         ${String(stats.skippedSelfLoop).padStart(7)}`)
+  console.log(`  kept               ${String(stats.kept).padStart(7)}`)
+  console.log(`[network] ${edges.length} signed directed gene-to-gene edges`)
+  reportCoverage(edges)
 }
 
 main().catch((err) => {

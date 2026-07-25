@@ -7,6 +7,7 @@ import Method from './components/Method.jsx'
 import Methodology from './components/Methodology.jsx'
 import PairTable from './components/PairTable.jsx'
 import PriorArt from './components/PriorArt.jsx'
+import RealityCheck from './components/RealityCheck.jsx'
 import ResultsTable from './components/ResultsTable.jsx'
 import summary from './data/summary.json'
 
@@ -37,7 +38,7 @@ export default function App() {
             Popper
           </span>
           <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-slate">
-            Sign-flip ablation &middot; n&nbsp;=&nbsp;{summary.n}
+            Two benchmarks &middot; sign-flip ablation, clinical outcomes
           </span>
         </header>
 
@@ -80,6 +81,12 @@ export default function App() {
 
       <Section eyebrow={`All ${summary.n} pairs`}>
         <PairTable />
+      </Section>
+
+      <Rule />
+
+      <Section eyebrow="Second benchmark &middot; against real outcomes">
+        <RealityCheck />
       </Section>
 
       <Rule />

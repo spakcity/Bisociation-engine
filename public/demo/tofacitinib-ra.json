@@ -1,0 +1,159 @@
+{
+  "drug": "tofacitinib",
+  "disease": "rheumatoid arthritis",
+  "drugName": "Tofacitinib",
+  "drugData": {
+    "cid": 9926791,
+    "name": "Tofacitinib",
+    "sections": [
+      {
+        "heading": "Drug Indication",
+        "text": "Tofacitinib is indicated for the treatment of adult patients with moderately-to-severely active rheumatoid arthritis (RA), active psoriatic arthritis, active ankylosing spondylitis, or moderately-to-severely active ulcerative colitis who have had an inadequate response or intolerance to one or more TNF blockers. It is also indicated as an oral solution in patients ≥2 years of age for the treatment of polyarticular course juvenile idiopathic arthritis who have had an inadequate response or intolerance to one or more TNF blockers.  Tofacitinib is not recommended to be used in combination with other biologic disease-modifying anti-rheumatic drugs (DMARDs) or potent immunosuppressive agents such as azathioprine or cyclosporine.\nFDA Label\nJanus kinases are phosphotransferases, and receptor engagement by cytokines activates their enzymatic function. Janus kinase inhibitors represent a new strategy for the treatment of immune and inflammatory diseases. Tofacitinib is a targeted synthetic small molecule that is an oral inhibitor of Janus kinases (JAKs). It is (JAK) inhibitor FDA-approved in April 2012 and indicated for its use in the management of rheumatoid arthritis (RA), psoriatic arthritis (PA), ulcerative colitis (UC), polyarticular course juvenile idiopathic arthritis (pcJIA). Tofacitinib's action on the nonreceptor tyrosine kinase JAK enzymes is more preferential to the JAK-1 and JAK-3 enzymes."
+      },
+      {
+        "heading": "Drug Classes",
+        "text": "Breast Feeding; Lactation; Milk, Human; Antirheumatic Agents; Enzyme Inhibitors; Janus Kinase Inhibitors; JAK Inhibitors; Signal Transduction Inhibitors; Protein Kinase Inhibitors\nAntirheumatic Agents"
+      },
+      {
+        "heading": "MeSH Pharmacological Classification",
+        "text": "Agents that inhibit JANUS KINASES."
+      },
+      {
+        "heading": "FDA Pharmacological Classification",
+        "text": "87LA6FU830\nTOFACITINIB\nEstablished Pharmacologic Class [EPC] - Janus Kinase Inhibitor\nMechanisms of Action [MoA] - Janus Kinase Inhibitors\nTofacitinib is a Janus Kinase Inhibitor. The mechanism of action of tofacitinib is as a Janus Kinase Inhibitor.\nTOFACITINIB\nJanus Kinase Inhibitors [MoA]; Janus Kinase Inhibitor [EPC]"
+      },
+      {
+        "heading": "ATC Code",
+        "text": "L04AA29\nL - Antineoplastic and immunomodulating agents\nL04 - Immunosuppressants\nL04A - Immunosuppressants\nL04AF - Janus-associated kinase (jak) inhibitors\nL04AF01 - Tofacitinib\nQL - Antineoplastic and immunomodulating agents\nQL04 - Immunosuppressants\nQL04A - Immunosuppressants\nQL04AF - Janus-associated kinase (jak) inhibitors\nQL04AF01 - Tofacitinib"
+      },
+      {
+        "heading": "Absorption, Distribution and Excretion",
+        "text": "74% oral absorption (absolute bioavailability), with peak plasma concentrations (T  max) achieved in 0.5-1 hour.    Administration with fatty meals does not alter AUC but reduces Cmax by 32%.\n70% metabolized in the liver by CYP3A4 (major) and CYP2C19 (minor).  Metabolites produced are inactive.  30% renally eliminated as unchanged drug.\nVd= 87L after intravenous administration. Distribution is equal between red blood cells and plasma.\nThe protein binding of tofacitinib is approximately 40%. Tofacitinib binds predominantly to albumin and does not appear to bind to a1-acid glycoprotein. Tofacitinib distributes equally between red blood cells and plasma.\nThe absolute oral bioavailability of tofacitinib is 74%. Coadministration of Xeljanz with a high-fat meal resulted in no changes in AUC while Cmax was reduced by 32%. In clinical trials, Xeljanz was administered without regard to meals.\nClearance mechanisms for tofacitinib are approximately 70% hepatic metabolism and 30% renal excretion of the parent drug. The metabolism of tofacitinib is primarily mediated by CYP3A4 with minor contribution from CYP2C19. In a human radiolabeled study, more than 65% of the total circulating radioactivity was accounted for by unchanged tofacitinib, with the remaining 35% attributed to 8 metabolites, each accounting for less than 8% of total radioactivity. The pharmacologic activity of tofacitinib is attributed to the parent molecule.\nFollowing oral administration of Xeljanz /to humans/, peak plasma concentrations are reached within 0.5-1 hour, elimination half-life is approximately 3 hours and a dose-proportional increase in systemic exposure was observed in the therapeutic dose range. Steady state concentrations are achieved in 24-48 hours with negligible accumulation after twice daily administration.\n/MILK/ Tofacitinib was secreted in milk of lactating rats. It is not known whether tofacitinib is excreted in human milk."
+      },
+      {
+        "heading": "Metabolism/Metabolites",
+        "text": "Metabolized in the liver by CYP3A4 and CYP2C19. Metabolites produced are inactive.\nClearance mechanisms for tofacitinib are approximately 70% hepatic metabolism and 30% renal excretion of the parent drug. The metabolism of tofacitinib is primarily mediated by CYP3A4 with minor contribution from CYP2C19. In a human radiolabeled study, more than 65% of the total circulating radioactivity was accounted for by unchanged tofacitinib, with the remaining 35% attributed to 8 metabolites, each accounting for less than 8% of total radioactivity. The pharmacologic activity of tofacitinib is attributed to the parent molecule."
+      },
+      {
+        "heading": "Mechanism of Action",
+        "text": "Rheumatoid arthritis is an autoimmune disease characterized by a dysregulation of pro-inflammatory cytokines including IL7, IL15, IL21, IL6, IFN-alpha, and IFN-beta. (3) Cytokines signalling results in tissue inflammation and joint damage by stimulating the recruitment and activation of immune cells via the janus kinase signalling pathway.  Tofacitinib is a partial and reversible janus kinase (JAK) inihibitor that will prevent the body from responding to cytokine signals. By inhibiting JAKs, tofacitinib prevents the phosphorylation and activation of STATs. The JAK-STAT signalling pathway is involved in the transcription of cells involved in hematopoiesis, and immune cell function. Tofacitinib works therapeutically by inhibiting the JAK-STAT pathway to decrease the inflammatory response. However, there is evidence to suggest that it may also achieve efficacy via other pathways as well.\nTofacitinib citrate, a Janus kinase (JAK) inhibitor, is an immunomodulating agent and a disease-modifying antirheumatic drug (DMARD). JAKs are intracellular enzymes that mediate the signaling of cytokines and growth factors that are important for hematopoiesis and immune function. JAK signaling involves recruitment of signal transducers and activators of transcription (STATs) to cytokine receptors, activation, and subsequent localization of STATs to the nucleus leading to modulation of gene expression.  Tofacitinib modulates the signaling pathway at the point of JAKs, preventing the phosphorylation and activation of STATs. Tofacitinib inhibits JAK1 and JAK3 and, to a lesser extent, JAK2. JAK enzymes transmit cytokine signaling through pairing of JAKs (e.g., JAK1/JAK3, JAK1/JAK2, JAK2/JAK2). In vitro, tofacitinib inhibited the activity of JAK1/JAK2, JAK1/JAK3, and JAK2/JAK2 combinations with IC50 (concentration that inhibits activity by 50%) values of 406, 56, and 1377 nM, respectively. The relevance of specific JAK combinations to the therapeutic efficacy of tofacitinib is not known. /Tofacitinib citrate/\nInhibitors of the JAK family of nonreceptor tyrosine kinases have demonstrated clinical efficacy in rheumatoid arthritis and other inflammatory disorders; however, the precise mechanisms by which JAK inhibition improves inflammatory immune responses remain unclear. In this study, we examined the mode of action of tofacitinib (CP-690,550) on JAK/STAT signaling pathways involved in adaptive and innate immune responses. To determine the extent of inhibition of specific JAK/STAT-dependent pathways, we analyzed cytokine stimulation of mouse and human T cells in vitro. We also investigated the consequences of CP-690,550 treatment on Th cell differentiation of naive murine CD4(+) T cells. CP-690,550 inhibited IL-4-dependent Th2 cell differentiation and interestingly also interfered with Th17 cell differentiation. Expression of IL-23 receptor and the Th17 cytokines IL-17A, IL-17F, and IL-22 were blocked when naive Th cells were stimulated with IL-6 and IL-23. In contrast, IL-17A production was enhanced when Th17 cells were differentiated in the presence of TGF-beta. Moreover, CP-690,550 also prevented the activation of STAT1, induction of T-bet, and subsequent generation of Th1 cells. In a model of established arthritis, CP-690,550 rapidly improved disease by inhibiting the production of inflammatory mediators and suppressing STAT1-dependent genes in joint tissue. Furthermore, efficacy in this disease model correlated with the inhibition of both JAK1 and JAK3 signaling pathways. CP-690,550 also modulated innate responses to LPS in vivo through a mechanism likely involving the inhibition of STAT1 signaling. Thus, CP-690,550 may improve autoimmune diseases and prevent transplant rejection by suppressing the differentiation of pathogenic Th1 and Th17 cells as well as innate immune cell signaling."
+      }
+    ]
+  },
+  "drugNodes": [
+    {
+      "id": "d1",
+      "label": "JAK1 Inhibition",
+      "category": "mechanism",
+      "symbol": "JAK1",
+      "description": "Tofacitinib inhibits JAK1, preventing cytokine signaling and subsequent immune response."
+    },
+    {
+      "id": "d2",
+      "label": "JAK3 Inhibition",
+      "category": "mechanism",
+      "symbol": "JAK3",
+      "description": "Tofacitinib inhibits JAK3, which is involved in the signaling of various cytokines."
+    },
+    {
+      "id": "d3",
+      "label": "JAK-STAT Pathway",
+      "category": "pathway",
+      "symbol": null,
+      "description": "Tofacitinib modulates the JAK-STAT signaling pathway, affecting gene expression related to immune function."
+    },
+    {
+      "id": "d4",
+      "label": "STAT Inhibition",
+      "category": "mechanism",
+      "symbol": "STAT3",
+      "description": "Tofacitinib inhibits the phosphorylation and activation of STAT proteins, crucial for cytokine signaling."
+    },
+    {
+      "id": "d5",
+      "label": "Immunomodulation",
+      "category": "action",
+      "symbol": null,
+      "description": "Tofacitinib acts as an immunomodulating agent, altering the immune response in rheumatoid arthritis."
+    },
+    {
+      "id": "d6",
+      "label": "Janus Kinase Inhibitor",
+      "category": "action",
+      "symbol": null,
+      "description": "Tofacitinib is classified as a Janus kinase inhibitor, targeting immune and inflammatory pathways."
+    },
+    {
+      "id": "d7",
+      "label": "Inhibition of Th Cell Differentiation",
+      "category": "mechanism",
+      "symbol": null,
+      "description": "Tofacitinib inhibits differentiation of Th cells, including Th1 and Th17, affecting adaptive immunity."
+    },
+    {
+      "id": "d8",
+      "label": "CYP3A4 Metabolism",
+      "category": "mechanism",
+      "symbol": "CYP3A4",
+      "description": "Tofacitinib is primarily metabolized by the liver enzyme CYP3A4."
+    }
+  ],
+  "diseaseNodes": [
+    {
+      "id": "e1",
+      "label": "IL6",
+      "category": "gene",
+      "symbol": "IL6",
+      "description": "IL6 is a pro-inflammatory cytokine involved in the pathogenesis of rheumatoid arthritis."
+    },
+    {
+      "id": "e2",
+      "label": "TNF Signaling",
+      "category": "pathway",
+      "symbol": null,
+      "description": "The TNF signaling pathway is significantly involved in the inflammatory response in rheumatoid arthritis."
+    },
+    {
+      "id": "e3",
+      "label": "Joint Inflammation",
+      "category": "symptom",
+      "symbol": null,
+      "description": "Rheumatoid arthritis is characterized by chronic joint inflammation leading to pain and swelling."
+    },
+    {
+      "id": "e4",
+      "label": "STAT3",
+      "category": "gene",
+      "symbol": "STAT3",
+      "description": "STAT3 is a transcription factor activated by cytokine signaling, contributing to inflammation in rheumatoid arthritis."
+    },
+    {
+      "id": "e5",
+      "label": "Immune Cell Activation",
+      "category": "mechanism",
+      "symbol": null,
+      "description": "Rheumatoid arthritis involves the activation of immune cells, including T cells and macrophages."
+    },
+    {
+      "id": "e6",
+      "label": "Autoimmune Response",
+      "category": "mechanism",
+      "symbol": null,
+      "description": "Rheumatoid arthritis is an autoimmune disease where the immune system attacks joint tissues."
+    },
+    {
+      "id": "e7",
+      "label": "Pain and Stiffness",
+      "category": "symptom",
+      "symbol": null,
+      "description": "Patients with rheumatoid arthritis often experience pain and stiffness in affected joints."
+    },
+    {
+      "id": "e8",
+      "label": "CCL2",
+      "category": "gene",
+      "symbol": "CCL2",
+      "description": "CCL2 is a chemokine involved in the recruitment of immune cells to inflamed tissues in rheumatoid arthritis."
+    }
+  ]
+}

@@ -299,8 +299,29 @@ export function isCompiledClaim(v: unknown): v is CompiledClaim {
 
 // ---------- Layer 2: solver output ----------
 
-export const MAX_PATH_DEPTH = 4;
+/**
+ * ENUMERATION RULE — amended 22:40 after measuring against the built network.
+ *
+ * Only the SHORTEST signed route between target and diseaseGene is
+ * enumerated, and only over edges clearing MIN_EDGE_REFS.
+ *
+ * Measured on all four demo pairs, the original rule (all routes to depth 4)
+ * hit the 200-path cap on every single pair, which made consistencyFraction
+ * a function of BFS visit order rather than biology, and returned CONTESTED
+ * at 49-74% for 37 out of 37 cases. A network with 61k signed edges contains
+ * a route supporting almost any sign; "some route exists" is not a claim.
+ *
+ * Shortest-route enumeration yields 1 to 11 paths per claim, nothing
+ * truncates, and the chain becomes small enough to render and audit.
+ */
+export const MAX_PATH_DEPTH = 3;
+
+/** Evidence floor. Edges below this are excluded from traversal entirely. */
+export const MIN_EDGE_REFS = 3;
+
+/** Safety valve only. Shortest-route enumeration does not approach this. */
 export const MAX_PATHS_ENUMERATED = 200;
+
 export const MAX_PATHS_RETAINED = 20;
 export const MAX_EXPLANATION_CHARS = 90;
 
@@ -325,6 +346,8 @@ export interface SignedPath {
 export interface Tier1Result {
   verdict: Verdict;
   requiredSign: Sign;
+  /** Length of the shortest signed route, in hops. Null when no route exists. */
+  hops: number | null;
   consistencyFraction: number | null;
   consistentCount: number;
   refutedCount: number;

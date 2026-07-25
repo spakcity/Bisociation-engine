@@ -12,6 +12,7 @@
 import { isCompiledClaim, isDirection, isSign } from '../types'
 import { LLM_URL } from './endpoints'
 import { OFFLINE_NOTE, offlineDrugEffect } from './offlineClaims'
+import { quoteSubstantiates } from './quote'
 
 const COMPILER_SYSTEM_PROMPT = `You are a compiler, not a judge.
 
@@ -45,6 +46,7 @@ function pharmacologyContext(drugData) {
     .slice(0, MAX_CONTEXT_CHARS)
 }
 
+
 /**
  * Compile one candidate pair into a claim.
  *
@@ -55,6 +57,10 @@ function pharmacologyContext(drugData) {
  * verifier's apparent coverage.
  */
 export async function compileClaim({ drug, disease, candidate, drugData }) {
+  // Held rather than inlined: the quote is verified against the exact text the
+  // model saw, not against a freshly built and possibly different string.
+  const context = pharmacologyContext(drugData)
+
   const userMessage = `DRUG: ${drug}
 DISEASE: ${disease}
 
@@ -62,7 +68,7 @@ The drug acts on: ${candidate.targetSymbol}
 The disease gene to assess: ${candidate.diseaseGeneSymbol}
 
 --- PHARMACOLOGY TEXT ---
-${pharmacologyContext(drugData)}
+${context}
 --- END TEXT ---
 
 Emit the JSON object.`
@@ -130,15 +136,26 @@ Emit the JSON object.`
   // The symbols are ours, not the model's. It was asked to echo them, but a
   // rewritten symbol would silently point the solver at a different gene, so
   // they are overwritten rather than trusted.
+  const claimedSign = isSign(parsed.drugEffectOnTarget) ? parsed.drugEffectOnTarget : 0
+  const sourceQuote = typeof parsed.sourceQuote === 'string' ? parsed.sourceQuote.trim() : ''
+  const notes = typeof parsed.extractionNotes === 'string' ? parsed.extractionNotes : ''
+
+  // The prompt asks for 0 when the text is silent, and the model does not always
+  // comply: it returns an empty quote, admits the text does not say, and asserts
+  // a sign anyway. An asserted sign with no verbatim support is exactly the kind
+  // of unfalsifiable number this system exists to refuse, so the invariant is
+  // enforced here instead of requested there.
+  const substantiated = claimedSign === 0 || quoteSubstantiates(sourceQuote, context)
+
   const claim = {
     drug,
     disease,
     target: candidate.targetSymbol,
-    drugEffectOnTarget: isSign(parsed.drugEffectOnTarget) ? parsed.drugEffectOnTarget : 0,
+    drugEffectOnTarget: substantiated ? claimedSign : 0,
     diseaseGene: candidate.diseaseGeneSymbol,
     diseaseDirection: isDirection(parsed.diseaseDirection) ? parsed.diseaseDirection : 'UP',
-    extractionNotes: typeof parsed.extractionNotes === 'string' ? parsed.extractionNotes : '',
-    sourceQuote: typeof parsed.sourceQuote === 'string' ? parsed.sourceQuote : '',
+    extractionNotes: substantiated ? notes : withdrawalNote(notes, sourceQuote),
+    sourceQuote,
   }
 
   if (!isCompiledClaim(claim)) {
@@ -151,6 +168,15 @@ Emit the JSON object.`
   }
 
   return { linkId: candidate.linkId, status: 'COMPILED', claim, message: '' }
+}
+
+/** Say which of the two reasons the sign was withdrawn, keeping the model's note. */
+function withdrawalNote(notes, sourceQuote) {
+  const reason =
+    sourceQuote === ''
+      ? 'Sign withdrawn to unknown: the model asserted a direction without quoting the text.'
+      : 'Sign withdrawn to unknown: the quoted span was not found verbatim in the supplied text.'
+  return notes === '' ? reason : `${reason} Model note: ${notes}`
 }
 
 /** Compile every candidate at once; each settles independently. */

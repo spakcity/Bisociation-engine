@@ -1,0 +1,159 @@
+{
+  "drug": "imatinib",
+  "disease": "chronic myeloid leukemia",
+  "drugName": "Imatinib",
+  "drugData": {
+    "cid": 5291,
+    "name": "Imatinib",
+    "sections": [
+      {
+        "heading": "Drug Indication",
+        "text": "Imatinib is indicated for the treatment of adult and pediatric chronic myeloid leukemia with Philadelphia chromosome mutation (Ph+) in blast crisis, accelerated phase, or chronic phase after IFN-alpha therapy failure. Additionally, imatinib is also indicated to treat adult and pediatric Ph+ acute lymphoblastic leukemia, adult myelodysplastic/myeloproliferative diseases, adult aggressive systemic mastocytosis, adult hypereosinophilic syndrome and/or chronic eosinophilic leukemia (CEL), adult dermatofibrosarcoma protuberans, and malignant gastrointestinal stromal tumors (GIST).\nFDA Label\nImatinib mesylate (Imatinib) is an oral tyrosine kinase inhibitor that initially received FDA approval for chronic myelogenous leukemia in 2001. Subsequently, it has received approval to treat several other oncologic conditions. Currently, FDA-approved indications include:"
+      },
+      {
+        "heading": "Drug Classes",
+        "text": "Breast Feeding; Lactation; Milk, Human; Antineoplastic Agents; Enzyme Inhibitors; Protein Kinase Inhibitors; Signal Transduction Inhibitors; Tyrosine Kinase Inhibitors\nAntineoplastic Agents"
+      },
+      {
+        "heading": "MeSH Pharmacological Classification",
+        "text": "Substances that inhibit or prevent the proliferation of NEOPLASMS.\nProtein kinase inhibitors that inhibit TYROSINE PROTEIN KINASES."
+      },
+      {
+        "heading": "FDA Pharmacological Classification",
+        "text": "BKJ8M8G5HI\nIMATINIB\nEstablished Pharmacologic Class [EPC] - Kinase Inhibitor\nMechanisms of Action [MoA] - Bcr-Abl Tyrosine Kinase Inhibitors\nMechanisms of Action [MoA] - Cytochrome P450 3A4 Inhibitors\nMechanisms of Action [MoA] - Cytochrome P450 2D6 Inhibitors\nImatinib is a Kinase Inhibitor. The mechanism of action of imatinib is as a Bcr-Abl Tyrosine Kinase Inhibitor, and Cytochrome P450 3A4 Inhibitor, and Cytochrome P450 2D6 Inhibitor.\nIMATINIB\nKinase Inhibitor [EPC]; Cytochrome P450 3A4 Inhibitors [MoA]; Bcr-Abl Tyrosine Kinase Inhibitors [MoA]; Cytochrome P450 2D6 Inhibitors [MoA]"
+      },
+      {
+        "heading": "ATC Code",
+        "text": "L01XE01\nL - Antineoplastic and immunomodulating agents\nL01 - Antineoplastic agents\nL01E - Protein kinase inhibitors\nL01EA - Bcr-abl tyrosine kinase inhibitors\nL01EA01 - Imatinib\nQL - Antineoplastic and immunomodulating agents\nQL01 - Antineoplastic agents\nQL01E - Protein kinase inhibitors\nQL01EA - Bcr-abl tyrosine kinase inhibitors\nQL01EA01 - Imatinib\nL01EA01"
+      },
+      {
+        "heading": "Absorption, Distribution and Excretion",
+        "text": "Imatinib is well absorbed after oral administration with Cmax achieved within 2-4 hours post-dose. Mean absolute bioavailability is 98%. Mean imatinib AUC increases proportionally with increasing doses ranging from 25 mg to 1,000 mg. There is no significant change in the pharmacokinetics of imatinib on repeated dosing, and accumulation is 1.5- to 2.5-fold at a steady state when Gleevec is dosed once daily.\nImatinib elimination is predominately in the feces, mostly as metabolites. Based on the recovery of compound(s) after an oral 14C-labeled dose of imatinib, approximately 81% of the dose was eliminated within 7 days, in feces (68% of dose) and urine (13% of dose). Unchanged imatinib accounted for 25% of the dose (5% urine, 20% feces), the remainder being metabolites.\nPopulation pharmacokinetics in adult CML patients estimated the steady-state volume of distribution of imatinib to be 295.0 ± 62.5 L.At a dose of 340 mg/m<sup>2</sup>, the volume of distribution of imatinib in pediatric patients was calculated to be  167 ± 84 L.\nTypically, clearance of imatinib in a 50-year-old patient weighing 50 kg is expected to be 8 L/h, while for a 50-year-old patient weighing 100 kg the clearance will increase to 14 L/h. The inter-patient variability of 40% in clearance does not warrant initial dose adjustment based on body weight and/or age but indicates the need for close monitoring for treatment-related toxicities."
+      },
+      {
+        "heading": "Metabolism/Metabolites",
+        "text": "CYP3A4 is the major enzyme responsible for the metabolism of imatinib. Other cytochrome P450 enzymes, such as CYP1A2, CYP2D6, CYP2C9, and CYP2C19, play a minor role in its metabolism. The main circulating active metabolite in humans is the N-demethylated piperazine derivative, formed predominantly by CYP3A4. It shows in vitro potency similar to the parent imatinib.\nImatinib has known human metabolites that include N-desmethylimatinib."
+      },
+      {
+        "heading": "Mechanism of Action",
+        "text": "Imatinib mesylate is a protein-tyrosine kinase inhibitor that inhibits the BCR-ABL tyrosine kinase, the constitutively active tyrosine kinase created by the Philadelphia chromosome abnormality in CML.Although the function of normal BCR is still unclear, ABL activation is overexpressed in various tumors and is heavily implicated in cancer cells growth and survival. Imatinib inhibits the BCR-ABL protein by binding to the ATP pocket in the active site, thus preventing downstream phosphorylation of target protein.  Imatinib is also an inhibitor of the receptor tyrosine kinases for platelet-derived growth factor (PDGF) and stem cell factor (SCF), c-Kit, and inhibits PDGF- and SCF-mediated cellular events. In vitro, imatinib inhibits proliferation and induces apoptosis in GIST cells, which express an activating c-Kit mutation."
+      }
+    ]
+  },
+  "drugNodes": [
+    {
+      "id": "d1",
+      "label": "BCR-ABL Tyrosine Kinase Inhibition",
+      "category": "mechanism",
+      "symbol": "ABL1",
+      "description": "Imatinib inhibits the BCR-ABL tyrosine kinase, preventing downstream phosphorylation of target proteins."
+    },
+    {
+      "id": "d2",
+      "label": "Inhibition of PDGF Receptor",
+      "category": "mechanism",
+      "symbol": "PDGFRA",
+      "description": "Imatinib inhibits the receptor tyrosine kinases for platelet-derived growth factor (PDGF)."
+    },
+    {
+      "id": "d3",
+      "label": "Inhibition of c-Kit",
+      "category": "mechanism",
+      "symbol": "KIT",
+      "description": "Imatinib inhibits the c-Kit receptor, affecting cellular events mediated by stem cell factor (SCF)."
+    },
+    {
+      "id": "d4",
+      "label": "CYP3A4 Metabolism",
+      "category": "mechanism",
+      "symbol": null,
+      "description": "Imatinib is primarily metabolized by the cytochrome P450 enzyme CYP3A4."
+    },
+    {
+      "id": "d5",
+      "label": "Tyrosine Kinase Inhibitor",
+      "category": "action",
+      "symbol": null,
+      "description": "Imatinib is classified as a tyrosine kinase inhibitor, used in the treatment of various cancers."
+    },
+    {
+      "id": "d6",
+      "label": "Apoptosis Induction in GIST Cells",
+      "category": "action",
+      "symbol": null,
+      "description": "Imatinib induces apoptosis in gastrointestinal stromal tumor (GIST) cells expressing c-Kit mutations."
+    },
+    {
+      "id": "d7",
+      "label": "Signal Transduction Inhibition",
+      "category": "action",
+      "symbol": null,
+      "description": "Imatinib inhibits signal transduction pathways involved in cancer cell growth."
+    },
+    {
+      "id": "d8",
+      "label": "Chronic Myeloid Leukemia Treatment",
+      "category": "action",
+      "symbol": null,
+      "description": "Imatinib is indicated for the treatment of chronic myeloid leukemia (CML) with Philadelphia chromosome mutation."
+    }
+  ],
+  "diseaseNodes": [
+    {
+      "id": "e1",
+      "label": "BCR Gene",
+      "category": "gene",
+      "symbol": "BCR",
+      "description": "The BCR gene is involved in the Philadelphia chromosome translocation associated with CML."
+    },
+    {
+      "id": "e2",
+      "label": "ABL1 Gene",
+      "category": "gene",
+      "symbol": "ABL1",
+      "description": "The ABL1 gene is part of the BCR-ABL fusion protein that drives CML."
+    },
+    {
+      "id": "e3",
+      "label": "IL6 Gene",
+      "category": "gene",
+      "symbol": "IL6",
+      "description": "The IL6 gene is involved in inflammation and is often upregulated in CML."
+    },
+    {
+      "id": "e4",
+      "label": "Protein Phosphorylation",
+      "category": "mechanism",
+      "symbol": null,
+      "description": "In CML, abnormal protein phosphorylation leads to uncontrolled cell proliferation."
+    },
+    {
+      "id": "e5",
+      "label": "JAK-STAT Signaling Pathway",
+      "category": "pathway",
+      "symbol": null,
+      "description": "The JAK-STAT signaling pathway is often activated in chronic myeloid leukemia."
+    },
+    {
+      "id": "e6",
+      "label": "Cell Proliferation",
+      "category": "symptom",
+      "symbol": null,
+      "description": "CML is characterized by increased proliferation of myeloid cells in the bone marrow."
+    },
+    {
+      "id": "e7",
+      "label": "Splenomegaly",
+      "category": "symptom",
+      "symbol": null,
+      "description": "Patients with CML often present with splenomegaly due to increased myeloid cell accumulation."
+    },
+    {
+      "id": "e8",
+      "label": "Anemia",
+      "category": "symptom",
+      "symbol": null,
+      "description": "Anemia is a common symptom in patients with chronic myeloid leukemia."
+    }
+  ]
+}

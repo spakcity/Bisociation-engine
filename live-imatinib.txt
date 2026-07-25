@@ -1,0 +1,28 @@
+TIER3 PRIOR_FAILURE: NCT00114959 Poor enrollment
+
+imatinib / chronic myeloid leukemia
+compiled 6, not groundable 43, deferred 0
+
+VERDICTS
+  ABL1     -> ABL1     CONSISTENT    hops=0 paths=  1 C=1 R=0 llm=10
+      ABL1   −
+      All 1 paths at 0 hops predict ABL1 down, as required.
+  KIT      -> ABL1     CONSISTENT    hops=2 paths=  1 C=1 R=0 llm=8
+      KIT -> GRB2 -> ABL1   −*+*+
+      All 1 paths at 2 hops predict ABL1 down, as required.
+  PDGFRA   -> ABL1     CONSISTENT    hops=2 paths=  3 C=3 R=0 llm=3
+      PDGFRA -> SRC -> ABL1   −*+*+
+      All 3 paths at 2 hops predict ABL1 down, as required.
+  ABL1     -> BCR      CONSISTENT    hops=1 paths=  1 C=1 R=0 llm=10
+      ABL1 -> BCR   −*+
+      All 1 paths at 1 hop predict BCR down, as required.
+  KIT      -> BCR      CONSISTENT    hops=3 paths=  1 C=1 R=0 llm=6
+      KIT -> GRB2 -> ABL1 -> BCR   −*+*+*+
+      All 1 paths at 3 hops predict BCR down, as required.
+  PDGFRA   -> BCR      CONSISTENT    hops=3 paths=  3 C=3 R=0 llm=3
+      PDGFRA -> SRC -> ABL1 -> BCR   −*+*+*+
+      All 3 paths at 3 hops predict BCR down, as required.
+
+SPREAD {"CONSISTENT":6}
+
+TIER4 sample: {"assayName":"Kinase selectivity panel","estimatedCostUSD":2400,"estimatedWeeks":3,"isMock":true}

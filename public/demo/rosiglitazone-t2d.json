@@ -1,0 +1,159 @@
+{
+  "drug": "rosiglitazone",
+  "disease": "type 2 diabetes",
+  "drugName": "Rosiglitazone",
+  "drugData": {
+    "cid": 77999,
+    "name": "Rosiglitazone",
+    "sections": [
+      {
+        "heading": "Drug Indication",
+        "text": "Rosiglitazone is indicated as an adjunct to diet and exercise to improve glycemic control in adults with type 2 diabetes mellitus.\nFDA Label\nRosiglitazone is a drug FDA approved for the treatment of type 2 diabetes mellitus. It belongs to the family called thiazolidinediones. It is capable of lowering the glucose levels by improving target cell response to insulin without increasing the stimulation and release of insulin by the pancreatic beta cells. This drug acts by activating the nuclear peroxisome proliferator-activated (PPAR) receptor gamma; the primary role of this intracellular receptor appears to be regulating adipogenesis along with glucose and metabolism. Rosiglitazone use can be as monotherapy or in combination with other oral hypoglycemic drugs, such as metformin or sulfonylureas. Rosiglitazone is a very potent thiazolidinedione; it has a binding affinity for PPAR-gamma 30-fold higher than pioglitazone."
+      },
+      {
+        "heading": "Drug Classes",
+        "text": "Breast Feeding; Lactation; Milk, Human; Hypoglycemic Agents; Thiazolidinediones\nHypoglycemic Agents"
+      },
+      {
+        "heading": "MeSH Pharmacological Classification",
+        "text": "Substances which lower blood glucose levels."
+      },
+      {
+        "heading": "FDA Pharmacological Classification",
+        "text": "05V02F2KDG\nROSIGLITAZONE\nEstablished Pharmacologic Class [EPC] - Peroxisome Proliferator Receptor gamma Agonist\nMechanisms of Action [MoA] - Peroxisome Proliferator-activated Receptor gamma Agonists\nEstablished Pharmacologic Class [EPC] - Thiazolidinedione\nChemical Structure [CS] - Thiazolidinediones\nRosiglitazone is a Peroxisome Proliferator Receptor gamma Agonist and Thiazolidinedione. The mechanism of action of rosiglitazone is as a Peroxisome Proliferator-activated Receptor gamma Agonist."
+      },
+      {
+        "heading": "ATC Code",
+        "text": "A - Alimentary tract and metabolism\nA10 - Drugs used in diabetes\nA10B - Blood glucose lowering drugs, excl. insulins\nA10BG - Thiazolidinediones\nA10BG02 - Rosiglitazone\nQA - Alimentary tract and metabolism\nQA10 - Drugs used in diabetes\nQA10B - Blood glucose lowering drugs, excl. insulins\nQA10BG - Thiazolidinediones\nQA10BG02 - Rosiglitazone"
+      },
+      {
+        "heading": "Absorption, Distribution and Excretion",
+        "text": "The absolute bioavailability of rosiglitazone is 99%. Peak plasma concentrations are observed about 1 hour after dosing. Administration of rosiglitazone with food resulted in no change in overall exposure (AUC), but there was an approximately 28% decrease in Cmax and a delay in Tmax (1.75 hours). These changes are not likely to be clinically significant; therefore, rosiglitazone may be administered with or without food. Maximum plasma concentration (Cmax) and the area under the curve (AUC) of rosiglitazone increase in a dose-proportional manner over the therapeutic dose range.\nFollowing oral or intravenous administration of [14C]rosiglitazone maleate, approximately 64% and 23% of the dose was eliminated in the urine and in the feces, respectively.\n17.6 L [oral volume of distribution Vss/F]\n13.5 L [population mean, pediatric patients]\nOral clearance (CL) = 3.03 ± 0.87 L/hr [1 mg Fasting]\nOral CL = 2.89 ± 0.71 L/hr [2 mg Fasting]\nOral CL = 2.85 ± 0.69 L/hr [8 mg Fasting]\nOral CL = 2.97 ± 0.81 L/hr [8 mg Fed]\n3.15 L/hr [Population mean, Pediatric patients]\nIn a study in healthy volunteers, the absorption of rosiglitazone was relatively rapid, with 99% oral bioavailability after oral absorption.\nSevere forms of non-alcoholic fatty liver disease (NAFLD) adversely affect the liver physiology and hence the pharmacokinetics of drugs. Here, we investigated the effect of NAFLD on the pharmacokinetics of rosiglitazone, an insulin sensitizer used in the treatment of type 2 diabetes. Male C57BL/6 mice were divided into two groups. The first group (n=14) was fed with normal chow feed and the second group (n=14) was fed with 60% high-fat diet (HFD) and 40% high fructose liquid (HFL) for 60 days to induce NAFLD. The development of NAFLD was confirmed by histopathology, liver triglyceride levels and biochemical estimations, and used for pharmacokinetic investigations. Rosiglitazone was administered orally at 30 mg/kg dose. At predetermined time points, blood was collected and rosiglitazone concentrations were determined using LC/MS/MS. Plasma concentrations were subjected to non-compartmental analysis using Phoenix WinNonlin (6.3), and the area under the plasma concentration-time curve (AUC) was calculated by the linear-up log-down method.   HFD and HFL diet successfully induced NAFLD in mice. Rosiglitazone pharmacokinetics in NAFLD animals were altered significantly as compared to healthy mice. Rosiglitazone exposure increased significantly in NAFLD mice (2.5-fold higher AUC than healthy mice). The rosiglitazone oral clearance was significantly lower and the mean plasma half-life was significantly longer in NAFLD mice as compared to healthy mice. The NAFLD mouse model showed profound effects on rosiglitazone pharmacokinetics. The magnitude of change in rosiglitazone pharmacokinetics is similar to that observed in humans with moderate to severe liver disease. The present animal model can be utilized to study the NAFLD-induced changes in the pharmacokinetics of different drugs.\nThe absolute bioavailability of rosiglitazone is 99%. Peak plasma concentrations are observed about 1 hour after dosing. Administration of rosiglitazone with food resulted in no change in overall exposure (AUC), but there was an approximately 28% decrease in Cmax and a delay in Tmax (1.75 hours). These changes are not likely to be clinically significant; therefore, Avandia may be administered with or without food.\nThe mean (CV%) oral volume of distribution (Vss/F) of rosiglitazone is approximately 17.6 (30%) liters, based on a population pharmacokinetic analysis. Rosiglitazone is approximately 99.8% bound to plasma proteins, primarily albumin.\nFor more Absorption, Distribution and Excretion (Complete) data for Rosiglitazone (8 total), please visit the HSDB record page."
+      },
+      {
+        "heading": "Metabolism/Metabolites",
+        "text": "Hepatic. Rosiglitazone is extensively metabolized in the liver to inactive metabolites via N-demethylation, hydroxylation, and conjugation with sulfate and glucuronic acid. In vitro data have shown that Cytochrome (CYP) P450 isoenzyme 2C8 (CYP2C8) and to a minor extent CYP2C9 are involved in the hepatic metabolism of rosiglitazone.\nThe main metabolites observed in humans are also observed in rats; however, the clearance in rats was almost ten times higher than in humans, probably due to the higher levels of CYP2C in rat microsomes.\nIn vitro data demonstrate that rosiglitazone is predominantly metabolized by Cytochrome P450 (CYP) isoenzyme 2C8, with CYP2C9 contributing as a minor pathway.\nRosiglitazone is extensively metabolized with no unchanged drug excreted in the urine. The major routes of metabolism were N-demethylation and hydroxylation, followed by conjugation with sulfate and glucuronic acid. All the circulating metabolites are considerably less potent than parent and, therefore, are not expected to contribute to the insulin-sensitizing activity of rosiglitazone.\nRosiglitazone has known human metabolites that include N-Desmethylrosiglitazone, ortho-hydroxyrosiglitazone, and para-hydroxyrosiglitazone."
+      },
+      {
+        "heading": "Mechanism of Action",
+        "text": "Rosiglitazone acts as a highly selective and potent agonist at peroxisome proliferator activated receptors (PPAR) in target tissues for insulin action such as adipose tissue, skeletal muscle, and liver. Activation of PPAR-gamma receptors regulates the transcription of insulin-responsive genes involved in the control of glucose production, transport, and utilization. In this way, rosiglitazone enhances tissue sensitivity to insulin.\nBecause osteoblasts and marrow adipocytes are derived from a common mesenchymal progenitor, increased adipogenesis may occur at the expense of osteoblasts, leading to bone loss. Our previous in vitro studies indicated that activation of the proadipogenic transcription factor peroxisome proliferator-activated receptor isoform gamma 2 with rosiglitazone suppressed osteoblast differentiation. Here, we show that 5-month-old Swiss-Webster mice receiving rosiglitazone for 28 day exhibited bone loss associated with an increase in marrow adipocytes, a decrease in the ratio of osteoblasts to osteoclasts, a reduction in bone formation rate, and a reduction in wall width--an index of the amount of bone formed by each team of osteoblasts. Rosiglitazone had no effect on the number of early osteoblast or osteoclast progenitors, or on osteoblast life span, but decreased the expression of the key osteoblastogenic transcription factors Runx2 and Osterix in cultures of marrow-derived mesenchymal progenitors. These effects were associated with diversion of bipotential progenitors from the osteoblast to the adipocyte lineage, and suppression of the differentiation of monopotential osteoblast progenitors. However, rosiglitazone had no effect on osteoblastic cells at later stages of differentiation. Hence, rosiglitazone attenuates osteoblast differentiation and thereby reduces bone formation rate in vivo, leading to bone loss. These findings provide a mechanistic explanation for the recent evidence that peroxisome proliferator-activated receptor isoform gamma activation is a negative regulator of bone mass and suggest that the increased production of oxidized fatty acids with age may indeed be an important mechanism for age-related osteoporosis in humans.\nBrain peroxisome proliferator-activated receptor gamma (PPARgamma), a member of the nuclear receptor superfamily of ligand-dependent transcription factors, is involved in neuroprotection. It is activated by the drug rosiglitazone, which then can increase the pro-survival protein B-cell lymphoma 2 (BCL-2), to mediate neuroprotection. However, the mechanism underlying this molecular cascade remains unknown. Here, we show that the neuroprotective protein neurotrophic factor-a1 (NF-a1), which also induces the expression of BCL-2, has a promoter that contains PPARgamma-binding sites that are activated by rosiglitazone. Treatment of Neuro2a cells and primary hippocampal neurons with rosiglitazone increased endogenous NF-a1 expression and prevented H2 O2 -induced cytotoxicity. Concomitant with the increase in NF-a1, BCL-2 was also increased in these cells. When siRNA against NF-a1 was used, the induction of BCL-2 by rosiglitazone was prevented, and the neuroprotective effect of rosiglitazone was reduced. These results demonstrate that rosiglitazone-activated PPARgamma directly induces the transcription of NF-a1, contributing to neuroprotection in neurons. We proposed the following cascade for neuroprotection against oxidative stress by rosiglitazone: Rosiglitazone enters the neuron and binds to peroxisome proliferator-activated receptor gamma (PPARgamma) in the nucleus. The PPARgamma-rosiglitazone complex binds to the neurotrophic factor-a1 (NF-a1) promoter and activates the transcription of NF-a1 mRNA which is then translated to the protein. NF-a1 is the secreted, binds to a cognate receptor and activates the extracellular signal-regulated kinases (ERK) pathway. This in turn enhances the expression of the pro-survival protein, B-cell lymphoma 2 (BCL-2) and inhibition of caspase 3 (Csp-3) to mediate neuroprotection under oxidative stress. Akt, protein kinase B (PKB).\nRosiglitazone, a member of the thiazolidinedione class of antidiabetic agents, improves glycemic control by improving insulin sensitivity. Rosiglitazone is a highly selective and potent agonist for the peroxisome proliferator-activated receptor-gamma (PPARgamma). In humans, PPAR receptors are found in key target tissues for insulin action such as adipose tissue, skeletal muscle, and liver. Activation of PPARgamma nuclear receptors regulates the transcription of insulin-responsive genes involved in the control of glucose production, transport, and utilization. In addition, PPARgamma- responsive genes also participate in the regulation of fatty acid metabolism\nRosiglitazone acts principally by increasing insulin sensitivity in target tissues, as well as decreasing hepatic gluconeogenesis. Rosiglitazone is a peroxisome proliferator-activated receptorgamma (PPARgamma) agonist that increases transcription of insulin-responsive genes and increases insulin sensitivity. Rosiglitazone, like other thiazolidinediones, ameliorates insulin resistance associated with type  diabetes mellitus without stimulating insulin release from pancreatic beta cells, thus avoiding the risk of hypoglycemia. Because rosiglitazone does not lower glucose concentrations below euglycemia, the drug is appropriately referred to as an antidiabetic agent rather than a hypoglycemic agent. Some evidence suggests that the glucoregulatory effects of thiazolidinediones are mediated in part via reduced systemic and tissue lipid availability. Circulating concentrations of insulin and C-peptide are reduced during rosiglitazone therapy."
+      }
+    ]
+  },
+  "drugNodes": [
+    {
+      "id": "d1",
+      "label": "PPAR-gamma Agonism",
+      "category": "mechanism",
+      "symbol": "PPARG",
+      "description": "Rosiglitazone acts as a selective agonist for the peroxisome proliferator-activated receptor gamma (PPAR-gamma), enhancing insulin sensitivity."
+    },
+    {
+      "id": "d2",
+      "label": "CYP2C8 Metabolism",
+      "category": "mechanism",
+      "symbol": "CYP2C8",
+      "description": "Rosiglitazone is primarily metabolized by the cytochrome P450 enzyme CYP2C8 in the liver."
+    },
+    {
+      "id": "d3",
+      "label": "Insulin Sensitization",
+      "category": "action",
+      "symbol": null,
+      "description": "Rosiglitazone improves glycemic control by enhancing the sensitivity of target tissues to insulin."
+    },
+    {
+      "id": "d4",
+      "label": "Adipogenesis Regulation",
+      "category": "mechanism",
+      "symbol": null,
+      "description": "Activation of PPAR-gamma by rosiglitazone regulates adipogenesis, influencing fat cell development."
+    },
+    {
+      "id": "d5",
+      "label": "BCL-2 Induction",
+      "category": "mechanism",
+      "symbol": "BCL2",
+      "description": "Rosiglitazone increases the expression of B-cell lymphoma 2 (BCL-2), contributing to neuroprotection."
+    },
+    {
+      "id": "d6",
+      "label": "Thiazolidinedione Class",
+      "category": "action",
+      "symbol": null,
+      "description": "Rosiglitazone belongs to the thiazolidinedione class of drugs, which are used to treat type 2 diabetes."
+    },
+    {
+      "id": "d7",
+      "label": "Decreased Hepatic Gluconeogenesis",
+      "category": "mechanism",
+      "symbol": null,
+      "description": "Rosiglitazone decreases hepatic gluconeogenesis, thereby lowering blood glucose levels."
+    },
+    {
+      "id": "d8",
+      "label": "PPAR-gamma Responsive Genes",
+      "category": "pathway",
+      "symbol": null,
+      "description": "Activation of PPAR-gamma regulates genes involved in glucose metabolism and insulin action."
+    }
+  ],
+  "diseaseNodes": [
+    {
+      "id": "e1",
+      "label": "Insulin Resistance",
+      "category": "symptom",
+      "symbol": null,
+      "description": "Type 2 diabetes is characterized by insulin resistance, where cells fail to respond effectively to insulin."
+    },
+    {
+      "id": "e2",
+      "label": "GLUT4 Dysfunction",
+      "category": "gene",
+      "symbol": "SLC2A4",
+      "description": "The glucose transporter type 4 (GLUT4) is often dysfunctional in type 2 diabetes, affecting glucose uptake."
+    },
+    {
+      "id": "e3",
+      "label": "Increased Blood Glucose",
+      "category": "symptom",
+      "symbol": null,
+      "description": "Elevated blood glucose levels are a hallmark of type 2 diabetes."
+    },
+    {
+      "id": "e4",
+      "label": "Chronic Inflammation",
+      "category": "mechanism",
+      "symbol": null,
+      "description": "Chronic low-grade inflammation is associated with the pathogenesis of type 2 diabetes."
+    },
+    {
+      "id": "e5",
+      "label": "Obesity",
+      "category": "symptom",
+      "symbol": null,
+      "description": "Obesity is a significant risk factor and symptom of type 2 diabetes."
+    },
+    {
+      "id": "e6",
+      "label": "IRS1 Dysfunction",
+      "category": "gene",
+      "symbol": "IRS1",
+      "description": "Insulin receptor substrate 1 (IRS1) is often dysfunctional in type 2 diabetes, impacting insulin signaling."
+    },
+    {
+      "id": "e7",
+      "label": "AMPK Pathway",
+      "category": "pathway",
+      "symbol": "PRKAA1",
+      "description": "The AMP-activated protein kinase (AMPK) pathway plays a role in energy balance and glucose metabolism."
+    },
+    {
+      "id": "e8",
+      "label": "Lipid Metabolism Dysregulation",
+      "category": "mechanism",
+      "symbol": null,
+      "description": "Type 2 diabetes is associated with dysregulation of lipid metabolism, contributing to insulin resistance."
+    }
+  ]
+}

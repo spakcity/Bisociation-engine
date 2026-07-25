@@ -1,0 +1,22 @@
+TIER3 PRIOR_FAILURE: NCT00343980 See termination reason in detailed description
+
+rosiglitazone / type 2 diabetes
+compiled 4, not groundable 60, deferred 0
+
+VERDICTS
+  PPARG    -> PPARG    REFUTED       hops=0 paths=  1 C=0 R=1 llm=8
+      PPARG   +
+      All 1 paths at 0 hops predict PPARG up; disease requires down.
+  PPARG    -> IRS1     REFUTED       hops=1 paths=  1 C=0 R=1 llm=8
+      PPARG -> IRS1   +*+
+      All 1 paths at 1 hop predict IRS1 up; disease requires down.
+  BCL2     -> PPARG    UNDETERMINED  hops=null paths=  0 C=0 R=0 llm=3
+      (no path)   
+      No signed path from BCL2 to PPARG within 3 steps.
+  BCL2     -> IRS1     UNDETERMINED  hops=null paths=  0 C=0 R=0 llm=4
+      (no path)   
+      No signed path from BCL2 to IRS1 within 3 steps.
+
+SPREAD {"REFUTED":2,"UNDETERMINED":2}
+
+TIER4 sample: {"assayName":"Cell viability dose-response","estimatedCostUSD":850,"estimatedWeeks":2,"isMock":true}

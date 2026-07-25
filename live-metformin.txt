@@ -1,0 +1,10 @@
+TIER3 PRIOR_ART: NCT00601250 
+
+metformin / type 2 diabetes
+compiled 0, not groundable 81, deferred 0
+
+VERDICTS
+
+SPREAD {}
+
+TIER4 sample: undefined

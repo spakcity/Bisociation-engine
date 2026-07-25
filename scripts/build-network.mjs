@@ -268,6 +268,23 @@ export function mergeEdges(edges) {
   return { edges: out, signConflicts, droppedToConflict: merged.size - out.length }
 }
 
+/**
+ * Build the SignedNetwork adjacency from src/types.ts: a map of gene symbol to
+ * its OUTGOING edges only, each edge the tuple [target, sign, nRefs, pmids].
+ * Tuples rather than objects because the key names would otherwise repeat
+ * 61,000 times in the shipped JSON.
+ */
+export function buildAdjacency(edges) {
+  const net = {}
+  for (const edge of edges) {
+    const list = (net[edge.from] ??= [])
+    list.push([edge.to, edge.sign, edge.nRefs, edge.pmids.join(',')])
+  }
+  // Strongest evidence first, so a truncated enumeration keeps the best paths.
+  for (const list of Object.values(net)) list.sort((a, b) => b[2] - a[2])
+  return net
+}
+
 async function main() {
   const tsv = await fetchTsv()
   const rows = parseTsv(tsv)
@@ -288,6 +305,29 @@ async function main() {
   console.log(`  sign conflicts     ${String(signConflicts).padStart(7)}`)
   console.log(`  dropped as unknown ${String(droppedToConflict).padStart(7)}`)
   reportCoverage(unique)
+
+  const net = buildAdjacency(unique)
+  const symbols = Object.keys(net)
+  const targets = new Set()
+  for (const list of Object.values(net)) for (const e of list) targets.add(e[0])
+
+  const meta = {
+    builtAt: new Date().toISOString(),
+    datasets: ['omnipath', 'dorothea (levels A-C)', 'collectri'],
+    nodeCount: new Set([...symbols, ...targets]).size,
+    edgeCount: unique.length,
+    skippedComplexEdges: stats.skippedComplex,
+  }
+
+  await writeFile(join(ROOT, 'public', 'omnipath.json'), JSON.stringify(net), 'utf8')
+  await writeFile(join(ROOT, 'public', 'omnipath.meta.json'), JSON.stringify(meta, null, 2), 'utf8')
+
+  const bytes = (await stat(join(ROOT, 'public', 'omnipath.json'))).size
+  console.log(`\n[network] wrote public/omnipath.json — ${(bytes / 1e6).toFixed(2)}MB`)
+  console.log(`[network] ${symbols.length} source symbols, ${meta.nodeCount} nodes, ${meta.edgeCount} edges`)
+  if (bytes > 8e6) {
+    console.log('[network] warning: over the 8MB budget, consider pruning nRefs < 2')
+  }
 }
 
 main().catch((err) => {

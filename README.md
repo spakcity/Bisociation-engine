@@ -63,6 +63,11 @@ and Tiers 2 through 4 annotate the verdict but never overrule it —
   The solver therefore judges only shortest-length routes, which is also the more
   defensible reading: a three-hop detour through a transcriptional hub is not the
   mechanism anyone is asserting. Longer routes are neither counted nor shown.
+- **Edges with fewer than three publications are not walked at all.** They are
+  excluded from traversal rather than down-ranked, because thousands of
+  single-publication interactions are what let the network reach anything from
+  anything. A real but thinly curated mechanism is therefore invisible, and the
+  floor also changes which route counts as shortest.
 - **Three hops maximum, 200 paths maximum.** Longer or wider mechanisms are not
   explored, and a truncated enumeration is labelled as capped.
 - **Directional claims only.** "Gene G is elevated in disease E" is a coarse

@@ -29,3 +29,6 @@ dist-ssr
 # Media
 *.mov
 *.gif
+
+# Raw OmniPath download; the transformed asset in public/ is committed instead
+.cache

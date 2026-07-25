@@ -135,9 +135,12 @@ async function main() {
         continue;
       }
 
-      // OmniPath models protein complexes as compound nodes. Reasoning over
-      // them properly is out of scope; dropping them is a known limitation.
-      if (from.startsWith('COMPLEX:') || to.startsWith('COMPLEX:')) {
+      // OmniPath models protein complexes as compound nodes. The marker lives
+      // on the UniProt columns; the genesymbol columns render a complex as an
+      // underscore-joined pseudo-symbol (PRKAA1_PRKAA2_...) that looks like a
+      // gene but is not one. Checking the symbol column alone lets every
+      // complex into the network under a fake name.
+      if (row.source?.startsWith('COMPLEX:') || row.target?.startsWith('COMPLEX:')) {
         stats.skippedComplexEdges++;
         continue;
       }

@@ -57,7 +57,13 @@ and Tiers 2 through 4 annotate the verdict but never overrule it —
 - **Sign conflicts become unknown, not majority-ruled.** Where two resources
   disagree on an interaction's direction, the edge is dropped to 0 and poisons
   any path through it. 131 edges resolved this way.
-- **Four hops maximum, 200 paths maximum.** Longer or wider mechanisms are not
+- **Only the shortest routes are judged.** Enumerating every route up to the
+  depth limit found paths of both signs for almost every pair, so nearly
+  everything came out `CONTESTED` at around 55% and the verdict decided nothing.
+  The solver therefore judges only shortest-length routes, which is also the more
+  defensible reading: a three-hop detour through a transcriptional hub is not the
+  mechanism anyone is asserting. Longer routes are neither counted nor shown.
+- **Three hops maximum, 200 paths maximum.** Longer or wider mechanisms are not
   explored, and a truncated enumeration is labelled as capped.
 - **Directional claims only.** "Gene G is elevated in disease E" is a coarse
   summary of a tissue, timepoint and patient population that Popper does not

@@ -3,12 +3,12 @@ import ForceGraph3D from 'react-force-graph-3d'
 import * as THREE from 'three'
 
 const CATEGORY_COLORS = {
-  mechanism: '#22d3ee',
-  target: '#06b6d4',
-  pathway: '#3b82f6',
-  action: '#818cf8',
-  gene: '#e879f0',
-  symptom: '#f472b6',
+  mechanism: '#0d7a72',
+  target: '#1a6b65',
+  pathway: '#2563eb',
+  action: '#6b6560',
+  gene: '#92680f',
+  symptom: '#b53d28',
 }
 
 function createGlowTexture(hexColor) {
@@ -68,10 +68,10 @@ export default function BioGraph({
   const fgRef = useRef()
 
   const defaultLinkColor = accentHue === 'cyan'
-    ? 'rgba(34,211,238,0.12)'
+    ? 'rgba(13,122,114,0.22)'
     : accentHue === 'magenta'
-      ? 'rgba(232,121,240,0.12)'
-      : 'rgba(255,255,255,0.06)'
+      ? 'rgba(146,104,15,0.22)'
+      : 'rgba(107,101,96,0.15)'
 
   const resolvedLinkColor =
     typeof linkColor === 'function'
@@ -85,7 +85,7 @@ export default function BioGraph({
     const color =
       node.color ||
       CATEGORY_COLORS[node.category] ||
-      (accentHue === 'cyan' ? '#22d3ee' : '#e879f0')
+      (accentHue === 'cyan' ? '#0d7a72' : '#92680f')
 
     const group = new THREE.Group()
 
@@ -119,10 +119,10 @@ export default function BioGraph({
 
   const nodeLabel = useCallback(
     (node) =>
-      `<div style="background:rgba(6,6,15,0.88);backdrop-filter:blur(12px);padding:10px 14px;border-radius:10px;font-size:15px;font-weight:300;max-width:240px;border:1px solid rgba(255,255,255,0.1);box-shadow:0 8px 32px rgba(0,0,0,0.4)">
-        <strong style="color:#fafafa;font-weight:300">${node.label}</strong>
-        <div style="color:#a1a1aa;margin-top:4px;font-size:11px;letter-spacing:0.04em;text-transform:uppercase">${node.category}</div>
-        ${node.description ? `<div style="color:#a1a1aa;margin-top:8px;font-size:14px;font-weight:300;line-height:1.45">${node.description}</div>` : ''}
+      `<div style="background:#ffffff;padding:10px 14px;border-radius:8px;font-size:15px;font-weight:400;max-width:240px;border:1px solid rgba(107,101,96,0.25);box-shadow:0 4px 16px rgba(20,20,19,0.08);font-family:Inter,system-ui,sans-serif">
+        <strong style="color:#141413;font-weight:500">${node.label}</strong>
+        <div style="color:#6b6560;margin-top:4px;font-size:11px;letter-spacing:0.04em;text-transform:uppercase">${node.category}</div>
+        ${node.description ? `<div style="color:#6b6560;margin-top:8px;font-size:14px;font-weight:400;line-height:1.45">${node.description}</div>` : ''}
       </div>`,
     []
   )

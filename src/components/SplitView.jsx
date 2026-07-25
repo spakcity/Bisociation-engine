@@ -42,7 +42,7 @@ export default function SplitView({
           ? 'w-0 overflow-hidden opacity-0'
           : expanded === 'drug'
             ? 'w-full'
-            : 'w-1/2 border-r border-white/[0.06]'
+            : 'w-1/2 border-r border-slate/15'
       }`}
     >
       <div className="pointer-events-none absolute left-4 top-4 z-10">
@@ -79,7 +79,7 @@ export default function SplitView({
   )
 
   return (
-    <div className="relative flex h-screen w-screen overflow-hidden bg-[#06060f]">
+    <div className="relative flex h-screen w-screen overflow-hidden bg-ink">
       {drugPanel}
 
       {!expanded && (
@@ -89,7 +89,7 @@ export default function SplitView({
               e.stopPropagation()
               onBisociate()
             }}
-            className="pointer-events-auto bisociate-btn rounded-full border border-white/15 bg-zinc-950/55 px-8 py-3.5 text-base font-light text-zinc-100 backdrop-blur-xl transition-all duration-300 ease-in-out hover:border-cyan-400/30 hover:bg-zinc-900/60 hover:shadow-[0_0_40px_rgba(6,182,212,0.12)] hover:scale-[1.02] active:scale-[0.98]"
+            className="pointer-events-auto rounded-full border border-slate/25 bg-ink-raised px-8 py-3.5 text-base text-bone shadow-sm transition hover:border-cyan/40 hover:shadow-md active:scale-[0.98]"
           >
             Begin Bisociation
           </button>

@@ -4,8 +4,9 @@ import { fetchGeneDiseaseAssociations } from './api/disgenet'
 import { decompose } from './api/llm'
 import SplitView from './components/SplitView'
 import MergedView from './components/MergedView'
-import AmbientMeshBackground from './components/AmbientMeshBackground'
 import AnalysisLoadingOverlay from './components/AnalysisLoadingOverlay'
+import { DEMO_PAIRS } from './demo/pairs'
+import { loadDemoFixture } from './demo/loadDemo'
 
 const DISGENET_STORAGE_KEY = 'bissociation_disgenet_api_key'
 
@@ -22,10 +23,10 @@ function App() {
   const [drugNodes, setDrugNodes] = useState([])
   const [diseaseNodes, setDiseaseNodes] = useState([])
   const [resolvedDrugName, setResolvedDrugName] = useState('')
-  // The compiler re-reads the pharmacology text to extract the drug-to-target
-  // sign, so the PubChem record has to outlive the decomposition step.
   const [drugData, setDrugData] = useState(null)
   const [analysisKey, setAnalysisKey] = useState(0)
+
+  const [activeDemoId, setActiveDemoId] = useState(null)
 
   useEffect(() => {
     try {
@@ -46,37 +47,26 @@ function App() {
     }
   }
 
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    if (!drug.trim() || !disease.trim()) return
-
-    if (diseaseSourceMode === 'disgenet_llm' && !disgenetApiKey.trim()) {
-      setError('DisGeNET API key is required for DisGeNET + LLM mode.')
-      return
-    }
-
+  const runAnalysis = async ({ drugName, diseaseName, sourceMode, apiKey }) => {
     setAnalysisKey((k) => k + 1)
     setLoading(true)
     setError(null)
 
     try {
-      const pubchemData = await fetchDrugData(drug)
+      const pubchemData = await fetchDrugData(drugName)
       setDrugData(pubchemData)
       setResolvedDrugName(pubchemData.name)
 
       let disgenetSummary = null
-      if (diseaseSourceMode === 'disgenet_llm') {
-        const gda = await fetchGeneDiseaseAssociations(
-          disease,
-          disgenetApiKey.trim()
-        )
+      if (sourceMode === 'disgenet_llm') {
+        const gda = await fetchGeneDiseaseAssociations(diseaseName, apiKey)
         disgenetSummary = gda.summaryText
       }
 
       const { drugNodes: dNodes, diseaseNodes: eNodes } = await decompose(
         pubchemData,
-        disease.trim(),
-        disgenetSummary
+        diseaseName,
+        disgenetSummary,
       )
 
       setDrugNodes(dNodes)
@@ -86,6 +76,42 @@ function App() {
       setError(err.message)
     } finally {
       setLoading(false)
+    }
+  }
+
+  const handleSubmit = async (e) => {
+    e.preventDefault()
+    if (!drug.trim() || !disease.trim()) return
+
+    if (diseaseSourceMode === 'disgenet_llm' && !disgenetApiKey.trim()) {
+      setError('DisGeNET API key is required for DisGeNET + LLM mode.')
+      return
+    }
+
+    setActiveDemoId(null)
+    await runAnalysis({
+      drugName: drug.trim(),
+      diseaseName: disease.trim(),
+      sourceMode: diseaseSourceMode,
+      apiKey: disgenetApiKey.trim(),
+    })
+  }
+
+  const handleDemoPair = async (pair) => {
+    setDrug(pair.drug)
+    setDisease(pair.disease)
+    setActiveDemoId(pair.id)
+    setError(null)
+
+    try {
+      const fixture = await loadDemoFixture(pair.id)
+      setDrugData(fixture.drugData)
+      setResolvedDrugName(fixture.drugName)
+      setDrugNodes(fixture.drugNodes)
+      setDiseaseNodes(fixture.diseaseNodes)
+      setScreen('split')
+    } catch (err) {
+      setError(err.message)
     }
   }
 
@@ -130,31 +156,63 @@ function App() {
   }
 
   return (
-    <div className="relative flex min-h-svh flex-1 flex-col items-center justify-center overflow-hidden bg-[#06060f] px-4 py-16">
-      <AmbientMeshBackground />
+    <main className="relative flex min-h-svh flex-1 flex-col bg-ink text-bone">
       {loading && <AnalysisLoadingOverlay key={analysisKey} />}
 
       <div
-        className={`relative z-10 w-full max-w-lg transition-all duration-300 ease-in-out ${
+        className={`mx-auto w-full max-w-lg px-6 py-16 transition-all duration-300 ease-in-out sm:py-24 ${
           loading ? 'pointer-events-none scale-[0.98] opacity-0' : 'scale-100 opacity-100'
         }`}
       >
-        <div className="mb-10 text-center">
-          <h1 className="bg-gradient-to-r from-cyan-400 via-zinc-100 to-fuchsia-400 bg-clip-text text-5xl font-light tracking-tight text-transparent sm:text-6xl md:text-7xl">
+        <header className="mb-12">
+          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-slate">
+            Popper
+          </p>
+          <h1 className="mt-4 font-display text-4xl leading-snug sm:text-5xl">
             Bisociation Engine
           </h1>
-          <p className="tagline-reveal mx-auto mt-5 max-w-md text-base font-light leading-relaxed text-zinc-400">
-            Discover novel drug-repurposing hypotheses through AI-driven
-            cross-domain linking.
+          <p className="tagline-reveal mt-6 max-w-md text-base leading-relaxed text-slate">
+            Decompose a drug and a disease into graphs, then compile cross-domain
+            hypotheses into checkable causal chains.
+          </p>
+        </header>
+
+        <div className="mb-8">
+          <p className="mb-3 font-mono text-[11px] uppercase tracking-[0.18em] text-slate">
+            Demo pairs
+          </p>
+          <div className="flex flex-col gap-2">
+            {DEMO_PAIRS.map((pair) => (
+              <button
+                key={pair.id}
+                type="button"
+                disabled={loading}
+                onClick={() => handleDemoPair(pair)}
+                className={`rounded-lg border px-4 py-3 text-left transition disabled:opacity-50 ${
+                  activeDemoId === pair.id
+                    ? 'border-cyan/40 bg-cyan/5'
+                    : 'border-slate/20 bg-ink-raised hover:border-slate/35'
+                }`}
+              >
+                <span className="block text-sm text-bone">{pair.label}</span>
+                <span className="mt-1 block text-xs leading-relaxed text-slate">{pair.hint}</span>
+              </button>
+            ))}
+          </div>
+          <p className="mt-3 text-xs leading-relaxed text-slate">
+            Precompiled graphs — skips PubChem and decomposition. Compile still runs live.
           </p>
         </div>
 
-        <div className="glass-panel rounded-2xl p-8 sm:p-10">
+        <div className="panel-card rounded-lg p-8 sm:p-10">
+          <p className="mb-6 font-mono text-[11px] uppercase tracking-[0.18em] text-slate">
+            Or enter your own
+          </p>
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
               <label
                 htmlFor="landing-drug"
-                className="mb-2 block text-xs font-medium uppercase tracking-widest text-cyan-400/90"
+                className="mb-2 block font-mono text-[11px] uppercase tracking-[0.18em] text-slate"
               >
                 Drug
               </label>
@@ -163,16 +221,16 @@ function App() {
                 type="text"
                 value={drug}
                 onChange={(e) => setDrug(e.target.value)}
-                placeholder="Drug name (e.g. Metformin)"
+                placeholder="e.g. tofacitinib"
                 disabled={loading}
-                className="input-glow-cyan w-full rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 text-base font-light text-zinc-100 placeholder-zinc-500 outline-none transition-all duration-300 ease-in-out focus:border-cyan-400/50 disabled:opacity-50"
+                className="input-field w-full rounded-lg px-4 py-3.5 text-base disabled:opacity-50"
               />
             </div>
 
             <div>
               <label
                 htmlFor="landing-disease"
-                className="mb-2 block text-xs font-medium uppercase tracking-widest text-fuchsia-400/90"
+                className="mb-2 block font-mono text-[11px] uppercase tracking-[0.18em] text-slate"
               >
                 Disease
               </label>
@@ -181,18 +239,18 @@ function App() {
                 type="text"
                 value={disease}
                 onChange={(e) => setDisease(e.target.value)}
-                placeholder="Disease name (e.g. Alzheimer's disease)"
+                placeholder="e.g. rheumatoid arthritis"
                 disabled={loading}
-                className="input-glow-fuchsia w-full rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 text-base font-light text-zinc-100 placeholder-zinc-500 outline-none transition-all duration-300 ease-in-out focus:border-fuchsia-400/50 disabled:opacity-50"
+                className="input-field w-full rounded-lg px-4 py-3.5 text-base disabled:opacity-50"
               />
             </div>
 
             <fieldset className="space-y-3 border-0 p-0">
-              <legend className="mb-2 block text-xs font-medium uppercase tracking-widest text-zinc-500">
+              <legend className="mb-2 block font-mono text-[11px] uppercase tracking-[0.18em] text-slate">
                 Disease decomposition
               </legend>
               <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                <label className="flex cursor-pointer items-center gap-2.5 text-sm font-light text-zinc-300">
+                <label className="flex cursor-pointer items-center gap-2.5 text-sm text-bone">
                   <input
                     type="radio"
                     name="disease-source"
@@ -200,11 +258,11 @@ function App() {
                     checked={diseaseSourceMode === 'llm_only'}
                     onChange={() => setDiseaseSourceMode('llm_only')}
                     disabled={loading}
-                    className="h-4 w-4 shrink-0 border-white/20 bg-white/[0.06] text-fuchsia-500 focus:ring-fuchsia-400/40"
+                    className="h-4 w-4 shrink-0 accent-cyan"
                   />
-                  LLM Only
+                  LLM only
                 </label>
-                <label className="flex cursor-pointer items-center gap-2.5 text-sm font-light text-zinc-300">
+                <label className="flex cursor-pointer items-center gap-2.5 text-sm text-bone">
                   <input
                     type="radio"
                     name="disease-source"
@@ -212,7 +270,7 @@ function App() {
                     checked={diseaseSourceMode === 'disgenet_llm'}
                     onChange={() => setDiseaseSourceMode('disgenet_llm')}
                     disabled={loading}
-                    className="h-4 w-4 shrink-0 border-white/20 bg-white/[0.06] text-fuchsia-500 focus:ring-fuchsia-400/40"
+                    className="h-4 w-4 shrink-0 accent-cyan"
                   />
                   DisGeNET + LLM
                 </label>
@@ -223,7 +281,7 @@ function App() {
               <div>
                 <label
                   htmlFor="landing-disgenet-key"
-                  className="mb-2 block text-xs font-medium uppercase tracking-widest text-zinc-400/90"
+                  className="mb-2 block font-mono text-[11px] uppercase tracking-[0.18em] text-slate"
                 >
                   DisGeNET API key
                 </label>
@@ -235,36 +293,32 @@ function App() {
                   placeholder="Bearer token from DisGeNET"
                   disabled={loading}
                   autoComplete="off"
-                  className="w-full rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 text-base font-light text-zinc-100 placeholder-zinc-500 outline-none transition-all duration-300 ease-in-out focus:border-zinc-400/40 focus:shadow-[0_0_24px_rgba(161,161,170,0.08)] disabled:opacity-50"
+                  className="input-field w-full rounded-lg px-4 py-3.5 text-base disabled:opacity-50"
                 />
               </div>
             )}
 
             {error && (
-              <p className="text-center text-base font-light text-red-400/95 transition-opacity duration-300 ease-in-out">
-                {error}
-              </p>
+              <p className="text-center text-sm text-oxide">{error}</p>
             )}
 
-            <div className="btn-gradient-border rounded-xl p-px">
-              <button
-                type="submit"
-                disabled={
-                  loading ||
-                  !drug.trim() ||
-                  !disease.trim() ||
-                  (diseaseSourceMode === 'disgenet_llm' &&
-                    !disgenetApiKey.trim())
-                }
-                className="w-full rounded-[11px] border border-white/5 bg-[#06060f]/85 px-5 py-4 text-base font-light text-zinc-100 backdrop-blur-sm transition-all duration-300 ease-in-out hover:border-white/10 hover:bg-[#06060f]/95 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:border-white/5"
-              >
-                Decompose & Explore
-              </button>
-            </div>
+            <button
+              type="submit"
+              disabled={
+                loading ||
+                !drug.trim() ||
+                !disease.trim() ||
+                (diseaseSourceMode === 'disgenet_llm' &&
+                  !disgenetApiKey.trim())
+              }
+              className="btn-primary w-full rounded-lg px-5 py-3.5 text-base font-medium"
+            >
+              Decompose &amp; explore
+            </button>
           </form>
         </div>
       </div>
-    </div>
+    </main>
   )
 }
 

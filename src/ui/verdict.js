@@ -5,16 +5,16 @@
 // for a verdict. One definition so a colour cannot mean one thing on the graph
 // and another in the receipt.
 
-/** Edge colours in the 3D graph. Higher alpha than panel colours to survive additive blending. */
+/** Edge colours in the 3D graph. Tuned for the light cream background. */
 export const VERDICT_EDGE_COLOR = {
-  REFUTED: 'rgba(196,67,43,0.85)',
-  CONTESTED: 'rgba(200,155,60,0.8)',
-  CONSISTENT: 'rgba(79,209,197,0.85)',
-  UNDETERMINED: 'rgba(90,100,114,0.5)',
+  REFUTED: 'rgba(181,61,40,0.88)',
+  CONTESTED: 'rgba(146,104,15,0.85)',
+  CONSISTENT: 'rgba(13,122,114,0.88)',
+  UNDETERMINED: 'rgba(107,101,96,0.45)',
 }
 
 /** Before Compile runs, and for pairs that never compiled: present but quiet. */
-export const UNCOMPILED_EDGE_COLOR = 'rgba(90,100,114,0.28)'
+export const UNCOMPILED_EDGE_COLOR = 'rgba(107,101,96,0.22)'
 
 export const VERDICT_TEXT_CLASS = {
   REFUTED: 'text-oxide',

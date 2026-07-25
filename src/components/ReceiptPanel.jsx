@@ -28,12 +28,12 @@ export default function ReceiptPanel({ hypothesis, compileFailure, onClose }) {
   return (
     <>
       <div
-        className="fixed inset-0 z-30 bg-ink/60"
+        className="fixed inset-0 z-30 bg-bone/20"
         onClick={onClose}
         aria-hidden="true"
       />
       <aside
-        className="fixed top-0 right-0 z-40 flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-slate/25 bg-ink-raised p-6 sm:p-8"
+        className="fixed top-0 right-0 z-40 flex h-full w-full max-w-xl flex-col overflow-y-auto border-l border-slate/20 bg-ink-raised p-6 shadow-xl sm:p-8"
         role="dialog"
         aria-label="Verdict receipt"
       >

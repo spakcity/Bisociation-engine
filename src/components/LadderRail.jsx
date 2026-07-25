@@ -15,7 +15,7 @@ export default function LadderRail({ hypothesis, tier3 }) {
 
   return (
     <div className="pointer-events-none absolute top-1/2 right-6 z-10 hidden -translate-y-1/2 lg:block">
-      <div className="w-80 space-y-px rounded-lg border border-slate/25 bg-ink-raised/85 p-4 backdrop-blur-xl">
+      <div className="w-80 space-y-px rounded-lg border border-slate/20 bg-ink-raised p-4 shadow-sm">
         <Row
           tier="TIER 1"
           name="LOGIC"

@@ -102,8 +102,8 @@ export default function MergedView({ drugNodes, diseaseNodes, drugName, diseaseN
     (link) => {
       if (!link.cross) {
         return link.intraDomain === 'drug'
-          ? 'rgba(79,209,197,0.07)'
-          : 'rgba(232,121,240,0.07)'
+          ? 'rgba(13,122,114,0.12)'
+          : 'rgba(146,104,15,0.12)'
       }
       // Uncompiled cross edges stay visible in slate. Hiding them would hide how
       // much of the graph the system could not test.
@@ -152,13 +152,13 @@ export default function MergedView({ drugNodes, diseaseNodes, drugName, diseaseN
       <MergedContextHeader drugName={drugName} diseaseName={diseaseName} />
 
       {netError != null && (
-        <div className="absolute top-4 right-4 z-10 max-w-xs rounded-lg border border-oxide/40 bg-ink-raised/90 px-4 py-3 text-sm text-bone backdrop-blur-xl">
+        <div className="absolute top-4 right-4 z-10 max-w-xs rounded-lg border border-oxide/30 bg-ink-raised px-4 py-3 text-sm text-bone shadow-sm">
           Signed network failed to load. {netError}
         </div>
       )}
 
       {phase !== 'ready' && (
-        <div className="absolute top-4 right-4 z-10 rounded-lg border border-slate/30 bg-ink-raised/85 px-4 py-3 font-mono text-xs backdrop-blur-xl">
+        <div className="absolute top-4 right-4 z-10 rounded-lg border border-slate/20 bg-ink-raised px-4 py-3 font-mono text-xs shadow-sm">
           <div className="tabular space-y-1">
             <div className="text-cyan">CONSISTENT {counts.CONSISTENT}</div>
             <div className="text-oxide">REFUTED {counts.REFUTED}</div>
@@ -173,20 +173,20 @@ export default function MergedView({ drugNodes, diseaseNodes, drugName, diseaseN
           <button
             onClick={handleCompile}
             disabled={net == null}
-            className="rounded-full border border-cyan/30 bg-ink-raised/80 px-8 py-3.5 text-base text-bone backdrop-blur-xl transition hover:border-cyan/60 hover:bg-ink-raised disabled:opacity-40"
+            className="rounded-full border border-slate/25 bg-ink-raised px-8 py-3.5 text-base text-bone shadow-sm transition hover:border-cyan/40 disabled:opacity-40"
           >
             {net == null ? 'Loading network\u2026' : 'Compile'}
           </button>
         )}
 
         {phase === 'compiling' && (
-          <span className="rounded-lg border border-slate/30 bg-ink-raised/80 px-5 py-3 font-mono text-sm text-bone backdrop-blur-xl">
+          <span className="rounded-lg border border-slate/20 bg-ink-raised px-5 py-3 font-mono text-sm text-bone shadow-sm">
             Compiling {compiledCount} of {crossPairs.length}&hellip;
           </span>
         )}
 
         {phase === 'compiled' && (
-          <span className="rounded-lg border border-slate/30 bg-ink-raised/80 px-5 py-3 text-center text-sm text-bone backdrop-blur-xl">
+          <span className="rounded-lg border border-slate/20 bg-ink-raised px-5 py-3 text-center text-sm text-bone shadow-sm">
             {compiledCount === 0 ? (
               <>No pair could be grounded in the signed network. Try a denser target.</>
             ) : (

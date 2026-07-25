@@ -119,7 +119,14 @@ function Counts({ tier1 }) {
   ]
   return (
     <div>
-      <h3 className="font-mono text-xs tracking-widest text-slate uppercase">Paths</h3>
+      <h3 className="font-mono text-xs tracking-widest text-slate uppercase">
+        Paths
+        {tier1.hops != null && (
+          <span className="ml-2 normal-case tracking-normal">
+            shortest route {tier1.hops} hop{tier1.hops === 1 ? '' : 's'}
+          </span>
+        )}
+      </h3>
       <div className="mt-3 space-y-1 font-mono text-sm tabular">
         {rows.map(([label, count, tone]) => (
           <div key={label} className="flex justify-between border-b border-slate/15 pb-1">
@@ -128,7 +135,7 @@ function Counts({ tier1 }) {
           </div>
         ))}
         <div className="flex justify-between pt-1 text-slate">
-          <span>total found</span>
+          <span>shortest routes judged</span>
           <span>
             {tier1.totalPathsFound}
             {tier1.truncated ? ' (capped)' : ''}
@@ -247,6 +254,11 @@ function Audit({ claim, tier1 }) {
           <p>
             Required sign {tier1.requiredSign === -1 ? '\u2212' : '+'} because{' '}
             {claim.diseaseGene} is {claim.diseaseDirection} in {claim.disease}.
+          </p>
+          <p>
+            Only the shortest routes are judged. Longer detours exist between
+            almost any two genes and carry both signs, so counting them made
+            every claim contested regardless of merit.
           </p>
           <p>
             Protein complexes are dropped when the network is built, so pathways

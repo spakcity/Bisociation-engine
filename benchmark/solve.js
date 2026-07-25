@@ -15,12 +15,27 @@ import {
   MAX_PATHS_ENUMERATED,
   MAX_PATHS_RETAINED,
   MAX_PATH_DEPTH,
+  MIN_EDGE_REFS,
   classifyNetSign,
   consistencyFraction,
   multiplySigns,
   requiredSign,
   verdictFromCounts,
 } from '../src/types.ts';
+
+/**
+ * Traversable edges only.
+ *
+ * The depth cap and the evidence floor both come from the frozen contract
+ * rather than from constants of the benchmark's own, so this measures the rule
+ * the product actually ships. Diverging here would produce a number that
+ * describes nothing anyone can run.
+ */
+function usableEdges(net, node) {
+  const edges = net[node];
+  if (!edges) return [];
+  return edges.filter((e) => e[2] >= MIN_EDGE_REFS);
+}
 
 /** Which way a net sign pushes the disease gene. */
 function directionWord(sign) {
@@ -43,7 +58,7 @@ function shortestDepth(net, start, goal) {
   for (let depth = 1; depth <= MAX_PATH_DEPTH; depth++) {
     const next = [];
     for (const node of frontier) {
-      for (const [target] of net[node] ?? []) {
+      for (const [target] of usableEdges(net, node)) {
         if (target === goal) return depth;
         if (seen.has(target)) continue;
         seen.add(target);
@@ -86,7 +101,7 @@ function enumerateShortestPaths(net, start, goal, depth) {
   const walk = (node, remaining) => {
     if (truncated) return;
 
-    for (const [target, sign, nRefs, pmids] of net[node] ?? []) {
+    for (const [target, sign, nRefs, pmids] of usableEdges(net, node)) {
       if (onPath.has(target)) continue;
 
       if (remaining === 1) {

@@ -1,0 +1,52 @@
+/**
+ * What this does not prove.
+ *
+ * Naming the weakest link before a reader finds it is worth more than hiding
+ * it, and these are the objections a reviewer would raise first.
+ */
+
+import summary from '../data/summary.json'
+
+const LIMITS = [
+  {
+    head: 'It only detects direction errors.',
+    body: 'Dosing, toxicity, bioavailability, tissue distribution, and whether the drug reaches the target at all are entirely outside what a sign product can see. A CONSISTENT verdict speaks to one failure mode out of many.',
+  },
+  {
+    head: 'It is only as good as the network underneath it.',
+    body: `Verdicts inherit every error in ${summary.networkDatasets.join(', ')}. The defence is not that curated edges are always right, it is that a wrong edge is visible, attributable to its publications, and fixable. A wrong weight inside a model is none of those things.`,
+  },
+  {
+    head: 'Only the shortest chains are counted.',
+    body: 'A signalling network is dense enough that by three or four hops almost any gene reaches almost any other, and both an agreeing and a disagreeing route nearly always exist. Enumerating all of them returns CONTESTED for everything and measures connectivity rather than mechanism, so the solver uses minimum-length paths only. This is a real modelling choice and a different one would move these numbers.',
+  },
+  {
+    head: 'Protein complexes are dropped.',
+    body: `The source models a complex as a single compound node; ${summary.networkSkippedComplexEdges.toLocaleString()} such edges were excluded rather than guessed at. Mechanisms that route through a complex, AMPK among them, cannot currently be checked.`,
+  },
+  {
+    head: 'The sign-flip is a constructed control.',
+    body: 'These are not naturally occurring bad hypotheses. They are deliberately inverted ones, built to isolate a single variable. That makes the comparison clean and also makes it narrow: it says nothing about how either system handles a claim that is vague rather than backwards.',
+  },
+  {
+    head: 'Mechanism notes are not evidence.',
+    body: 'The one-line descriptions accompanying each pair are author-supplied context for reading the table. The cited part of this benchmark is the PubMed IDs attached to each network edge, which come from the source curators.',
+  },
+  {
+    head: 'Falsification only.',
+    body: 'CONSISTENT means not yet dead. It is the absence of a detected contradiction, never a positive result, and it should be read the way a passing test suite is read.',
+  },
+]
+
+export default function Limitations() {
+  return (
+    <div className="grid gap-x-12 gap-y-8 sm:grid-cols-2">
+      {LIMITS.map((limit) => (
+        <div key={limit.head}>
+          <p className="mb-2 text-sm font-medium text-bone">{limit.head}</p>
+          <p className="text-sm leading-relaxed text-slate">{limit.body}</p>
+        </div>
+      ))}
+    </div>
+  )
+}

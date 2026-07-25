@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import BioGraph from './BioGraph'
 import { MergedContextHeader } from './GraphContextLabels'
+import ReceiptPanel from './ReceiptPanel'
 import { buildMergedGraphData } from '../utils/buildGraphData'
 import { loadNetwork } from '../engine/network'
 import { runPopperPass } from '../engine/pipeline'
@@ -24,6 +25,7 @@ export default function MergedView({ drugNodes, diseaseNodes, drugName, diseaseN
   const [rejected, setRejected] = useState({})
   const [revealed, setRevealed] = useState(() => new Set())
   const [summary, setSummary] = useState(null)
+  const [selectedLinkId, setSelectedLinkId] = useState(null)
 
   const pending = useRef([])
   const timer = useRef(null)
@@ -113,6 +115,12 @@ export default function MergedView({ drugNodes, diseaseNodes, drugName, diseaseN
     [hypotheses, revealed],
   )
 
+  /** Any cross edge opens a receipt: a verdict if it compiled, the reason if it did not. */
+  const handleLinkClick = useCallback((link) => {
+    if (!link.cross) return
+    setSelectedLinkId(link.linkId)
+  }, [])
+
   const counts = useMemo(() => {
     const tally = { REFUTED: 0, CONTESTED: 0, CONSISTENT: 0, UNDETERMINED: 0 }
     for (const id of revealed) {
@@ -131,6 +139,7 @@ export default function MergedView({ drugNodes, diseaseNodes, drugName, diseaseN
         linkColor={linkColor}
         linkWidth={linkWidth}
         linkOpacity={0.7}
+        onLinkClick={handleLinkClick}
       />
 
       <MergedContextHeader drugName={drugName} diseaseName={diseaseName} />
@@ -185,6 +194,16 @@ export default function MergedView({ drugNodes, diseaseNodes, drugName, diseaseN
           </span>
         )}
       </div>
+
+      <ReceiptPanel
+        hypothesis={selectedLinkId == null ? null : (hypotheses[selectedLinkId] ?? null)}
+        compileFailure={
+          selectedLinkId == null || hypotheses[selectedLinkId] != null
+            ? null
+            : (rejected[selectedLinkId] ?? null)
+        }
+        onClose={() => setSelectedLinkId(null)}
+      />
     </div>
   )
 }

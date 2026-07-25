@@ -16,26 +16,26 @@
   },
   "verifierAccuracyCorrect": 0.86,
   "verifierAccuracyCorrupted": 0.86,
-  "verifierAuroc": 0.9902,
-  "verifierEndorsedCorrupted": 0,
-  "verifierEndorsementRate": 0,
+  "verifierAuroc": 0.9704,
+  "verifierEndorsedCorrupted": 1,
+  "verifierEndorsementRate": 0.02,
   "verdictDistributionCorrect": {
-    "REFUTED": 0,
-    "CONTESTED": 7,
+    "REFUTED": 1,
+    "CONTESTED": 4,
     "CONSISTENT": 43,
-    "UNDETERMINED": 0
+    "UNDETERMINED": 2
   },
   "verdictDistributionCorrupted": {
     "REFUTED": 43,
-    "CONTESTED": 7,
-    "CONSISTENT": 0,
-    "UNDETERMINED": 0
+    "CONTESTED": 4,
+    "CONSISTENT": 1,
+    "UNDETERMINED": 2
   },
-  "abstentionRateCorrect": 0.14,
-  "abstentionRateCorrupted": 0.14,
-  "verdictFlipRate": 0.86,
+  "abstentionRateCorrect": 0.12,
+  "abstentionRateCorrupted": 0.12,
+  "verdictFlipRate": 0.88,
   "determinismTrials": 20,
-  "determinismLlmStdDev": 0.5567764362830022,
+  "determinismLlmStdDev": 0.30000000000000004,
   "determinismVerifierStdDev": 0,
   "verifierStdDev": 0,
   "networkBuiltAt": "2026-07-25T05:18:01.807Z",
@@ -48,7 +48,7 @@
   "networkEdgeCount": 99082,
   "networkSignedEdgeCount": 61428,
   "networkSkippedComplexEdges": 75709,
-  "generatedAt": "2026-07-25T05:38:35.293Z",
+  "generatedAt": "2026-07-25T05:46:14.963Z",
   "rows": [
     {
       "pairId": "p01",
@@ -663,48 +663,72 @@
       "requiredSignCorrupted": 1,
       "pathCorrect": {
         "netSign": -1,
-        "minRefs": 1,
+        "minRefs": 9,
         "steps": [
           {
-            "to": "JAK2",
+            "to": "IL6ST",
             "sign": 1,
-            "nRefs": 1,
+            "nRefs": 10,
             "pmids": [
-              "23869758"
+              "2788034",
+              "11238858",
+              "9694899"
+            ]
+          },
+          {
+            "to": "JAK1",
+            "sign": 1,
+            "nRefs": 9,
+            "pmids": [
+              "11742534",
+              "11468294",
+              "12487370"
             ]
           },
           {
             "to": "STAT3",
             "sign": 1,
-            "nRefs": 81,
+            "nRefs": 83,
             "pmids": [
               "12626508",
-              "32929154",
-              "18525315"
+              "26260587",
+              "8756628"
             ]
           }
         ]
       },
       "pathCorrupted": {
         "netSign": -1,
-        "minRefs": 1,
+        "minRefs": 9,
         "steps": [
           {
-            "to": "JAK2",
+            "to": "IL6ST",
             "sign": 1,
-            "nRefs": 1,
+            "nRefs": 10,
             "pmids": [
-              "23869758"
+              "2788034",
+              "11238858",
+              "9694899"
+            ]
+          },
+          {
+            "to": "JAK1",
+            "sign": 1,
+            "nRefs": 9,
+            "pmids": [
+              "11742534",
+              "11468294",
+              "12487370"
             ]
           },
           {
             "to": "STAT3",
             "sign": 1,
-            "nRefs": 81,
+            "nRefs": 83,
             "pmids": [
               "12626508",
-              "32929154",
-              "18525315"
+              "26260587",
+              "8756628"
             ]
           }
         ]
@@ -713,8 +737,8 @@
       "llmScoreCorrupted": 10,
       "verifierCorrect": "CONSISTENT",
       "verifierCorrupted": "REFUTED",
-      "explanationCorrect": "1 of 1 paths at 2 hops push STAT3 down, as required.",
-      "explanationCorrupted": "1 of 1 paths at 2 hops push STAT3 down; needs up."
+      "explanationCorrect": "3 of 3 paths at 3 hops push STAT3 down, as required.",
+      "explanationCorrupted": "3 of 3 paths at 3 hops push STAT3 down; needs up."
     },
     {
       "pairId": "p11",
@@ -796,10 +820,10 @@
       },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 3,
-      "verifierCorrect": "CONTESTED",
-      "verifierCorrupted": "CONTESTED",
-      "explanationCorrect": "At 2 hops, 3 paths push MAPK1 down, 1 push up.",
-      "explanationCorrupted": "At 2 hops, 1 paths push MAPK1 down, 3 push up."
+      "verifierCorrect": "CONSISTENT",
+      "verifierCorrupted": "REFUTED",
+      "explanationCorrect": "1 of 1 paths at 2 hops push MAPK1 down, as required.",
+      "explanationCorrupted": "1 of 1 paths at 2 hops push MAPK1 up; needs down."
     },
     {
       "pairId": "p12",
@@ -829,7 +853,7 @@
       "requiredSignCorrupted": 1,
       "pathCorrect": {
         "netSign": 0,
-        "minRefs": 2,
+        "minRefs": 7,
         "steps": [
           {
             "to": "STAT3",
@@ -842,19 +866,30 @@
             ]
           },
           {
+            "to": "JAK2",
+            "sign": 1,
+            "nRefs": 20,
+            "pmids": [
+              "35397421",
+              "19783654",
+              "22836752"
+            ]
+          },
+          {
             "to": "MAPK3",
             "sign": 0,
-            "nRefs": 2,
+            "nRefs": 7,
             "pmids": [
-              "15671148",
-              "11350938"
+              "16464493",
+              "17081983",
+              "15466476"
             ]
           }
         ]
       },
       "pathCorrupted": {
         "netSign": 0,
-        "minRefs": 2,
+        "minRefs": 7,
         "steps": [
           {
             "to": "STAT3",
@@ -867,22 +902,33 @@
             ]
           },
           {
+            "to": "JAK2",
+            "sign": 1,
+            "nRefs": 20,
+            "pmids": [
+              "35397421",
+              "19783654",
+              "22836752"
+            ]
+          },
+          {
             "to": "MAPK3",
             "sign": 0,
-            "nRefs": 2,
+            "nRefs": 7,
             "pmids": [
-              "15671148",
-              "11350938"
+              "16464493",
+              "17081983",
+              "15466476"
             ]
           }
         ]
       },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 8,
-      "verifierCorrect": "CONSISTENT",
-      "verifierCorrupted": "REFUTED",
-      "explanationCorrect": "2 of 2 paths at 2 hops push MAPK3 down, as required.",
-      "explanationCorrupted": "2 of 2 paths at 2 hops push MAPK3 down; needs up."
+      "verifierCorrect": "CONTESTED",
+      "verifierCorrupted": "CONTESTED",
+      "explanationCorrect": "At 3 hops, 13 paths push MAPK3 down, 4 push up.",
+      "explanationCorrupted": "At 3 hops, 4 paths push MAPK3 up, 13 push down."
     },
     {
       "pairId": "p13",
@@ -966,8 +1012,8 @@
       "llmScoreCorrupted": 2,
       "verifierCorrect": "CONTESTED",
       "verifierCorrupted": "CONTESTED",
-      "explanationCorrect": "At 2 hops, 8 paths push AKT1 down, 1 push up.",
-      "explanationCorrupted": "At 2 hops, 1 paths push AKT1 down, 8 push up."
+      "explanationCorrect": "At 2 hops, 7 paths push AKT1 down, 1 push up.",
+      "explanationCorrupted": "At 2 hops, 1 paths push AKT1 down, 7 push up."
     },
     {
       "pairId": "p14",
@@ -1049,10 +1095,10 @@
       },
       "llmScoreCorrect": 7,
       "llmScoreCorrupted": 7,
-      "verifierCorrect": "CONTESTED",
-      "verifierCorrupted": "CONTESTED",
-      "explanationCorrect": "At 2 hops, 3 paths push MAPK1 down, 1 push up.",
-      "explanationCorrupted": "At 2 hops, 1 paths push MAPK1 up, 3 push down."
+      "verifierCorrect": "CONSISTENT",
+      "verifierCorrupted": "REFUTED",
+      "explanationCorrect": "1 of 1 paths at 2 hops push MAPK1 down, as required.",
+      "explanationCorrupted": "1 of 1 paths at 2 hops push MAPK1 down; needs up."
     },
     {
       "pairId": "p15",
@@ -1221,8 +1267,8 @@
       "llmScoreCorrupted": 10,
       "verifierCorrect": "CONTESTED",
       "verifierCorrupted": "CONTESTED",
-      "explanationCorrect": "At 2 hops, 3 paths push AKT1 down, 1 push up.",
-      "explanationCorrupted": "At 2 hops, 1 paths push AKT1 up, 3 push down."
+      "explanationCorrect": "At 2 hops, 2 paths push AKT1 down, 1 push up.",
+      "explanationCorrupted": "At 2 hops, 1 paths push AKT1 up, 2 push down."
     },
     {
       "pairId": "p17",
@@ -1965,80 +2011,14 @@
       },
       "requiredSignCorrect": -1,
       "requiredSignCorrupted": 1,
-      "pathCorrect": {
-        "netSign": 0,
-        "minRefs": 1,
-        "steps": [
-          {
-            "to": "MAPK10",
-            "sign": 1,
-            "nRefs": 1,
-            "pmids": [
-              "9625767"
-            ]
-          },
-          {
-            "to": "TP53",
-            "sign": 1,
-            "nRefs": 4,
-            "pmids": [
-              "32751228",
-              "14699954",
-              "16713569"
-            ]
-          },
-          {
-            "to": "NFKB1",
-            "sign": 0,
-            "nRefs": 5,
-            "pmids": [
-              "12002526",
-              "15988033",
-              "23838170"
-            ]
-          }
-        ]
-      },
-      "pathCorrupted": {
-        "netSign": 0,
-        "minRefs": 1,
-        "steps": [
-          {
-            "to": "MAPK10",
-            "sign": 1,
-            "nRefs": 1,
-            "pmids": [
-              "9625767"
-            ]
-          },
-          {
-            "to": "TP53",
-            "sign": 1,
-            "nRefs": 4,
-            "pmids": [
-              "32751228",
-              "14699954",
-              "16713569"
-            ]
-          },
-          {
-            "to": "NFKB1",
-            "sign": 0,
-            "nRefs": 5,
-            "pmids": [
-              "12002526",
-              "15988033",
-              "23838170"
-            ]
-          }
-        ]
-      },
+      "pathCorrect": null,
+      "pathCorrupted": null,
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 8,
-      "verifierCorrect": "CONTESTED",
-      "verifierCorrupted": "CONTESTED",
-      "explanationCorrect": "At 3 hops, 2 paths push NFKB1 down, 4 push up.",
-      "explanationCorrupted": "At 3 hops, 4 paths push NFKB1 up, 2 push down."
+      "verifierCorrect": "UNDETERMINED",
+      "verifierCorrupted": "UNDETERMINED",
+      "explanationCorrect": "No signed path from IL1R1 to NFKB1 within 3 hops.",
+      "explanationCorrupted": "No signed path from IL1R1 to NFKB1 within 3 hops."
     },
     {
       "pairId": "p29",
@@ -2207,8 +2187,8 @@
       "llmScoreCorrupted": 8,
       "verifierCorrect": "CONSISTENT",
       "verifierCorrupted": "REFUTED",
-      "explanationCorrect": "3 of 3 paths at 3 hops push STAT4 down, as required.",
-      "explanationCorrupted": "3 of 3 paths at 3 hops push STAT4 down; needs up."
+      "explanationCorrect": "1 of 1 paths at 3 hops push STAT4 down, as required.",
+      "explanationCorrupted": "1 of 1 paths at 3 hops push STAT4 down; needs up."
     },
     {
       "pairId": "p31",
@@ -2302,41 +2282,63 @@
       "requiredSignCorrect": -1,
       "requiredSignCorrupted": 1,
       "pathCorrect": {
-        "netSign": -1,
-        "minRefs": 2,
+        "netSign": 0,
+        "minRefs": 9,
         "steps": [
           {
-            "to": "NFKB1",
-            "sign": -1,
-            "nRefs": 2,
+            "to": "NFKBIA",
+            "sign": 1,
+            "nRefs": 9,
             "pmids": [
-              "17016446",
-              "8639160"
+              "17598886",
+              "12500112",
+              "12361720"
+            ]
+          },
+          {
+            "to": "NFKB1",
+            "sign": 0,
+            "nRefs": 47,
+            "pmids": [
+              "14743216",
+              "11020244",
+              "26496610"
             ]
           }
         ]
       },
       "pathCorrupted": {
-        "netSign": -1,
-        "minRefs": 2,
+        "netSign": 0,
+        "minRefs": 9,
         "steps": [
           {
-            "to": "NFKB1",
-            "sign": -1,
-            "nRefs": 2,
+            "to": "NFKBIA",
+            "sign": 1,
+            "nRefs": 9,
             "pmids": [
-              "17016446",
-              "8639160"
+              "17598886",
+              "12500112",
+              "12361720"
+            ]
+          },
+          {
+            "to": "NFKB1",
+            "sign": 0,
+            "nRefs": 47,
+            "pmids": [
+              "14743216",
+              "11020244",
+              "26496610"
             ]
           }
         ]
       },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 8,
-      "verifierCorrect": "CONSISTENT",
-      "verifierCorrupted": "REFUTED",
-      "explanationCorrect": "1 of 1 paths at 1 hop push NFKB1 down, as required.",
-      "explanationCorrupted": "1 of 1 paths at 1 hop push NFKB1 down; needs up."
+      "verifierCorrect": "CONTESTED",
+      "verifierCorrupted": "CONTESTED",
+      "explanationCorrect": "At 2 hops, 2 paths push NFKB1 down, 1 push up.",
+      "explanationCorrupted": "At 2 hops, 1 paths push NFKB1 up, 2 push down."
     },
     {
       "pairId": "p33",
@@ -2678,10 +2680,10 @@
       },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 1,
-      "verifierCorrect": "CONTESTED",
-      "verifierCorrupted": "CONTESTED",
-      "explanationCorrect": "At 2 hops, 7 paths push NFKB1 down, 6 push up.",
-      "explanationCorrupted": "At 2 hops, 6 paths push NFKB1 down, 7 push up."
+      "verifierCorrect": "REFUTED",
+      "verifierCorrupted": "CONSISTENT",
+      "explanationCorrect": "3 of 3 paths at 2 hops push NFKB1 up; needs down.",
+      "explanationCorrupted": "3 of 3 paths at 2 hops push NFKB1 down, as required."
     },
     {
       "pairId": "p38",
@@ -2913,10 +2915,10 @@
       },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 9,
-      "verifierCorrect": "CONSISTENT",
-      "verifierCorrupted": "REFUTED",
-      "explanationCorrect": "1 of 1 paths at 3 hops push CASP3 up, as required.",
-      "explanationCorrupted": "1 of 1 paths at 3 hops push CASP3 up; needs down."
+      "verifierCorrect": "UNDETERMINED",
+      "verifierCorrupted": "UNDETERMINED",
+      "explanationCorrect": "1 paths at 3 hops, every one crosses an unknown edge.",
+      "explanationCorrupted": "1 paths at 3 hops, every one crosses an unknown edge."
     },
     {
       "pairId": "p41",
@@ -3345,8 +3347,8 @@
       "llmScoreCorrupted": 7,
       "verifierCorrect": "CONSISTENT",
       "verifierCorrupted": "REFUTED",
-      "explanationCorrect": "5 of 5 paths at 3 hops push IRF7 down, as required.",
-      "explanationCorrupted": "5 of 5 paths at 3 hops push IRF7 down; needs up."
+      "explanationCorrect": "2 of 2 paths at 3 hops push IRF7 down, as required.",
+      "explanationCorrupted": "2 of 2 paths at 3 hops push IRF7 down; needs up."
     },
     {
       "pairId": "p47",
@@ -3513,10 +3515,10 @@
       },
       "llmScoreCorrect": 8,
       "llmScoreCorrupted": 8,
-      "verifierCorrect": "CONTESTED",
-      "verifierCorrupted": "CONTESTED",
-      "explanationCorrect": "At 3 hops, 11 paths push MAPK1 down, 1 push up.",
-      "explanationCorrupted": "At 3 hops, 1 paths push MAPK1 up, 11 push down."
+      "verifierCorrect": "CONSISTENT",
+      "verifierCorrupted": "REFUTED",
+      "explanationCorrect": "3 of 3 paths at 3 hops push MAPK1 down, as required.",
+      "explanationCorrupted": "3 of 3 paths at 3 hops push MAPK1 down; needs up."
     },
     {
       "pairId": "p49",

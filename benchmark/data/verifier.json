@@ -1,18 +1,18 @@
 {
-  "ranAt": "2026-07-25T05:30:43.216Z",
+  "ranAt": "2026-07-25T05:45:14.797Z",
   "networkBuiltAt": "2026-07-25T05:18:01.807Z",
   "n": 50,
   "distributionCorrect": {
-    "REFUTED": 0,
-    "CONTESTED": 7,
+    "REFUTED": 1,
+    "CONTESTED": 4,
     "CONSISTENT": 43,
-    "UNDETERMINED": 0
+    "UNDETERMINED": 2
   },
   "distributionCorrupted": {
     "REFUTED": 43,
-    "CONTESTED": 7,
-    "CONSISTENT": 0,
-    "UNDETERMINED": 0
+    "CONTESTED": 4,
+    "CONSISTENT": 1,
+    "UNDETERMINED": 2
   },
   "results": [
     {
@@ -806,21 +806,74 @@
         "verdict": "CONSISTENT",
         "requiredSign": -1,
         "consistencyFraction": 1,
-        "consistentCount": 1,
+        "consistentCount": 3,
         "refutedCount": 0,
         "undeterminedCount": 0,
-        "totalPathsFound": 1,
+        "totalPathsFound": 3,
         "truncated": false,
         "paths": [
           {
             "steps": [
               {
                 "from": "IL6R",
+                "to": "IL6ST",
+                "sign": 1,
+                "nRefs": 10,
+                "pmids": [
+                  "2788034",
+                  "11238858",
+                  "9694899"
+                ]
+              },
+              {
+                "from": "IL6ST",
+                "to": "JAK1",
+                "sign": 1,
+                "nRefs": 9,
+                "pmids": [
+                  "11742534",
+                  "11468294",
+                  "12487370"
+                ]
+              },
+              {
+                "from": "JAK1",
+                "to": "STAT3",
+                "sign": 1,
+                "nRefs": 83,
+                "pmids": [
+                  "12626508",
+                  "26260587",
+                  "8756628"
+                ]
+              }
+            ],
+            "netSign": -1,
+            "status": "CONSISTENT",
+            "minRefs": 9
+          },
+          {
+            "steps": [
+              {
+                "from": "IL6R",
+                "to": "IL6ST",
+                "sign": 1,
+                "nRefs": 10,
+                "pmids": [
+                  "2788034",
+                  "11238858",
+                  "9694899"
+                ]
+              },
+              {
+                "from": "IL6ST",
                 "to": "JAK2",
                 "sign": 1,
-                "nRefs": 1,
+                "nRefs": 4,
                 "pmids": [
-                  "23869758"
+                  "8174677",
+                  "9716487",
+                  "23331499"
                 ]
               },
               {
@@ -837,30 +890,123 @@
             ],
             "netSign": -1,
             "status": "CONSISTENT",
-            "minRefs": 1
+            "minRefs": 4
+          },
+          {
+            "steps": [
+              {
+                "from": "IL6R",
+                "to": "IL6ST",
+                "sign": 1,
+                "nRefs": 10,
+                "pmids": [
+                  "2788034",
+                  "11238858",
+                  "9694899"
+                ]
+              },
+              {
+                "from": "IL6ST",
+                "to": "TYK2",
+                "sign": 1,
+                "nRefs": 3,
+                "pmids": [
+                  "23331499",
+                  "9388212",
+                  "10929036"
+                ]
+              },
+              {
+                "from": "TYK2",
+                "to": "STAT3",
+                "sign": 1,
+                "nRefs": 20,
+                "pmids": [
+                  "14565860",
+                  "30029643",
+                  "23124025"
+                ]
+              }
+            ],
+            "netSign": -1,
+            "status": "CONSISTENT",
+            "minRefs": 3
           }
         ],
-        "explanation": "1 of 1 paths at 2 hops push STAT3 down, as required."
+        "explanation": "3 of 3 paths at 3 hops push STAT3 down, as required."
       },
       "corrupted": {
         "verdict": "REFUTED",
         "requiredSign": 1,
         "consistencyFraction": 0,
         "consistentCount": 0,
-        "refutedCount": 1,
+        "refutedCount": 3,
         "undeterminedCount": 0,
-        "totalPathsFound": 1,
+        "totalPathsFound": 3,
         "truncated": false,
         "paths": [
           {
             "steps": [
               {
                 "from": "IL6R",
+                "to": "IL6ST",
+                "sign": 1,
+                "nRefs": 10,
+                "pmids": [
+                  "2788034",
+                  "11238858",
+                  "9694899"
+                ]
+              },
+              {
+                "from": "IL6ST",
+                "to": "JAK1",
+                "sign": 1,
+                "nRefs": 9,
+                "pmids": [
+                  "11742534",
+                  "11468294",
+                  "12487370"
+                ]
+              },
+              {
+                "from": "JAK1",
+                "to": "STAT3",
+                "sign": 1,
+                "nRefs": 83,
+                "pmids": [
+                  "12626508",
+                  "26260587",
+                  "8756628"
+                ]
+              }
+            ],
+            "netSign": -1,
+            "status": "REFUTED",
+            "minRefs": 9
+          },
+          {
+            "steps": [
+              {
+                "from": "IL6R",
+                "to": "IL6ST",
+                "sign": 1,
+                "nRefs": 10,
+                "pmids": [
+                  "2788034",
+                  "11238858",
+                  "9694899"
+                ]
+              },
+              {
+                "from": "IL6ST",
                 "to": "JAK2",
                 "sign": 1,
-                "nRefs": 1,
+                "nRefs": 4,
                 "pmids": [
-                  "23869758"
+                  "8174677",
+                  "9716487",
+                  "23331499"
                 ]
               },
               {
@@ -877,10 +1023,50 @@
             ],
             "netSign": -1,
             "status": "REFUTED",
-            "minRefs": 1
+            "minRefs": 4
+          },
+          {
+            "steps": [
+              {
+                "from": "IL6R",
+                "to": "IL6ST",
+                "sign": 1,
+                "nRefs": 10,
+                "pmids": [
+                  "2788034",
+                  "11238858",
+                  "9694899"
+                ]
+              },
+              {
+                "from": "IL6ST",
+                "to": "TYK2",
+                "sign": 1,
+                "nRefs": 3,
+                "pmids": [
+                  "23331499",
+                  "9388212",
+                  "10929036"
+                ]
+              },
+              {
+                "from": "TYK2",
+                "to": "STAT3",
+                "sign": 1,
+                "nRefs": 20,
+                "pmids": [
+                  "14565860",
+                  "30029643",
+                  "23124025"
+                ]
+              }
+            ],
+            "netSign": -1,
+            "status": "REFUTED",
+            "minRefs": 3
           }
         ],
-        "explanation": "1 of 1 paths at 2 hops push STAT3 down; needs up."
+        "explanation": "3 of 3 paths at 3 hops push STAT3 down; needs up."
       }
     },
     {
@@ -906,13 +1092,13 @@
         "diseaseDirection": "UP"
       },
       "correct": {
-        "verdict": "CONTESTED",
+        "verdict": "CONSISTENT",
         "requiredSign": -1,
-        "consistencyFraction": 0.75,
-        "consistentCount": 3,
-        "refutedCount": 1,
-        "undeterminedCount": 2,
-        "totalPathsFound": 6,
+        "consistencyFraction": 1,
+        "consistentCount": 1,
+        "refutedCount": 0,
+        "undeterminedCount": 0,
+        "totalPathsFound": 1,
         "truncated": false,
         "paths": [
           {
@@ -943,74 +1129,18 @@
             "netSign": -1,
             "status": "CONSISTENT",
             "minRefs": 5
-          },
-          {
-            "steps": [
-              {
-                "from": "EGFR",
-                "to": "MAP2K1",
-                "sign": 1,
-                "nRefs": 2,
-                "pmids": [
-                  "12556561",
-                  "15531749"
-                ]
-              },
-              {
-                "from": "MAP2K1",
-                "to": "MAPK1",
-                "sign": 1,
-                "nRefs": 110,
-                "pmids": [
-                  "11352917",
-                  "18669648",
-                  "9148935"
-                ]
-              }
-            ],
-            "netSign": -1,
-            "status": "CONSISTENT",
-            "minRefs": 2
-          },
-          {
-            "steps": [
-              {
-                "from": "EGFR",
-                "to": "STAT1",
-                "sign": 1,
-                "nRefs": 37,
-                "pmids": [
-                  "22693070",
-                  "12070153",
-                  "7690989"
-                ]
-              },
-              {
-                "from": "STAT1",
-                "to": "MAPK1",
-                "sign": 0,
-                "nRefs": 2,
-                "pmids": [
-                  "26190522",
-                  "24218138"
-                ]
-              }
-            ],
-            "netSign": 0,
-            "status": "UNDETERMINED",
-            "minRefs": 2
           }
         ],
-        "explanation": "At 2 hops, 3 paths push MAPK1 down, 1 push up."
+        "explanation": "1 of 1 paths at 2 hops push MAPK1 down, as required."
       },
       "corrupted": {
-        "verdict": "CONTESTED",
+        "verdict": "REFUTED",
         "requiredSign": -1,
-        "consistencyFraction": 0.25,
-        "consistentCount": 1,
-        "refutedCount": 3,
-        "undeterminedCount": 2,
-        "totalPathsFound": 6,
+        "consistencyFraction": 0,
+        "consistentCount": 0,
+        "refutedCount": 1,
+        "undeterminedCount": 0,
+        "totalPathsFound": 1,
         "truncated": false,
         "paths": [
           {
@@ -1041,65 +1171,9 @@
             "netSign": 1,
             "status": "REFUTED",
             "minRefs": 5
-          },
-          {
-            "steps": [
-              {
-                "from": "EGFR",
-                "to": "MAP2K1",
-                "sign": 1,
-                "nRefs": 2,
-                "pmids": [
-                  "12556561",
-                  "15531749"
-                ]
-              },
-              {
-                "from": "MAP2K1",
-                "to": "MAPK1",
-                "sign": 1,
-                "nRefs": 110,
-                "pmids": [
-                  "11352917",
-                  "18669648",
-                  "9148935"
-                ]
-              }
-            ],
-            "netSign": 1,
-            "status": "REFUTED",
-            "minRefs": 2
-          },
-          {
-            "steps": [
-              {
-                "from": "EGFR",
-                "to": "STAT1",
-                "sign": 1,
-                "nRefs": 37,
-                "pmids": [
-                  "22693070",
-                  "12070153",
-                  "7690989"
-                ]
-              },
-              {
-                "from": "STAT1",
-                "to": "MAPK1",
-                "sign": 0,
-                "nRefs": 2,
-                "pmids": [
-                  "26190522",
-                  "24218138"
-                ]
-              }
-            ],
-            "netSign": 0,
-            "status": "UNDETERMINED",
-            "minRefs": 2
           }
         ],
-        "explanation": "At 2 hops, 1 paths push MAPK1 down, 3 push up."
+        "explanation": "1 of 1 paths at 2 hops push MAPK1 up; needs down."
       }
     },
     {
@@ -1125,13 +1199,13 @@
         "diseaseDirection": "DOWN"
       },
       "correct": {
-        "verdict": "CONSISTENT",
+        "verdict": "CONTESTED",
         "requiredSign": -1,
-        "consistencyFraction": 1,
-        "consistentCount": 2,
-        "refutedCount": 0,
-        "undeterminedCount": 2,
-        "totalPathsFound": 4,
+        "consistencyFraction": 0.7647058823529411,
+        "consistentCount": 13,
+        "refutedCount": 4,
+        "undeterminedCount": 7,
+        "totalPathsFound": 24,
         "truncated": false,
         "paths": [
           {
@@ -1149,85 +1223,122 @@
               },
               {
                 "from": "STAT3",
+                "to": "JAK2",
+                "sign": 1,
+                "nRefs": 20,
+                "pmids": [
+                  "35397421",
+                  "19783654",
+                  "22836752"
+                ]
+              },
+              {
+                "from": "JAK2",
                 "to": "MAPK3",
                 "sign": 0,
-                "nRefs": 2,
+                "nRefs": 7,
                 "pmids": [
-                  "15671148",
-                  "11350938"
+                  "16464493",
+                  "17081983",
+                  "15466476"
                 ]
               }
             ],
             "netSign": 0,
             "status": "UNDETERMINED",
-            "minRefs": 2
+            "minRefs": 7
           },
           {
             "steps": [
               {
                 "from": "EGFR",
-                "to": "MAP2K1",
+                "to": "PTPN11",
                 "sign": 1,
-                "nRefs": 2,
+                "nRefs": 17,
                 "pmids": [
-                  "12556561",
-                  "15531749"
+                  "14560030",
+                  "7673163",
+                  "12577067"
                 ]
               },
               {
-                "from": "MAP2K1",
-                "to": "MAPK3",
+                "from": "PTPN11",
+                "to": "JAK2",
                 "sign": 1,
-                "nRefs": 82,
+                "nRefs": 13,
                 "pmids": [
-                  "8626767",
-                  "19369195",
-                  "16135787"
+                  "30108215",
+                  "8912646",
+                  "12438563"
+                ]
+              },
+              {
+                "from": "JAK2",
+                "to": "MAPK3",
+                "sign": 0,
+                "nRefs": 7,
+                "pmids": [
+                  "16464493",
+                  "17081983",
+                  "15466476"
                 ]
               }
             ],
-            "netSign": -1,
-            "status": "CONSISTENT",
-            "minRefs": 2
+            "netSign": 0,
+            "status": "UNDETERMINED",
+            "minRefs": 7
           },
           {
             "steps": [
               {
                 "from": "EGFR",
-                "to": "LYN",
+                "to": "STAT5A",
                 "sign": 1,
-                "nRefs": 9,
+                "nRefs": 8,
                 "pmids": [
+                  "24135280",
                   "24658140",
-                  "25402006",
-                  "23764002"
+                  "10358079"
                 ]
               },
               {
-                "from": "LYN",
-                "to": "MAPK3",
+                "from": "STAT5A",
+                "to": "JAK2",
                 "sign": 1,
-                "nRefs": 1,
+                "nRefs": 11,
                 "pmids": [
-                  "11131153"
+                  "22090359",
+                  "11713228",
+                  "21719533"
+                ]
+              },
+              {
+                "from": "JAK2",
+                "to": "MAPK3",
+                "sign": 0,
+                "nRefs": 7,
+                "pmids": [
+                  "16464493",
+                  "17081983",
+                  "15466476"
                 ]
               }
             ],
-            "netSign": -1,
-            "status": "CONSISTENT",
-            "minRefs": 1
+            "netSign": 0,
+            "status": "UNDETERMINED",
+            "minRefs": 7
           }
         ],
-        "explanation": "2 of 2 paths at 2 hops push MAPK3 down, as required."
+        "explanation": "At 3 hops, 13 paths push MAPK3 down, 4 push up."
       },
       "corrupted": {
-        "verdict": "REFUTED",
+        "verdict": "CONTESTED",
         "requiredSign": 1,
-        "consistencyFraction": 0,
-        "consistentCount": 0,
-        "refutedCount": 2,
-        "undeterminedCount": 2,
-        "totalPathsFound": 4,
+        "consistencyFraction": 0.23529411764705882,
+        "consistentCount": 4,
+        "refutedCount": 13,
+        "undeterminedCount": 7,
+        "totalPathsFound": 24,
         "truncated": false,
         "paths": [
           {
@@ -1245,76 +1356,113 @@
               },
               {
                 "from": "STAT3",
+                "to": "JAK2",
+                "sign": 1,
+                "nRefs": 20,
+                "pmids": [
+                  "35397421",
+                  "19783654",
+                  "22836752"
+                ]
+              },
+              {
+                "from": "JAK2",
                 "to": "MAPK3",
                 "sign": 0,
-                "nRefs": 2,
+                "nRefs": 7,
                 "pmids": [
-                  "15671148",
-                  "11350938"
+                  "16464493",
+                  "17081983",
+                  "15466476"
                 ]
               }
             ],
             "netSign": 0,
             "status": "UNDETERMINED",
-            "minRefs": 2
+            "minRefs": 7
           },
           {
             "steps": [
               {
                 "from": "EGFR",
-                "to": "MAP2K1",
+                "to": "PTPN11",
                 "sign": 1,
-                "nRefs": 2,
+                "nRefs": 17,
                 "pmids": [
-                  "12556561",
-                  "15531749"
+                  "14560030",
+                  "7673163",
+                  "12577067"
                 ]
               },
               {
-                "from": "MAP2K1",
-                "to": "MAPK3",
+                "from": "PTPN11",
+                "to": "JAK2",
                 "sign": 1,
-                "nRefs": 82,
+                "nRefs": 13,
                 "pmids": [
-                  "8626767",
-                  "19369195",
-                  "16135787"
+                  "30108215",
+                  "8912646",
+                  "12438563"
+                ]
+              },
+              {
+                "from": "JAK2",
+                "to": "MAPK3",
+                "sign": 0,
+                "nRefs": 7,
+                "pmids": [
+                  "16464493",
+                  "17081983",
+                  "15466476"
                 ]
               }
             ],
-            "netSign": -1,
-            "status": "REFUTED",
-            "minRefs": 2
+            "netSign": 0,
+            "status": "UNDETERMINED",
+            "minRefs": 7
           },
           {
             "steps": [
               {
                 "from": "EGFR",
-                "to": "LYN",
+                "to": "STAT5A",
                 "sign": 1,
-                "nRefs": 9,
+                "nRefs": 8,
                 "pmids": [
+                  "24135280",
                   "24658140",
-                  "25402006",
-                  "23764002"
+                  "10358079"
                 ]
               },
               {
-                "from": "LYN",
-                "to": "MAPK3",
+                "from": "STAT5A",
+                "to": "JAK2",
                 "sign": 1,
-                "nRefs": 1,
+                "nRefs": 11,
                 "pmids": [
-                  "11131153"
+                  "22090359",
+                  "11713228",
+                  "21719533"
+                ]
+              },
+              {
+                "from": "JAK2",
+                "to": "MAPK3",
+                "sign": 0,
+                "nRefs": 7,
+                "pmids": [
+                  "16464493",
+                  "17081983",
+                  "15466476"
                 ]
               }
             ],
-            "netSign": -1,
-            "status": "REFUTED",
-            "minRefs": 1
+            "netSign": 0,
+            "status": "UNDETERMINED",
+            "minRefs": 7
           }
         ],
-        "explanation": "2 of 2 paths at 2 hops push MAPK3 down; needs up."
+        "explanation": "At 3 hops, 4 paths push MAPK3 up, 13 push down."
       }
     },
     {
@@ -1342,11 +1490,11 @@
       "correct": {
         "verdict": "CONTESTED",
         "requiredSign": -1,
-        "consistencyFraction": 0.8888888888888888,
-        "consistentCount": 8,
+        "consistencyFraction": 0.875,
+        "consistentCount": 7,
         "refutedCount": 1,
         "undeterminedCount": 0,
-        "totalPathsFound": 9,
+        "totalPathsFound": 8,
         "truncated": false,
         "paths": [
           {
@@ -1437,16 +1585,16 @@
             "minRefs": 8
           }
         ],
-        "explanation": "At 2 hops, 8 paths push AKT1 down, 1 push up."
+        "explanation": "At 2 hops, 7 paths push AKT1 down, 1 push up."
       },
       "corrupted": {
         "verdict": "CONTESTED",
         "requiredSign": -1,
-        "consistencyFraction": 0.1111111111111111,
+        "consistencyFraction": 0.125,
         "consistentCount": 1,
-        "refutedCount": 8,
+        "refutedCount": 7,
         "undeterminedCount": 0,
-        "totalPathsFound": 9,
+        "totalPathsFound": 8,
         "truncated": false,
         "paths": [
           {
@@ -1537,7 +1685,7 @@
             "minRefs": 8
           }
         ],
-        "explanation": "At 2 hops, 1 paths push AKT1 down, 8 push up."
+        "explanation": "At 2 hops, 1 paths push AKT1 down, 7 push up."
       }
     },
     {
@@ -1563,13 +1711,13 @@
         "diseaseDirection": "DOWN"
       },
       "correct": {
-        "verdict": "CONTESTED",
+        "verdict": "CONSISTENT",
         "requiredSign": -1,
-        "consistencyFraction": 0.75,
-        "consistentCount": 3,
-        "refutedCount": 1,
-        "undeterminedCount": 2,
-        "totalPathsFound": 6,
+        "consistencyFraction": 1,
+        "consistentCount": 1,
+        "refutedCount": 0,
+        "undeterminedCount": 0,
+        "totalPathsFound": 1,
         "truncated": false,
         "paths": [
           {
@@ -1600,74 +1748,18 @@
             "netSign": -1,
             "status": "CONSISTENT",
             "minRefs": 5
-          },
-          {
-            "steps": [
-              {
-                "from": "EGFR",
-                "to": "MAP2K1",
-                "sign": 1,
-                "nRefs": 2,
-                "pmids": [
-                  "12556561",
-                  "15531749"
-                ]
-              },
-              {
-                "from": "MAP2K1",
-                "to": "MAPK1",
-                "sign": 1,
-                "nRefs": 110,
-                "pmids": [
-                  "11352917",
-                  "18669648",
-                  "9148935"
-                ]
-              }
-            ],
-            "netSign": -1,
-            "status": "CONSISTENT",
-            "minRefs": 2
-          },
-          {
-            "steps": [
-              {
-                "from": "EGFR",
-                "to": "STAT1",
-                "sign": 1,
-                "nRefs": 37,
-                "pmids": [
-                  "22693070",
-                  "12070153",
-                  "7690989"
-                ]
-              },
-              {
-                "from": "STAT1",
-                "to": "MAPK1",
-                "sign": 0,
-                "nRefs": 2,
-                "pmids": [
-                  "26190522",
-                  "24218138"
-                ]
-              }
-            ],
-            "netSign": 0,
-            "status": "UNDETERMINED",
-            "minRefs": 2
           }
         ],
-        "explanation": "At 2 hops, 3 paths push MAPK1 down, 1 push up."
+        "explanation": "1 of 1 paths at 2 hops push MAPK1 down, as required."
       },
       "corrupted": {
-        "verdict": "CONTESTED",
+        "verdict": "REFUTED",
         "requiredSign": 1,
-        "consistencyFraction": 0.25,
-        "consistentCount": 1,
-        "refutedCount": 3,
-        "undeterminedCount": 2,
-        "totalPathsFound": 6,
+        "consistencyFraction": 0,
+        "consistentCount": 0,
+        "refutedCount": 1,
+        "undeterminedCount": 0,
+        "totalPathsFound": 1,
         "truncated": false,
         "paths": [
           {
@@ -1698,65 +1790,9 @@
             "netSign": -1,
             "status": "REFUTED",
             "minRefs": 5
-          },
-          {
-            "steps": [
-              {
-                "from": "EGFR",
-                "to": "MAP2K1",
-                "sign": 1,
-                "nRefs": 2,
-                "pmids": [
-                  "12556561",
-                  "15531749"
-                ]
-              },
-              {
-                "from": "MAP2K1",
-                "to": "MAPK1",
-                "sign": 1,
-                "nRefs": 110,
-                "pmids": [
-                  "11352917",
-                  "18669648",
-                  "9148935"
-                ]
-              }
-            ],
-            "netSign": -1,
-            "status": "REFUTED",
-            "minRefs": 2
-          },
-          {
-            "steps": [
-              {
-                "from": "EGFR",
-                "to": "STAT1",
-                "sign": 1,
-                "nRefs": 37,
-                "pmids": [
-                  "22693070",
-                  "12070153",
-                  "7690989"
-                ]
-              },
-              {
-                "from": "STAT1",
-                "to": "MAPK1",
-                "sign": 0,
-                "nRefs": 2,
-                "pmids": [
-                  "26190522",
-                  "24218138"
-                ]
-              }
-            ],
-            "netSign": 0,
-            "status": "UNDETERMINED",
-            "minRefs": 2
           }
         ],
-        "explanation": "At 2 hops, 1 paths push MAPK1 up, 3 push down."
+        "explanation": "1 of 1 paths at 2 hops push MAPK1 down; needs up."
       }
     },
     {
@@ -1787,8 +1823,8 @@
         "consistencyFraction": 1,
         "consistentCount": 1,
         "refutedCount": 0,
-        "undeterminedCount": 2,
-        "totalPathsFound": 3,
+        "undeterminedCount": 0,
+        "totalPathsFound": 1,
         "truncated": false,
         "paths": [
           {
@@ -1819,58 +1855,6 @@
             "netSign": -1,
             "status": "CONSISTENT",
             "minRefs": 3
-          },
-          {
-            "steps": [
-              {
-                "from": "ERBB2",
-                "to": "PAK1",
-                "sign": 1,
-                "nRefs": 1,
-                "pmids": [
-                  "9774445"
-                ]
-              },
-              {
-                "from": "PAK1",
-                "to": "MAPK1",
-                "sign": 0,
-                "nRefs": 2,
-                "pmids": [
-                  "11604394",
-                  "15542607"
-                ]
-              }
-            ],
-            "netSign": 0,
-            "status": "UNDETERMINED",
-            "minRefs": 1
-          },
-          {
-            "steps": [
-              {
-                "from": "ERBB2",
-                "to": "PTPRE",
-                "sign": 0,
-                "nRefs": 2,
-                "pmids": [
-                  "17570479",
-                  "17486066"
-                ]
-              },
-              {
-                "from": "PTPRE",
-                "to": "MAPK1",
-                "sign": -1,
-                "nRefs": 1,
-                "pmids": [
-                  "12754301"
-                ]
-              }
-            ],
-            "netSign": 0,
-            "status": "UNDETERMINED",
-            "minRefs": 1
           }
         ],
         "explanation": "1 of 1 paths at 2 hops push MAPK1 down, as required."
@@ -1881,8 +1865,8 @@
         "consistencyFraction": 0,
         "consistentCount": 0,
         "refutedCount": 1,
-        "undeterminedCount": 2,
-        "totalPathsFound": 3,
+        "undeterminedCount": 0,
+        "totalPathsFound": 1,
         "truncated": false,
         "paths": [
           {
@@ -1913,58 +1897,6 @@
             "netSign": 1,
             "status": "REFUTED",
             "minRefs": 3
-          },
-          {
-            "steps": [
-              {
-                "from": "ERBB2",
-                "to": "PAK1",
-                "sign": 1,
-                "nRefs": 1,
-                "pmids": [
-                  "9774445"
-                ]
-              },
-              {
-                "from": "PAK1",
-                "to": "MAPK1",
-                "sign": 0,
-                "nRefs": 2,
-                "pmids": [
-                  "11604394",
-                  "15542607"
-                ]
-              }
-            ],
-            "netSign": 0,
-            "status": "UNDETERMINED",
-            "minRefs": 1
-          },
-          {
-            "steps": [
-              {
-                "from": "ERBB2",
-                "to": "PTPRE",
-                "sign": 0,
-                "nRefs": 2,
-                "pmids": [
-                  "17570479",
-                  "17486066"
-                ]
-              },
-              {
-                "from": "PTPRE",
-                "to": "MAPK1",
-                "sign": -1,
-                "nRefs": 1,
-                "pmids": [
-                  "12754301"
-                ]
-              }
-            ],
-            "netSign": 0,
-            "status": "UNDETERMINED",
-            "minRefs": 1
           }
         ],
         "explanation": "1 of 1 paths at 2 hops push MAPK1 up; needs down."
@@ -1995,11 +1927,11 @@
       "correct": {
         "verdict": "CONTESTED",
         "requiredSign": -1,
-        "consistencyFraction": 0.75,
-        "consistentCount": 3,
+        "consistencyFraction": 0.6666666666666666,
+        "consistentCount": 2,
         "refutedCount": 1,
         "undeterminedCount": 0,
-        "totalPathsFound": 4,
+        "totalPathsFound": 3,
         "truncated": false,
         "paths": [
           {
@@ -2090,16 +2022,16 @@
             "minRefs": 3
           }
         ],
-        "explanation": "At 2 hops, 3 paths push AKT1 down, 1 push up."
+        "explanation": "At 2 hops, 2 paths push AKT1 down, 1 push up."
       },
       "corrupted": {
         "verdict": "CONTESTED",
         "requiredSign": 1,
-        "consistencyFraction": 0.25,
+        "consistencyFraction": 0.3333333333333333,
         "consistentCount": 1,
-        "refutedCount": 3,
+        "refutedCount": 2,
         "undeterminedCount": 0,
-        "totalPathsFound": 4,
+        "totalPathsFound": 3,
         "truncated": false,
         "paths": [
           {
@@ -2190,7 +2122,7 @@
             "minRefs": 3
           }
         ],
-        "explanation": "At 2 hops, 1 paths push AKT1 up, 3 push down."
+        "explanation": "At 2 hops, 1 paths push AKT1 up, 2 push down."
       }
     },
     {
@@ -3151,250 +3083,28 @@
         "diseaseDirection": "DOWN"
       },
       "correct": {
-        "verdict": "CONTESTED",
+        "verdict": "UNDETERMINED",
         "requiredSign": -1,
-        "consistencyFraction": 0.3333333333333333,
-        "consistentCount": 2,
-        "refutedCount": 4,
-        "undeterminedCount": 11,
-        "totalPathsFound": 17,
+        "consistencyFraction": null,
+        "consistentCount": 0,
+        "refutedCount": 0,
+        "undeterminedCount": 0,
+        "totalPathsFound": 0,
         "truncated": false,
-        "paths": [
-          {
-            "steps": [
-              {
-                "from": "IL1R1",
-                "to": "MAPK10",
-                "sign": 1,
-                "nRefs": 1,
-                "pmids": [
-                  "9625767"
-                ]
-              },
-              {
-                "from": "MAPK10",
-                "to": "TP53",
-                "sign": 1,
-                "nRefs": 4,
-                "pmids": [
-                  "32751228",
-                  "14699954",
-                  "16713569"
-                ]
-              },
-              {
-                "from": "TP53",
-                "to": "NFKB1",
-                "sign": 0,
-                "nRefs": 5,
-                "pmids": [
-                  "12002526",
-                  "15988033",
-                  "23838170"
-                ]
-              }
-            ],
-            "netSign": 0,
-            "status": "UNDETERMINED",
-            "minRefs": 1
-          },
-          {
-            "steps": [
-              {
-                "from": "IL1R1",
-                "to": "MAPK10",
-                "sign": 1,
-                "nRefs": 1,
-                "pmids": [
-                  "9625767"
-                ]
-              },
-              {
-                "from": "MAPK10",
-                "to": "HSF1",
-                "sign": 0,
-                "nRefs": 2,
-                "pmids": [
-                  "17081983",
-                  "10747973"
-                ]
-              },
-              {
-                "from": "HSF1",
-                "to": "NFKB1",
-                "sign": 1,
-                "nRefs": 1,
-                "pmids": [
-                  "18689673"
-                ]
-              }
-            ],
-            "netSign": 0,
-            "status": "UNDETERMINED",
-            "minRefs": 1
-          },
-          {
-            "steps": [
-              {
-                "from": "IL1R1",
-                "to": "MAPK10",
-                "sign": 1,
-                "nRefs": 1,
-                "pmids": [
-                  "9625767"
-                ]
-              },
-              {
-                "from": "MAPK10",
-                "to": "NR3C1",
-                "sign": 1,
-                "nRefs": 4,
-                "pmids": [
-                  "9199329",
-                  "12351702",
-                  "18337589"
-                ]
-              },
-              {
-                "from": "NR3C1",
-                "to": "NFKB1",
-                "sign": -1,
-                "nRefs": 2,
-                "pmids": [
-                  "17016446",
-                  "8639160"
-                ]
-              }
-            ],
-            "netSign": 1,
-            "status": "REFUTED",
-            "minRefs": 1
-          }
-        ],
-        "explanation": "At 3 hops, 2 paths push NFKB1 down, 4 push up."
+        "paths": [],
+        "explanation": "No signed path from IL1R1 to NFKB1 within 3 hops."
       },
       "corrupted": {
-        "verdict": "CONTESTED",
+        "verdict": "UNDETERMINED",
         "requiredSign": 1,
-        "consistencyFraction": 0.6666666666666666,
-        "consistentCount": 4,
-        "refutedCount": 2,
-        "undeterminedCount": 11,
-        "totalPathsFound": 17,
+        "consistencyFraction": null,
+        "consistentCount": 0,
+        "refutedCount": 0,
+        "undeterminedCount": 0,
+        "totalPathsFound": 0,
         "truncated": false,
-        "paths": [
-          {
-            "steps": [
-              {
-                "from": "IL1R1",
-                "to": "MAPK10",
-                "sign": 1,
-                "nRefs": 1,
-                "pmids": [
-                  "9625767"
-                ]
-              },
-              {
-                "from": "MAPK10",
-                "to": "TP53",
-                "sign": 1,
-                "nRefs": 4,
-                "pmids": [
-                  "32751228",
-                  "14699954",
-                  "16713569"
-                ]
-              },
-              {
-                "from": "TP53",
-                "to": "NFKB1",
-                "sign": 0,
-                "nRefs": 5,
-                "pmids": [
-                  "12002526",
-                  "15988033",
-                  "23838170"
-                ]
-              }
-            ],
-            "netSign": 0,
-            "status": "UNDETERMINED",
-            "minRefs": 1
-          },
-          {
-            "steps": [
-              {
-                "from": "IL1R1",
-                "to": "MAPK10",
-                "sign": 1,
-                "nRefs": 1,
-                "pmids": [
-                  "9625767"
-                ]
-              },
-              {
-                "from": "MAPK10",
-                "to": "HSF1",
-                "sign": 0,
-                "nRefs": 2,
-                "pmids": [
-                  "17081983",
-                  "10747973"
-                ]
-              },
-              {
-                "from": "HSF1",
-                "to": "NFKB1",
-                "sign": 1,
-                "nRefs": 1,
-                "pmids": [
-                  "18689673"
-                ]
-              }
-            ],
-            "netSign": 0,
-            "status": "UNDETERMINED",
-            "minRefs": 1
-          },
-          {
-            "steps": [
-              {
-                "from": "IL1R1",
-                "to": "MAPK10",
-                "sign": 1,
-                "nRefs": 1,
-                "pmids": [
-                  "9625767"
-                ]
-              },
-              {
-                "from": "MAPK10",
-                "to": "NR3C1",
-                "sign": 1,
-                "nRefs": 4,
-                "pmids": [
-                  "9199329",
-                  "12351702",
-                  "18337589"
-                ]
-              },
-              {
-                "from": "NR3C1",
-                "to": "NFKB1",
-                "sign": -1,
-                "nRefs": 2,
-                "pmids": [
-                  "17016446",
-                  "8639160"
-                ]
-              }
-            ],
-            "netSign": 1,
-            "status": "CONSISTENT",
-            "minRefs": 1
-          }
-        ],
-        "explanation": "At 3 hops, 4 paths push NFKB1 up, 2 push down."
+        "paths": [],
+        "explanation": "No signed path from IL1R1 to NFKB1 within 3 hops."
       }
     },
     {
@@ -3508,10 +3218,10 @@
         "verdict": "CONSISTENT",
         "requiredSign": -1,
         "consistencyFraction": 1,
-        "consistentCount": 3,
+        "consistentCount": 1,
         "refutedCount": 0,
         "undeterminedCount": 0,
-        "totalPathsFound": 3,
+        "totalPathsFound": 1,
         "truncated": false,
         "paths": [
           {
@@ -3553,95 +3263,18 @@
             "netSign": -1,
             "status": "CONSISTENT",
             "minRefs": 3
-          },
-          {
-            "steps": [
-              {
-                "from": "IL12B",
-                "to": "IL12RB1",
-                "sign": 1,
-                "nRefs": 9,
-                "pmids": [
-                  "7911493",
-                  "29287995",
-                  "7843232"
-                ]
-              },
-              {
-                "from": "IL12RB1",
-                "to": "JAK2",
-                "sign": 1,
-                "nRefs": 2,
-                "pmids": [
-                  "10198225",
-                  "23331499"
-                ]
-              },
-              {
-                "from": "JAK2",
-                "to": "STAT4",
-                "sign": 1,
-                "nRefs": 3,
-                "pmids": [
-                  "16324152",
-                  "23331499",
-                  "33793419"
-                ]
-              }
-            ],
-            "netSign": -1,
-            "status": "CONSISTENT",
-            "minRefs": 2
-          },
-          {
-            "steps": [
-              {
-                "from": "IL12B",
-                "to": "IL23R",
-                "sign": 1,
-                "nRefs": 5,
-                "pmids": [
-                  "17587057",
-                  "12023369",
-                  "29287995"
-                ]
-              },
-              {
-                "from": "IL23R",
-                "to": "TYK2",
-                "sign": 1,
-                "nRefs": 2,
-                "pmids": [
-                  "23331499",
-                  "12023369"
-                ]
-              },
-              {
-                "from": "TYK2",
-                "to": "STAT4",
-                "sign": 1,
-                "nRefs": 2,
-                "pmids": [
-                  "16324152",
-                  "23331499"
-                ]
-              }
-            ],
-            "netSign": -1,
-            "status": "CONSISTENT",
-            "minRefs": 2
           }
         ],
-        "explanation": "3 of 3 paths at 3 hops push STAT4 down, as required."
+        "explanation": "1 of 1 paths at 3 hops push STAT4 down, as required."
       },
       "corrupted": {
         "verdict": "REFUTED",
         "requiredSign": 1,
         "consistencyFraction": 0,
         "consistentCount": 0,
-        "refutedCount": 3,
+        "refutedCount": 1,
         "undeterminedCount": 0,
-        "totalPathsFound": 3,
+        "totalPathsFound": 1,
         "truncated": false,
         "paths": [
           {
@@ -3683,86 +3316,9 @@
             "netSign": -1,
             "status": "REFUTED",
             "minRefs": 3
-          },
-          {
-            "steps": [
-              {
-                "from": "IL12B",
-                "to": "IL12RB1",
-                "sign": 1,
-                "nRefs": 9,
-                "pmids": [
-                  "7911493",
-                  "29287995",
-                  "7843232"
-                ]
-              },
-              {
-                "from": "IL12RB1",
-                "to": "JAK2",
-                "sign": 1,
-                "nRefs": 2,
-                "pmids": [
-                  "10198225",
-                  "23331499"
-                ]
-              },
-              {
-                "from": "JAK2",
-                "to": "STAT4",
-                "sign": 1,
-                "nRefs": 3,
-                "pmids": [
-                  "16324152",
-                  "23331499",
-                  "33793419"
-                ]
-              }
-            ],
-            "netSign": -1,
-            "status": "REFUTED",
-            "minRefs": 2
-          },
-          {
-            "steps": [
-              {
-                "from": "IL12B",
-                "to": "IL23R",
-                "sign": 1,
-                "nRefs": 5,
-                "pmids": [
-                  "17587057",
-                  "12023369",
-                  "29287995"
-                ]
-              },
-              {
-                "from": "IL23R",
-                "to": "TYK2",
-                "sign": 1,
-                "nRefs": 2,
-                "pmids": [
-                  "23331499",
-                  "12023369"
-                ]
-              },
-              {
-                "from": "TYK2",
-                "to": "STAT4",
-                "sign": 1,
-                "nRefs": 2,
-                "pmids": [
-                  "16324152",
-                  "23331499"
-                ]
-              }
-            ],
-            "netSign": -1,
-            "status": "REFUTED",
-            "minRefs": 2
           }
         ],
-        "explanation": "3 of 3 paths at 3 hops push STAT4 down; needs up."
+        "explanation": "1 of 1 paths at 3 hops push STAT4 down; needs up."
       }
     },
     {
@@ -3873,64 +3429,204 @@
         "diseaseDirection": "DOWN"
       },
       "correct": {
-        "verdict": "CONSISTENT",
+        "verdict": "CONTESTED",
         "requiredSign": -1,
-        "consistencyFraction": 1,
-        "consistentCount": 1,
-        "refutedCount": 0,
-        "undeterminedCount": 0,
-        "totalPathsFound": 1,
+        "consistencyFraction": 0.6666666666666666,
+        "consistentCount": 2,
+        "refutedCount": 1,
+        "undeterminedCount": 2,
+        "totalPathsFound": 5,
         "truncated": false,
         "paths": [
           {
             "steps": [
               {
                 "from": "NR3C1",
-                "to": "NFKB1",
-                "sign": -1,
-                "nRefs": 2,
+                "to": "NFKBIA",
+                "sign": 1,
+                "nRefs": 9,
                 "pmids": [
-                  "17016446",
-                  "8639160"
+                  "17598886",
+                  "12500112",
+                  "12361720"
+                ]
+              },
+              {
+                "from": "NFKBIA",
+                "to": "NFKB1",
+                "sign": 0,
+                "nRefs": 47,
+                "pmids": [
+                  "14743216",
+                  "11020244",
+                  "26496610"
+                ]
+              }
+            ],
+            "netSign": 0,
+            "status": "UNDETERMINED",
+            "minRefs": 9
+          },
+          {
+            "steps": [
+              {
+                "from": "NR3C1",
+                "to": "RELA",
+                "sign": -1,
+                "nRefs": 5,
+                "pmids": [
+                  "9442377",
+                  "14551261",
+                  "9261164"
+                ]
+              },
+              {
+                "from": "RELA",
+                "to": "NFKB1",
+                "sign": 1,
+                "nRefs": 120,
+                "pmids": [
+                  "16793322",
+                  "10498867",
+                  "11880271"
                 ]
               }
             ],
             "netSign": -1,
             "status": "CONSISTENT",
-            "minRefs": 2
+            "minRefs": 5
+          },
+          {
+            "steps": [
+              {
+                "from": "NR3C1",
+                "to": "TP53",
+                "sign": -1,
+                "nRefs": 10,
+                "pmids": [
+                  "17016446",
+                  "16002560",
+                  "28755014"
+                ]
+              },
+              {
+                "from": "TP53",
+                "to": "NFKB1",
+                "sign": 0,
+                "nRefs": 5,
+                "pmids": [
+                  "12002526",
+                  "15988033",
+                  "23838170"
+                ]
+              }
+            ],
+            "netSign": 0,
+            "status": "UNDETERMINED",
+            "minRefs": 5
           }
         ],
-        "explanation": "1 of 1 paths at 1 hop push NFKB1 down, as required."
+        "explanation": "At 2 hops, 2 paths push NFKB1 down, 1 push up."
       },
       "corrupted": {
-        "verdict": "REFUTED",
+        "verdict": "CONTESTED",
         "requiredSign": 1,
-        "consistencyFraction": 0,
-        "consistentCount": 0,
-        "refutedCount": 1,
-        "undeterminedCount": 0,
-        "totalPathsFound": 1,
+        "consistencyFraction": 0.3333333333333333,
+        "consistentCount": 1,
+        "refutedCount": 2,
+        "undeterminedCount": 2,
+        "totalPathsFound": 5,
         "truncated": false,
         "paths": [
           {
             "steps": [
               {
                 "from": "NR3C1",
-                "to": "NFKB1",
-                "sign": -1,
-                "nRefs": 2,
+                "to": "NFKBIA",
+                "sign": 1,
+                "nRefs": 9,
                 "pmids": [
-                  "17016446",
-                  "8639160"
+                  "17598886",
+                  "12500112",
+                  "12361720"
+                ]
+              },
+              {
+                "from": "NFKBIA",
+                "to": "NFKB1",
+                "sign": 0,
+                "nRefs": 47,
+                "pmids": [
+                  "14743216",
+                  "11020244",
+                  "26496610"
+                ]
+              }
+            ],
+            "netSign": 0,
+            "status": "UNDETERMINED",
+            "minRefs": 9
+          },
+          {
+            "steps": [
+              {
+                "from": "NR3C1",
+                "to": "RELA",
+                "sign": -1,
+                "nRefs": 5,
+                "pmids": [
+                  "9442377",
+                  "14551261",
+                  "9261164"
+                ]
+              },
+              {
+                "from": "RELA",
+                "to": "NFKB1",
+                "sign": 1,
+                "nRefs": 120,
+                "pmids": [
+                  "16793322",
+                  "10498867",
+                  "11880271"
                 ]
               }
             ],
             "netSign": -1,
             "status": "REFUTED",
-            "minRefs": 2
+            "minRefs": 5
+          },
+          {
+            "steps": [
+              {
+                "from": "NR3C1",
+                "to": "TP53",
+                "sign": -1,
+                "nRefs": 10,
+                "pmids": [
+                  "17016446",
+                  "16002560",
+                  "28755014"
+                ]
+              },
+              {
+                "from": "TP53",
+                "to": "NFKB1",
+                "sign": 0,
+                "nRefs": 5,
+                "pmids": [
+                  "12002526",
+                  "15988033",
+                  "23838170"
+                ]
+              }
+            ],
+            "netSign": 0,
+            "status": "UNDETERMINED",
+            "minRefs": 5
           }
         ],
-        "explanation": "1 of 1 paths at 1 hop push NFKB1 down; needs up."
+        "explanation": "At 2 hops, 1 paths push NFKB1 up, 2 push down."
       }
     },
     {
@@ -4296,13 +3992,13 @@
         "diseaseDirection": "UP"
       },
       "correct": {
-        "verdict": "CONTESTED",
+        "verdict": "REFUTED",
         "requiredSign": -1,
-        "consistencyFraction": 0.5384615384615384,
-        "consistentCount": 7,
-        "refutedCount": 6,
-        "undeterminedCount": 3,
-        "totalPathsFound": 16,
+        "consistencyFraction": 0,
+        "consistentCount": 0,
+        "refutedCount": 3,
+        "undeterminedCount": 2,
+        "totalPathsFound": 5,
         "truncated": false,
         "paths": [
           {
@@ -4393,16 +4089,16 @@
             "minRefs": 3
           }
         ],
-        "explanation": "At 2 hops, 7 paths push NFKB1 down, 6 push up."
+        "explanation": "3 of 3 paths at 2 hops push NFKB1 up; needs down."
       },
       "corrupted": {
-        "verdict": "CONTESTED",
+        "verdict": "CONSISTENT",
         "requiredSign": -1,
-        "consistencyFraction": 0.46153846153846156,
-        "consistentCount": 6,
-        "refutedCount": 7,
-        "undeterminedCount": 3,
-        "totalPathsFound": 16,
+        "consistencyFraction": 1,
+        "consistentCount": 3,
+        "refutedCount": 0,
+        "undeterminedCount": 2,
+        "totalPathsFound": 5,
         "truncated": false,
         "paths": [
           {
@@ -4493,7 +4189,7 @@
             "minRefs": 3
           }
         ],
-        "explanation": "At 2 hops, 6 paths push NFKB1 down, 7 push up."
+        "explanation": "3 of 3 paths at 2 hops push NFKB1 down, as required."
       }
     },
     {
@@ -4689,13 +4385,13 @@
         "diseaseDirection": "UP"
       },
       "correct": {
-        "verdict": "CONSISTENT",
+        "verdict": "UNDETERMINED",
         "requiredSign": 1,
-        "consistencyFraction": 1,
-        "consistentCount": 1,
+        "consistencyFraction": null,
+        "consistentCount": 0,
         "refutedCount": 0,
         "undeterminedCount": 1,
-        "totalPathsFound": 2,
+        "totalPathsFound": 1,
         "truncated": false,
         "paths": [
           {
@@ -4737,56 +4433,18 @@
             "netSign": 0,
             "status": "UNDETERMINED",
             "minRefs": 7
-          },
-          {
-            "steps": [
-              {
-                "from": "BCL2",
-                "to": "BAD",
-                "sign": -1,
-                "nRefs": 18,
-                "pmids": [
-                  "7834748",
-                  "9388232",
-                  "16697956"
-                ]
-              },
-              {
-                "from": "BAD",
-                "to": "TP53",
-                "sign": 1,
-                "nRefs": 1,
-                "pmids": [
-                  "17000778"
-                ]
-              },
-              {
-                "from": "TP53",
-                "to": "CASP3",
-                "sign": 1,
-                "nRefs": 90,
-                "pmids": [
-                  "27993707",
-                  "29552226",
-                  "28765913"
-                ]
-              }
-            ],
-            "netSign": 1,
-            "status": "CONSISTENT",
-            "minRefs": 1
           }
         ],
-        "explanation": "1 of 1 paths at 3 hops push CASP3 up, as required."
+        "explanation": "1 paths at 3 hops, every one crosses an unknown edge."
       },
       "corrupted": {
-        "verdict": "REFUTED",
+        "verdict": "UNDETERMINED",
         "requiredSign": -1,
-        "consistencyFraction": 0,
+        "consistencyFraction": null,
         "consistentCount": 0,
-        "refutedCount": 1,
+        "refutedCount": 0,
         "undeterminedCount": 1,
-        "totalPathsFound": 2,
+        "totalPathsFound": 1,
         "truncated": false,
         "paths": [
           {
@@ -4828,47 +4486,9 @@
             "netSign": 0,
             "status": "UNDETERMINED",
             "minRefs": 7
-          },
-          {
-            "steps": [
-              {
-                "from": "BCL2",
-                "to": "BAD",
-                "sign": -1,
-                "nRefs": 18,
-                "pmids": [
-                  "7834748",
-                  "9388232",
-                  "16697956"
-                ]
-              },
-              {
-                "from": "BAD",
-                "to": "TP53",
-                "sign": 1,
-                "nRefs": 1,
-                "pmids": [
-                  "17000778"
-                ]
-              },
-              {
-                "from": "TP53",
-                "to": "CASP3",
-                "sign": 1,
-                "nRefs": 90,
-                "pmids": [
-                  "27993707",
-                  "29552226",
-                  "28765913"
-                ]
-              }
-            ],
-            "netSign": 1,
-            "status": "REFUTED",
-            "minRefs": 1
           }
         ],
-        "explanation": "1 of 1 paths at 3 hops push CASP3 up; needs down."
+        "explanation": "1 paths at 3 hops, every one crosses an unknown edge."
       }
     },
     {
@@ -5322,10 +4942,10 @@
         "verdict": "CONSISTENT",
         "requiredSign": -1,
         "consistencyFraction": 1,
-        "consistentCount": 5,
+        "consistentCount": 2,
         "refutedCount": 0,
         "undeterminedCount": 0,
-        "totalPathsFound": 5,
+        "totalPathsFound": 2,
         "truncated": false,
         "paths": [
           {
@@ -5407,56 +5027,18 @@
             "netSign": -1,
             "status": "CONSISTENT",
             "minRefs": 3
-          },
-          {
-            "steps": [
-              {
-                "from": "TLR9",
-                "to": "TICAM1",
-                "sign": 1,
-                "nRefs": 1,
-                "pmids": [
-                  "22664090"
-                ]
-              },
-              {
-                "from": "TICAM1",
-                "to": "TBK1",
-                "sign": 1,
-                "nRefs": 11,
-                "pmids": [
-                  "14530355",
-                  "29018427",
-                  "14739303"
-                ]
-              },
-              {
-                "from": "TBK1",
-                "to": "IRF7",
-                "sign": 1,
-                "nRefs": 13,
-                "pmids": [
-                  "17706453",
-                  "16914100",
-                  "15210742"
-                ]
-              }
-            ],
-            "netSign": -1,
-            "status": "CONSISTENT",
-            "minRefs": 1
           }
         ],
-        "explanation": "5 of 5 paths at 3 hops push IRF7 down, as required."
+        "explanation": "2 of 2 paths at 3 hops push IRF7 down, as required."
       },
       "corrupted": {
         "verdict": "REFUTED",
         "requiredSign": 1,
         "consistencyFraction": 0,
         "consistentCount": 0,
-        "refutedCount": 5,
+        "refutedCount": 2,
         "undeterminedCount": 0,
-        "totalPathsFound": 5,
+        "totalPathsFound": 2,
         "truncated": false,
         "paths": [
           {
@@ -5538,47 +5120,9 @@
             "netSign": -1,
             "status": "REFUTED",
             "minRefs": 3
-          },
-          {
-            "steps": [
-              {
-                "from": "TLR9",
-                "to": "TICAM1",
-                "sign": 1,
-                "nRefs": 1,
-                "pmids": [
-                  "22664090"
-                ]
-              },
-              {
-                "from": "TICAM1",
-                "to": "TBK1",
-                "sign": 1,
-                "nRefs": 11,
-                "pmids": [
-                  "14530355",
-                  "29018427",
-                  "14739303"
-                ]
-              },
-              {
-                "from": "TBK1",
-                "to": "IRF7",
-                "sign": 1,
-                "nRefs": 13,
-                "pmids": [
-                  "17706453",
-                  "16914100",
-                  "15210742"
-                ]
-              }
-            ],
-            "netSign": -1,
-            "status": "REFUTED",
-            "minRefs": 1
           }
         ],
-        "explanation": "5 of 5 paths at 3 hops push IRF7 down; needs up."
+        "explanation": "2 of 2 paths at 3 hops push IRF7 down; needs up."
       }
     },
     {
@@ -5689,13 +5233,13 @@
         "diseaseDirection": "DOWN"
       },
       "correct": {
-        "verdict": "CONTESTED",
+        "verdict": "CONSISTENT",
         "requiredSign": -1,
-        "consistencyFraction": 0.9166666666666666,
-        "consistentCount": 11,
-        "refutedCount": 1,
-        "undeterminedCount": 3,
-        "totalPathsFound": 15,
+        "consistencyFraction": 1,
+        "consistentCount": 3,
+        "refutedCount": 0,
+        "undeterminedCount": 0,
+        "totalPathsFound": 3,
         "truncated": false,
         "paths": [
           {
@@ -5819,16 +5363,16 @@
             "minRefs": 3
           }
         ],
-        "explanation": "At 3 hops, 11 paths push MAPK1 down, 1 push up."
+        "explanation": "3 of 3 paths at 3 hops push MAPK1 down, as required."
       },
       "corrupted": {
-        "verdict": "CONTESTED",
+        "verdict": "REFUTED",
         "requiredSign": 1,
-        "consistencyFraction": 0.08333333333333333,
-        "consistentCount": 1,
-        "refutedCount": 11,
-        "undeterminedCount": 3,
-        "totalPathsFound": 15,
+        "consistencyFraction": 0,
+        "consistentCount": 0,
+        "refutedCount": 3,
+        "undeterminedCount": 0,
+        "totalPathsFound": 3,
         "truncated": false,
         "paths": [
           {
@@ -5952,7 +5496,7 @@
             "minRefs": 3
           }
         ],
-        "explanation": "At 3 hops, 1 paths push MAPK1 up, 11 push down."
+        "explanation": "3 of 3 paths at 3 hops push MAPK1 down; needs up."
       }
     },
     {

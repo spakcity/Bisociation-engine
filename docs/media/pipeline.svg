@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" width="1200" height="330">
+  <title>Pipeline: decompose, bisociate and select generate conjectures; compile, solve and verdict try to refute them</title>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#b9b3aa"/></marker>
+    <style>
+      .k{font:500 10.5px 'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.18em}
+      .t{font:400 23px 'Instrument Serif','Iowan Old Style',Georgia,serif;fill:#141413}
+      .m{font:400 11.5px 'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;fill:#6b6560}
+      .q{font:italic 400 15px 'Instrument Serif','Iowan Old Style',Georgia,serif;fill:#6b6560}
+      .card{fill:#ffffff;stroke:#e4e0d8;stroke-width:1.2}
+    </style>
+  </defs>
+  <rect width="1200" height="330" rx="16" fill="#faf9f5"/>
+  <rect x=".5" y=".5" width="1199" height="329" rx="16" fill="none" stroke="#e4e0d8"/>
+
+  <!-- halves -->
+  <text x="30" y="42" class="k" fill="#0d7a72">BISOCIATION · CONJECTURE</text>
+  <text x="30" y="64" class="q">after Koestler: two unrelated frames, made to collide</text>
+  <line x1="30" y1="80" x2="583" y2="80" stroke="#0d7a72" stroke-opacity=".35"/>
+  <text x="617" y="42" class="k" fill="#b53d28">POPPER · REFUTATION</text>
+  <text x="617" y="64" class="q">after Popper: a claim counts only if it can fail</text>
+  <line x1="617" y1="80" x2="1170" y2="80" stroke="#b53d28" stroke-opacity=".35"/>
+
+  <!-- cards: x = 30, 223, 416 | 617, 810, 1003 ; w = 167 -->
+  <g transform="translate(30 100)"><rect width="167" height="150" rx="10" class="card"/>
+    <text x="16" y="26" class="k" fill="#6b6560">01</text><text x="16" y="58" class="t">Decompose</text>
+    <text x="16" y="86" class="m">drug, disease →</text><text x="16" y="103" class="m">two 3D graphs</text>
+    <text x="16" y="128" class="m">PubChem · DisGeNET</text></g>
+  <g transform="translate(223 100)"><rect width="167" height="150" rx="10" class="card"/>
+    <text x="16" y="26" class="k" fill="#6b6560">02</text><text x="16" y="58" class="t">Bisociate</text>
+    <text x="16" y="86" class="m">every drug node ×</text><text x="16" y="103" class="m">every disease node</text>
+    <text x="16" y="128" class="m">n × m cross edges</text></g>
+  <g transform="translate(416 100)"><rect width="167" height="150" rx="10" class="card"/>
+    <text x="16" y="26" class="k" fill="#6b6560">03</text><text x="16" y="58" class="t">Select</text>
+    <text x="16" y="86" class="m">keep edges whose</text><text x="16" y="103" class="m">ends ground in the</text>
+    <text x="16" y="120" class="m">signed network</text></g>
+  <g transform="translate(617 100)"><rect width="167" height="150" rx="10" class="card"/>
+    <text x="16" y="26" class="k" fill="#6b6560">04</text><text x="16" y="58" class="t">Compile</text>
+    <text x="16" y="86" class="m">LLM extracts one</text><text x="16" y="103" class="m">signed edge:</text>
+    <text x="16" y="128" class="m">drug −(−)→ target</text></g>
+  <g transform="translate(810 100)"><rect width="167" height="150" rx="10" class="card"/>
+    <text x="16" y="26" class="k" fill="#6b6560">05</text><text x="16" y="58" class="t">Solve</text>
+    <text x="16" y="86" class="m">shortest signed</text><text x="16" y="103" class="m">paths ≤ 3 hops,</text>
+    <text x="16" y="120" class="m">≥ 3 refs per edge</text><text x="16" y="137" class="m">∏ signs vs required</text></g>
+  <g transform="translate(1003 100)"><rect width="167" height="150" rx="10" class="card"/>
+    <text x="16" y="26" class="k" fill="#6b6560">06</text><text x="16" y="58" class="t">Verdict</text>
+    <text x="16" y="86" class="m" style="fill:#0d7a72">CONSISTENT</text><text x="16" y="103" class="m" style="fill:#b53d28">REFUTED</text>
+    <text x="16" y="120" class="m" style="fill:#92680f">CONTESTED</text><text x="16" y="137" class="m">UNDETERMINED</text></g>
+
+  <!-- arrows -->
+  <line x1="199" y1="175" x2="219" y2="175" stroke="#b9b3aa" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="392" y1="175" x2="412" y2="175" stroke="#b9b3aa" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="585" y1="175" x2="613" y2="175" stroke="#b9b3aa" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="786" y1="175" x2="806" y2="175" stroke="#b9b3aa" stroke-width="1.5" marker-end="url(#ar)"/>
+  <line x1="979" y1="175" x2="999" y2="175" stroke="#b9b3aa" stroke-width="1.5" marker-end="url(#ar)"/>
+
+  <text x="306" y="290" class="m" text-anchor="middle">language model: decomposes and proposes</text>
+  <text x="893" y="290" class="m" text-anchor="middle">deterministic: no model in the verdict</text>
+  <line x1="30" y1="270" x2="583" y2="270" stroke="#e4e0d8"/>
+  <line x1="617" y1="270" x2="1170" y2="270" stroke="#e4e0d8"/>
+</svg>

@@ -105,7 +105,7 @@ A sign-flip ablation over 50 documented drug-disease mechanisms. Each is duplica
 **Requirements:** Node 24+ (the benchmark scripts import the TypeScript contract directly) and an OpenAI API key for live decomposition and compiling.
 
 ```bash
-git clone https://github.com/spak2005/Bisociation-engine.git && cd Bisociation-engine
+git clone https://github.com/spakcity/Bisociation-engine.git && cd Bisociation-engine
 npm install
 echo "OPENAI_API_KEY=sk-..." > .env
 npm run dev
